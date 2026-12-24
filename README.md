@@ -1,6 +1,6 @@
 # RythMax
 
-**Il Massimo del Ritmo** · V 1.2 – web app per lo studio della batteria: routine settimanale, metronomo e diario.
+**Il Massimo del Ritmo** · V 1.4.3 – web app per lo studio della batteria: routine settimanale, metronomo e diario.
 Funziona nel browser, si aggiunge alla schermata Home di iPad e telefono e, dopo la prima apertura, si usa anche senza connessione.
 
 ## Metterla online con GitHub Pages
@@ -30,7 +30,7 @@ Log e impostazioni restano solo nel browser del dispositivo: non finiscono su Gi
 
 | File | A cosa serve |
 |---|---|
-| `index.html` | tutta l'app; aree ed esercizi sono all'inizio dello script (`AREAS`, `EX0`) |
+| `index.html` | tutta l'app; aree ed esercizi sono all'inizio dello script (`AREAS`, `EX0`), seguiti dagli spartiti (`SPART`) |
 | `sw.js` | uso senza connessione e aggiornamenti; se modifichi l'app a mano, aumenta il numero in `btimer-v…` |
 | `suoni-1.js` | suoni registrati di batteria, clave e basso; se lo sostituisci, cambia il numero nel nome, anche in `index.html` e `sw.js` |
 | `manifest.webmanifest` | nome, colori e icone dell'app installata |

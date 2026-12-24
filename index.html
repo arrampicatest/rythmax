@@ -162,7 +162,8 @@ html[data-gl] .ca{background:linear-gradient(140deg,color-mix(in srgb,var(--ac) 
 .adj .fxb{width:138px!important}.swr .name b{overflow-wrap:break-word;min-width:0}
 .ckp{display:flex;align-items:center;gap:10px;margin:16px 0 0 4px;font-size:15px;font-weight:500;position:relative;cursor:pointer}.ckp input{position:absolute;opacity:0;width:26px!important;height:26px!important;padding:0}.ckp i{flex:none;width:26px;height:26px;border:1.5px solid #000;border-radius:8px;display:grid;place-items:center}.ckp input:checked+i{background:#000}.ckp input:checked+i::after{content:"";width:7px;height:13px;border:solid var(--neo);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}.ckp input:focus-visible+i{outline:2px solid #000;outline-offset:2px}
 #tbot{position:relative;width:100%;min-height:136px;display:flex;align-items:center;justify-content:center}#tvol{position:absolute;left:0;width:calc(50% - 66px);display:flex;align-items:center;gap:6px}#tvol svg{flex:none}#tvol input{-webkit-appearance:none;appearance:none;flex:1;min-width:0;width:0;height:44px;margin:0;padding:0;background:none;border:0;cursor:pointer;touch-action:none}#tvol input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#000 var(--v),rgba(0,0,0,.22) var(--v))}#tvol input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#000;border:0}#tvol input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#000 var(--v),rgba(0,0,0,.22) var(--v))}#tvol input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#000;border:0}
-#tdots.imp{color:var(--dc)}#tdots.mute{color:var(--mc)}#tops{display:flex;justify-content:center;gap:8px;margin-top:12px}#tm #tops button{height:38px;padding:0 14px;border:1.5px solid #000;border-radius:999px;background:none;font-size:14px;font-weight:600;white-space:nowrap}#tm #tops button.on{background:#000;color:var(--tc)}
+#tm[data-sp]{--R:min(54vw,29vh,240px)}[data-sp] #tmid{width:100%;padding-top:8px}[data-sp] #tbpm{font-size:max(12px,calc(var(--R)*.075))}[data-sp] #tdots{margin-top:28px}[data-sp] #tbot{min-height:108px}[data-sp] #tplay{width:100px;height:100px;margin:4px auto}#tsp{width:100%;max-width:520px;margin:20px auto 0}#tsp svg{display:block;width:100%;height:auto;position:relative}.spr{position:relative}.new .nts{animation:spfl .8s ease-out}@keyframes spfl{0%,55%{color:var(--dc)}100%{color:#000}}.spc{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;border-radius:2px;background:var(--dc)}.spn{display:flex;justify-content:center;gap:6px;margin:16px 0 0}.spn i{flex:none;width:10px;height:10px;border-radius:50%;border:1.5px solid #000}.spn i.on{background:#000}
+#tm #tgrv{position:absolute;left:calc(50% + 62px);height:40px;padding:0 15px;border:1.5px solid #000;border-radius:999px;background:none;font-size:15px;font-weight:600}#tm #tgrv.on{background:#000;color:var(--tc)}#tdots.imp{color:var(--dc)}#tdots.mute{color:var(--mc)}#tops{display:flex;justify-content:center;gap:8px;margin-top:12px}#tm #tops button{height:38px;padding:0 14px;border:1.5px solid #000;border-radius:999px;background:none;font-size:14px;font-weight:600;white-space:nowrap}#tm #tops button.on{background:#000;color:var(--tc)}
 .opb{display:flex;justify-content:center;gap:10px;margin-top:20px}.wbox .opb button{width:auto;min-width:130px;height:46px;margin:0;border:1.5px solid #000;border-radius:999px;font-size:15px;font-weight:600}.wbox .dgo.clv{padding:4px 0 8px}#tbpm small{font-size:.88em}
 .foot{margin-top:44px;text-align:center;font-size:13px;color:var(--mut)}
 @media (max-width:420px){main{padding:12px 12px 6px}.card,.strip{padding-left:14px;padding-right:14px;border-radius:22px}h1{font-size:26px}}
@@ -182,14 +183,14 @@ nav{gap:8px;margin-bottom:18px}nav button:not(#cron){font-size:17px;padding:12px
 .days .card{padding-left:16px;padding-right:14px}.swr .name{font-size:16.5px}.load{font-size:13.5px}.swr .adj button,.blk .pl{width:36px;height:42px}.swr .adj b{width:70px}.adj .fxb{width:142px!important}.blk{gap:2px}
 .dm b,.dr em{font-size:16px}.dr{padding:6px 0}
 .popov{align-items:center}.popov .wbox{max-width:560px;max-height:86vh;border-radius:28px;padding:26px 28px 30px;animation-name:pvc}.popov.out .wbox{animation-name:pvo}
-#tm{--R:min(66vw,46vh,540px)}.nt #tops{margin-top:0!important}#tset{font-size:32px}#tvol{right:calc(50% + 84px)!important;left:auto!important;width:230px}#tops{gap:12px;margin-top:18px}#tm #tops button{height:46px;padding:0 22px;font-size:17px}#tdots{gap:20px;max-width:640px!important;margin-top:30px}#tdots i{zoom:1.35}#tinfo{font-size:24px}}
+#tm{--R:min(66vw,46vh,540px)}#tm[data-sp]{--R:min(42vw,31vh,340px)}[data-sp] #tmid{padding-top:28px}#tsp{margin-top:22px}.spn{gap:9px}.spn i{width:15px;height:15px;border-width:2px}.nt #tops{margin-top:0!important}#tset{font-size:32px}#tm #tgrv{left:calc(50% + 84px);height:48px;padding:0 24px;font-size:17px}#tvol{right:calc(50% + 84px)!important;left:auto!important;width:230px}#tops{gap:12px;margin-top:18px}#tm #tops button{height:46px;padding:0 22px;font-size:17px}#tdots{gap:20px;max-width:640px!important;margin-top:30px}#tdots i{zoom:1.35}#tinfo{font-size:24px}}
 @keyframes pvc{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 @media(min-width:1100px){.cards{columns:3}.days{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <main>
-<header><div><h1>RythMax<small class="tag">Il Massimo del Ritmo</small><small class="ver">V 1.2</small></h1></div><button id="who">Profilo</button></header>
+<header><div><h1>RythMax<small class="tag">Il Massimo del Ritmo</small><small class="ver">V 1.4.3</small></h1></div><button id="who">Profilo</button></header>
 <nav id="nav"></nav>
 <div id="view"></div>
 </main>
@@ -199,7 +200,7 @@ nav{gap:8px;margin-bottom:18px}nav button:not(#cron){font-size:17px;padding:12px
    AREAS: [chiave, nome]
    EX0:   [codice (non cambiarlo: i log lo usano), area, nome, opzioni]
    opzioni: p:1 = fattibile su pad · m:"5/4" = tempo · s:2 = suddivisione (2 ottavi, 3 terzine, 4 sedicesimi) · d:10 = durata in minuti
-            f:30 = BPM fissi · x:5 = accento acuto ogni 5 suddivisioni · t:1 = 4 misure di batteria casuale, 4 di metronomo · b:1 = linea di basso casuale sotto il metronomo */
+            f:30 = BPM fissi · x:5 = accento acuto ogni 5 suddivisioni · t:1 = 4 misure di batteria casuale, 4 di metronomo · b:1 = linea di basso casuale sotto il metronomo · r:"stick" = spartito sotto il cerchio (vedi SPART) · g:1 = 4 misure di metronomo, 4 di groove (casuale, sempre lo stesso per tutto l'esercizio) */
 const AREAS=[["tec","Tecnica di movimento"],["vel","Velocità"],["flu","Fluidità"],["tim","Timing"],["gro","Groove"],["suo","Suono"],["fra","Fraseggio"],["ind","Indipendenza"],["dis","Tempi dispari"],["lat","Latin e clave"],["imp","Improvvisazione"]];
 const EX0=[
 ["tec1","tec","Fulcri + impostazioni 4/doppi/PD",{p:1}],
@@ -213,7 +214,7 @@ const EX0=[
 ["tec9","tec","Tallone su + gamba",{p:1}],
 ["tec10","tec","Pumping piedi 3 SX/DX/UN"],
 ["tec11","tec","4-6-8 SX + piede"],
-["tec12","tec","Stick control pg. 5",{p:1}],
+["tec12","tec","Stick control pg. 5",{p:1,d:6,r:"stick"}],
 ["tec13","tec","4/6/8 singoli",{p:1}],
 ["tec14","tec","4/6/8 doppi",{p:1}],
 ["tec15","tec","4/6/8 PD",{p:1}],
@@ -221,7 +222,7 @@ const EX0=[
 ["vel1","vel","4/6/8 singoli mani",{p:1}],
 ["vel2","vel","4/6/8 doppi mani",{p:1}],
 ["vel3","vel","4/6/8 PD mani",{p:1}],
-["vel4","vel","Stick control pg. 5 mani",{p:1}],
+["vel4","vel","Stick control pg. 5 mani",{p:1,r:"stick"}],
 ["vel5","vel","Quiver piedi"],
 ["vel6","vel","Swivel in 2 piedi"],
 ["vel7","vel","Tacco-punta piedi"],
@@ -233,8 +234,8 @@ const EX0=[
 ["tim1","tim","4/6/8 su AND",{p:1}],
 ["tim2","tim","4/6/8 su E",{p:1}],
 ["tim3","tim","4/6/8 su A",{p:1}],
-["gro1","gro","Groove costante"],
-["gro2","gro","Groove lento",{f:30}],
+["gro1","gro","Groove costante",{g:1}],
+["gro2","gro","Groove lento",{f:30,g:1}],
 ["gro3","gro","Groove su 1, AND, E, A"],
 ["suo1","suo","3 suoni di rullante"],
 ["suo2","suo","2 suoni di cassa"],
@@ -245,18 +246,27 @@ const EX0=[
 ["dis2","dis","5/8",{s:2,x:5}],
 ["dis3","dis","5/16",{s:4,x:5}],
 ["lat1","lat","Clave 3-2 + cascara"],
-["lat2","lat","Scambi di 4",{t:1}],
 ["lat3","lat","Gamba-caviglia Samba"],
 ["lat4","lat","Drumcussion"],
 ["lat5","lat","Cascara + LF 3-2 + improv"],
 ["lat6","lat","Cascara DX + riempimento SX"],
 ["imp1","imp","Solo libero"],
-["imp2","imp","Improvvisazione",{d:10}],
+["lat2","imp","Scambi di 4",{t:1}],
 ["imp3","imp","Melodia",{b:1}]];
 /* ========================================== */
+/* spartiti: ogni riga = [numero, mani delle 16 note]. Tempo tagliato: un clic = una minima, quindi la riga (2 battute scritte) dura una battuta di metronomo. Resta per rep battute */
+const SPART={stick:{rep:20,righe:[
+ ["6","RLLRLRRL RLLRLRRL"],["7","RRLRLLRL RRLRLLRL"],["8","RLRLLRLR RLRLLRLR"],
+ ["9","RRRLRRRL RRRLRRRL"],["10","LLLRLLLR LLLRLLLR"],["11","RLLLRLLL RLLLRLLL"],
+ ["12","LRRRLRRR LRRRLRRR"],["14","RLRLRRLL RLRLRRLL"],["15","LRLRLLRR LRLRLLRR"],
+ ["16","RLRLRLRR LRLRLRLL"],["17","RLRLRLLR LRLRLRRL"],["18","RLRLRRLR LRLRLLRL"],
+ ["19","RLRLRRRL RLRLRRRL"],["20","LRLRLLLR LRLRLLLR"],["21","RLRLRLLL RLRLRLLL"],
+ ["22","LRLRLRRR LRLRLRRR"],["23","RLRLRRRR LRLRLLLL"],["24","RRLLRLRR LLRRLRLL"]]}};
+/* esercizi tolti: servono solo a dare nome e area ai vecchi log */
+const EXOLD=[{id:"imp2",a:"imp",n:"Improvvisazione",m:"4/4",s:1}];
 const EX=EX0.map(([id,a,n,o={}])=>({...o,id,a,n,m:o.m||"4/4",s:o.s||1}));
 const CAT={};
-const UNIT="BPM",BSTEP=1,DEF_DUR=2,KEY="batteriatest-v1",APPV="1.2";
+const UNIT="BPM",BSTEP=1,DEF_DUR=2,KEY="batteriatest-v1",APPV="1.4.3";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const num=x=>{x=String(x??"").trim().replace(",",".");if(x==="")return null;const n=+x;return isFinite(n)?n:null};
@@ -272,11 +282,11 @@ const dshort=s=>{const d=new Date(s+"T12:00:00");return d.getDate()+" "+MON[d.ge
 /* esercizi personalizzati: S.cust = [{id,n,a,m,s,p}] ; quelli eliminati (del) restano solo per dare nome e area ai vecchi log */
 const cuEx=c=>({id:c.id,a:c.a,n:c.n,m:c.m||"4/4",s:c.s||1,p:c.p||0,c:1});
 function syncCust(){EX.length=EX0.length;for(const c of S.cust||[])if(!c.del)EX.push(cuEx(c))}
-const exOf=id=>EX.find(e=>e.id==id)||(S.cust||[]).filter(c=>c.id==id).map(cuEx)[0],areaN=k=>(AREAS.find(a=>a[0]==k)||[,k])[1];
+const exOf=id=>EX.find(e=>e.id==id)||(S.cust||[]).filter(c=>c.id==id).map(cuEx)[0]||EXOLD.find(e=>e.id==id),areaN=k=>(AREAS.find(a=>a[0]==k)||[,k])[1];
 /* ---- stato ---- */
-const DEF=()=>({prof:{min:30,b:40,g:120,days:[0,1,2,3,4,5,6],gl:0,snd:0,clv:0,pad:0},off:{},dur:{},base:{},goal:{},log:[],v:2,nopri:{},oldLog:[],plans:{},plansP:{},ptr:{},skip:{},cust:[],extra:{},bpm:{},free:{bpm:100,meter:"4/4",sub:1,min:""},lastBackup:""});
+const DEF=()=>({prof:{min:30,b:40,g:120,days:[0,1,2,3,4,5,6],gl:0,snd:0,csn:0,pad:0},off:{},dur:{},base:{},goal:{},log:[],v:2,nopri:{},oldLog:[],spos:{},plans:{},plansP:{},ptr:{},skip:{},cust:[],extra:{},bpm:{},free:{bpm:100,meter:"4/4",sub:1,min:""},lastBackup:""});
 /* v2: gli esercizi segnaposto sono stati sostituiti da quelli veri. I log di prova restano in oldLog (anche nel backup) ma non si vedono */
-function norm(p){const n=Object.assign(DEF(),p);n.prof=Object.assign(DEF().prof,p.prof||{});
+function norm(p){const n=Object.assign(DEF(),p);n.prof=Object.assign(DEF().prof,p.prof||{});delete n.spart;
  if(!(p.v>=2)){const ph=/^[a-e][1-4]$/,mp={fd:"tec",en:"vel",fz:"flu",fx:"tim",bo:"gro"};
   n.oldLog=(p.oldLog||[]).concat(n.log.filter(l=>ph.test(l.ex)));n.log=n.log.filter(l=>!ph.test(l.ex));
   for(const k of["off","dur","base","goal","bpm"])for(const id in n[k])if(ph.test(id))delete n[k][id];
@@ -341,7 +351,7 @@ function genWeek(wk,src){const pad=!!src,min=S.prof.min,days=[],mins=[],tw={},di
   const ord=wn*SD.length+si;let D=[],sum=0;const add=k=>{if(sum+mn(k)<=min&&!D.includes(k)){D.push(k);sum+=mn(k)}};
   if(pad){av.filter(k=>src.days[i].some(id=>(exOf(id)||{}).a==k)).sort((a,b)=>tw[a]-tw[b]).forEach(add);if(!D.length)add(av[ord%av.length])}
   else{pri.map((k,j)=>[k,(j+ord)%pri.length]).sort((a,b)=>tw[a[0]]-tw[b[0]]||a[1]-b[1]).forEach(x=>add(x[0]));if(rot.length)add(rot[ord%rot.length])}
-  /* un esercizio piu' lungo della quota dell'area (es. Improvvisazione, 10 min) entra una volta a settimana, se agli altri resta il minimo */
+  /* un esercizio piu' lungo della quota dell'area entra una volta a settimana, se agli altri resta il minimo */
   const share=Math.floor(min/D.length);let lg=null;
   if(D.length>1)for(const k of D){for(const [j,e] of pool[k].entries()){const d=dur(e.id);if(d<=share||didLong[e.id]||min-d<sum-mn(k))continue;
     if(prio(k)&&si<(wn*3+j*2+aIdx(e.id))%SD.length)continue;lg={k,e};break}if(lg)break}
@@ -409,9 +419,27 @@ function bindHome(){if(barIO){barIO.disconnect();$$("#view .bar").forEach(b=>{b.
  $$("#view .row[data-x]").forEach(r=>r.onclick=()=>{/* ultimo log + 2 BPM; senza log la base (gli esercizi a BPM fissi restano fissi) */
   const id=r.dataset.x,L=logs(id).at(-1),td=iso(new Date()),wk=monday(td),i=Math.round((new Date(td+"T12:00")-new Date(wk+"T12:00"))/864e5);
   playEx(id,td,fixB(id)||Math.max(20,Math.min(300,L?L.v+2:base(id))),planDur(wk,i,id))});if($("#goprof"))$("#goprof").onclick=()=>go("std")}
+/* ---- spartiti ---- S.spos = {esercizio: numero della riga a cui si era arrivati}: la volta dopo si riparte da li' */
+const spOf=id=>SPART[(exOf(id)||{}).r]||null,spGo=id=>{const sp=spOf(id);return sp?Math.max(0,sp.righe.findIndex(r=>r[0]==(S.spos||{})[id]))*sp.rep:0},
+ spSave=(id,k)=>{const sp=spOf(id),n=sp.righe[Math.floor(k/sp.rep)%sp.righe.length][0];if((S.spos=S.spos||{})[id]!==n){S.spos[id]=n;save()}};
+const SPX=[0,1].flatMap(b=>Array.from({length:8},(_,i)=>48+b*168+i*19+(i>3?5:0)));/* x delle 16 note */
+function spSvg([n,t]){const c=t.replace(/[^RL]/g,"");let h=`<text x="0" y="45" font-size="16" font-weight="800">${esc(n)}</text>`;
+ for(let i=0;i<5;i++)h+=`<path d="M24 ${24+i*8}H378" stroke="currentColor" stroke-width=".9"/>`;
+ h+='<path d="M24 23.5h3.6v33H24zM374.4 23.5h3.6v33h-3.6z"/><path d="M31 24v32M201 24v32M371 24v32" stroke="currentColor" stroke-width="1.2"/>'+[35.5,366.5].map(x=>`<circle cx="${x}" cy="36" r="1.7"/><circle cx="${x}" cy="44" r="1.7"/>`).join("");
+ let g="";SPX.forEach((x,i)=>{h+=`<text x="${x}" y="75" text-anchor="middle" font-size="14" font-weight="600">${c[i]||""}</text>`;
+  g+=`<ellipse cx="${x}" cy="36" rx="5.3" ry="3.7" transform="rotate(-22 ${x} 36)"/><path d="M${x+4.6} 35V9" stroke="currentColor" stroke-width="1.2"/>`;
+  if(i%4==0)g+=`<path d="M${x+4} 7h${SPX[i+3]-x+1.2}v4.6h-${SPX[i+3]-x+1.2}z"/>`});
+ h+=`<g class="nts" fill="currentColor">${g}</g>`;
+ return`<svg viewBox="0 4 380 76" fill="currentColor" role="img" aria-label="Riga ${esc(n)}: ${esc(t)}">${h}</svg>`}
+/* k = battuta dall'inizio (mai negativa), f = punto dentro la battuta (0-1), on = false nella battuta di conto.
+   I pallini contano le ripetizioni, la lineetta segue il tempo; al cambio di riga lampeggiano le note */
+function spDraw(el,sp,k,f,on){const p=Math.floor(k/sp.rep)%sp.righe.length,key=p+"";
+ if(el.dataset.k!=key){const ch=el.dataset.k!==undefined;el.dataset.k=key;el.innerHTML=`<div class="spr${ch?" new":""}"><i class="spc"></i>${spSvg(sp.righe[p])}</div><div class="spn">${"<i></i>".repeat(sp.rep)}</div>`}
+ const c=el.querySelector(".spc");c.hidden=!on;if(on){const q=Math.min(15.999,f*16),a=Math.floor(q),x=SPX[a],y=a<15?SPX[a+1]:374;c.style.left=(x+(y-x)*(q-a))/3.8+"%"}
+ const rp=on?k%sp.rep:-1;if(el.dataset.r!=key+"/"+rp){el.dataset.r=key+"/"+rp;el.querySelectorAll(".spn i").forEach((x,i)=>x.classList.toggle("on",i<=rp))}}
 /* metronomo di un esercizio: alla fine salva il log con questi BPM */
 function playEx(id,date,bpm,mn){
-  timer({title:exOf(id).n,sec:mn*60,col:exOf(id).a,bpm,meter:exOf(id).m,sub:exOf(id).s,x:exOf(id).x,tr:exOf(id).t,bs:exOf(id).b?bassLine():null,
+  timer({title:exOf(id).n,sec:mn*60,col:exOf(id).a,bpm,meter:exOf(id).m,sub:exOf(id).s,x:exOf(id).x,tr:exOf(id).t,gv:exOf(id).g,bs:exOf(id).b?bassLine():null,sp:spOf(id),sp0:spGo(id),spK:k=>spSave(id,k),
    onEnd:()=>{S.log.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),ex:id,d:date,ts:Date.now(),v:bpm,m:mn,cl:"",te:"",cm:""});save();return "Salvato nel diario: "+f1(bpm)+" "+UNIT},
    onDone:()=>{if(page=="allen"||page=="home"){const y=scrollY;go(page);scrollTo(0,y)}}})}
 /* ---- log ---- */
@@ -549,14 +577,14 @@ function stdp(){const P=S.prof,H2='<h2 class="h2" style="font-size:19px!importan
  for(const [k,n] of AREAS){h+=`<div class="arh" style="color:${CAT[k]}"><b>${esc(n)}</b><label>priorità<span class="sw"><input type="checkbox" data-pri="${k}"${prio(k)?" checked":""} aria-label="Priorità ${esc(n)}"><i></i></span></label></div>`;
   for(const e of EX.filter(x=>x.a==k))h+=`<label class="frow exr"><span>${esc(e.n)}</span><span class="sw"><input type="checkbox" data-on="${e.id}"${isOn(e.id)?" checked":""}><i></i></span></label>`}
  h+=`</section></div><div><section class="card">${H2}Obiettivi, partenza e durata</h2>
- <p class="sub" style="margin:0 0 6px">Partenza: valore da cui parte la barra. Obiettivo: valore da raggiungere (in ${UNIT}). Avanzamento = (ultimo log − partenza) ÷ (obiettivo − partenza). Di default da ${P.b} a ${P.g}; il campo vuoto usa il valore predefinito. Durata in minuti.</p>
+ <p class="sub" style="margin:0 0 6px">Partenza: valore da cui parte la barra. Obiettivo: valore da raggiungere (in ${UNIT}). Avanzamento = (ultimo log − partenza) ÷ (obiettivo − partenza). Di default da <span data-d="b">${f1(P.b)}</span> a <span data-d="g">${f1(P.g)}</span>; il campo vuoto usa il valore predefinito. Durata in minuti.</p>
  <div class="frow"><span>Predefiniti per tutti</span><span style="display:flex;gap:8px"><input class="pin3" inputmode="decimal" id="db" value="${P.b}" aria-label="Partenza predefinita"><input class="pin3" inputmode="decimal" id="dg" value="${P.g}" aria-label="Obiettivo predefinito"><span style="width:62px"></span></span></div>
  <div class="hd3"><span>partenza</span><span>obiettivo</span><span>min</span></div>`;
  for(const [k,n] of AREAS){h+=`<div class="arh" data-ga="${k}" style="color:${CAT[k]}"><b>${esc(n)}</b></div>`;for(const e of EX.filter(x=>x.a==k))h+=`<div class="frow gor" data-gr="${e.id}"><span>${esc(e.n)}</span><span style="display:flex;gap:8px">${e.f?`<span class="fxn">${e.f} ${UNIT} fissi</span>`:`<input class="pin3" inputmode="decimal" data-bs="${e.id}" placeholder="${f1(P.b)}" value="${S.base[e.id]??""}" aria-label="Partenza ${esc(e.n)}"><input class="pin3" inputmode="decimal" data-gl="${e.id}" placeholder="${f1(P.g)}" value="${S.goal[e.id]??""}" aria-label="Obiettivo ${esc(e.n)}">`}<input class="pin3" inputmode="numeric" data-du="${e.id}" value="${dur(e.id)}" aria-label="Durata ${esc(e.n)}"></span></div>`}
  h+=`</section><section class="card">${H2}Suono del metronomo</h2><p class="sub" style="margin:0 0 4px">Tocca per sceglierlo; senti l’anteprima.</p>`;
  SOUNDS.forEach((n,i)=>{h+=`<div class="frow snd" data-snd="${i}"><span class="rd${(P.snd||0)==i?" on":""}"></span><span style="flex:1">${n}</span><button class="small" data-try aria-label="Ascolta ${n}">▶</button></div>`});
  h+=`</section><section class="card">${H2}Suono della clave</h2>`;
- CLVN.forEach((n,i)=>{h+=`<div class="frow snd" data-csnd="${i}"><span class="rd${(P.clv||0)==i?" on":""}"></span><span style="flex:1">${n}</span><button class="small" data-try aria-label="Ascolta ${n}">▶</button></div>`});
+ CLVN.forEach((n,i)=>{h+=`<div class="frow snd" data-csnd="${i}"><span class="rd${(P.csn||0)==i?" on":""}"></span><span style="flex:1">${n}</span><button class="small" data-try aria-label="Ascolta ${n}">▶</button></div>`});
  h+=`</section>
  <section class="card" style="background:var(--bg)">
  <div class="top" style="margin-top:8px"><button id="ex">Esporta backup</button><label class="btn">Importa backup<input type="file" id="im" accept=".json,.txt" hidden></label></div>
@@ -571,13 +599,14 @@ function bindStd(){
  /* obiettivi, partenza e durata: solo gli esercizi attivi, e le aree che ne hanno */
  const vis=()=>{$$("[data-gr]").forEach(x=>x.hidden=!isOn(x.dataset.gr));$$("[data-ga]").forEach(x=>x.hidden=!EX.some(e=>e.a==x.dataset.ga&&isOn(e.id)));$("#view .hd3").hidden=!EX.some(e=>isOn(e.id))};vis();
  $$("[data-on]").forEach(c=>c.onchange=()=>{if(c.checked)delete S.off[c.dataset.on];else S.off[c.dataset.on]=1;save();vis()});
- const dflt=(el,key)=>el.onchange=()=>{const n=num(el.value);if(n===null||n<0){el.value=S.prof[key];return}S.prof[key]=n;save()};
+ /* i predefiniti compaiono subito nei campi vuoti degli esercizi, mentre si scrive */
+ const dflt=(el,key)=>{el.oninput=()=>{const n=num(el.value);if(n===null||n<0)return;S.prof[key]=n;save();const t=f1(n);$$(key=="b"?"[data-bs]":"[data-gl]").forEach(x=>x.placeholder=t);$$(`[data-d="${key}"]`).forEach(x=>x.textContent=t)};el.onchange=()=>{const n=num(el.value);if(n===null||n<0)el.value=S.prof[key]}};
  dflt($("#db"),"b");dflt($("#dg"),"g");
  const per=(sel,attr,store)=>$$(sel).forEach(el=>el.onchange=()=>{const id=el.dataset[attr],v=el.value.trim();if(v==="")delete S[store][id];else{const n=num(v);if(n===null||n<0){el.value=S[store][id]??"";return}S[store][id]=n}save()});
  per("[data-bs]","bs","base");per("[data-gl]","gl","goal");
  $$("[data-du]").forEach(el=>el.onchange=()=>{const id=el.dataset.du,n=Math.round(num(el.value)||0);if(n<1||n>60){el.value=dur(id);return}if(n==dDur(id))delete S.dur[id];else S.dur[id]=n;el.value=n;save()});
  $$("[data-snd]").forEach(r=>r.onclick=e=>{const i=+r.dataset.snd;if(e.target.closest("[data-try]")){sndPrev(i);return}S.prof.snd=i;save();$$("[data-snd] .rd").forEach((x,k)=>x.classList.toggle("on",k==i));sndPrev(i)});
- $$("[data-csnd]").forEach(r=>r.onclick=e=>{const i=+r.dataset.csnd;if(!e.target.closest("[data-try]")){S.prof.clv=i;save();$$("[data-csnd] .rd").forEach((x,k)=>x.classList.toggle("on",k==i))}clvPrev(i)});
+ $$("[data-csnd]").forEach(r=>r.onclick=e=>{const i=+r.dataset.csnd;if(!e.target.closest("[data-try]")){S.prof.csn=i;save();$$("[data-csnd] .rd").forEach((x,k)=>x.classList.toggle("on",k==i))}clvPrev(i)});
  $("#ex").onclick=doExport;
  $("#im").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>importPop(r.result);r.readAsText(f);e.target.value=""}}
 async function share(txt,name,type){
@@ -638,8 +667,8 @@ const recs=()=>RECP=RECP||new Promise((ok,no)=>{if(window.SUONI)return ok();cons
 /* colpo di batteria vero per un evento dell'improvvisazione: il campione dipende dalla forza e si alterna, cosi' due colpi di fila non sono identici */
 const RN={kick:2,sn:2,gh:2,rim:2,tm:2,ft:2,hh:2,rd:2},RC={};
 function drumW(e){if(!REC.ok)return DRM[e.n];const k=e.n=="sn"&&e.v<.3?"gh":e.n=="kick"&&e.v<.6?"kickm":e.n=="hh"&&e.v>.78?"hhf":e.n;return REC[k+(RC[k]=((RC[k]||0)+1)%(RN[k]||1))]}
-/* suoni della clave: 0 e 1 registrati, 2 sintetico */
-const CLVN=["Clave","Crosstick","Woodblock sintetico"],clvW=(i=S.prof.clv||0)=>i<2&&REC.ok?REC["clv"+i]:DRM.clv;
+/* suoni della clave: 0 sintetico (predefinito), 1 e 2 registrati */
+const CLVN=["Woodblock sintetico","Clave","Crosstick"],clvW=(i=S.prof.csn||0)=>i&&REC.ok?REC["clv"+(i-1)]:DRM.clv;
 /* batteria sintetizzata per "Scambi di 4": grancassa, rullante (anche colpo sul bordo, "rim", per la clave), hi-hat, ride (solo nello swing), tom e floor tom, a imitazione di una batteria vera */
 const DRM={};let DRMP=null;
 const drums=()=>DRMP=DRMP||(async()=>{const env=(g,v,d,t=0)=>{g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d)},
@@ -694,6 +723,45 @@ function improvPhrase(force){const out=[],R=Math.random,pk=a=>a[Math.floor(R()*a
      if(pt[i]=="1")hit(ins,bar,b+i/n,i==0?.66:R()<.35?.6:.42);else if(!muto&&R()<.12)hit("sn",bar,b+i/n,.18)}
     if(b&&!muto&&R()<.3)hit("kick",bar,b,.5)}}}
  out.st=st;out.nf=nf/16;return out}
+/* groove casuale di 4 misure (4/4) per "Groove costante" e "Groove lento": due misure (la seconda e' una variante della prima) ripetute uguali.
+   In sedicesimi: funk, lineare, rock, mezzo tempo, disco, samba, afrobeat, hip hop swingato. In terzine: jazz, shuffle, mezzo tempo shuffle.
+   Suonabile con un solo pedale: mai tre colpi di cassa di fila, e sopra i 105 BPM mai due sedicesimi attaccati */
+const GRV={funk:3,lineare:2,rock:2,mezzo:1,disco:1,samba:1,afro:1,hiphop:3,mezzoshuffle:2,jazz:2,shuffle:1};let grvL="";
+function groovePhrase(bpm,force){const R=Math.random,P=p=>R()<p,pk=a=>a[Math.floor(R()*a.length)],A=[],L=[];for(const k in GRV)if(k!=grvL)for(let i=0;i<GRV[k];i++)L.push(k);
+ const st=grvL=force||pk(L),cy=P(.45)?"rd":"hh",tri=["mezzoshuffle","jazz","shuffle"].includes(st),n=tri?3:4,sw=st=="hiphop"?.05+R()*.05:0,
+  add=(k,i,v,b)=>{const t=i%n;A.push({n:k,i,b,v,q:Math.floor(i/n)+t/n+(sw&&t%2?sw:0)})},shuf=a=>{const c=a.slice();for(let i=c.length;i>1;){const j=Math.floor(R()*i--);[c[i],c[j]]=[c[j],c[i]]}return c};
+ /* cassa: parte dall'1, poi m colpi scelti tra ps; no = passi gia' occupati dal rullante forte */
+ const near=(K,i)=>{const T=n*4,h=x=>K.includes((x+T)%T),c=(h(i-1)?1+(h(i-2)?1:0):0)+(h(i+1)?1+(h(i+2)?1:0):0);return bpm>105||tri?c>0:c>1},
+  kicks=(ps,m,no)=>{const K=[0];for(const i of shuf(ps))if(K.length<=m&&!no.includes(i)&&!near(K,i))K.push(i);return K},
+  vary=(K,ps,no)=>{const V=K.slice(),x=pk(V.slice(1));if(x)V.splice(V.indexOf(x),1);let k=pk([1,1,2]);for(const i of shuf(ps))if(k&&i!=x&&!no.includes(i)&&!V.includes(i)&&!near(V,i)){V.push(i);k--}return V},
+  bass=(K,b,v=.72)=>K.forEach(i=>add("kick",i,i?v:1.14,b)),
+  /* piatto in sedicesimi con accenti (a due mani sopra gli 85 BPM: dove c'e' il rullante il piatto tace), oppure in ottavi */
+  cym=(b,sn,full)=>{const all=full&&bpm<=125;for(let i=0;i<16;i++){if(!all&&i%2)continue;if(all&&bpm>85&&sn.includes(i))continue;add(cy,i,i%4==0?.85:i%4==2?(all?.62:.55):.38,b)}},
+  ghost=(b,ps,p,no,v=.18)=>ps.forEach(i=>{if(!no.includes(i)&&P(p))add("sn",i,v,b)}),
+  open=(b,ps)=>{const i=pk(ps),x=A.find(z=>z.n=="hh"&&z.b==b&&z.i==i);if(x){x.n="ho";x.v=.72}},foot=b=>{if(cy=="rd")for(const i of[n,3*n])add("hh",i,.4,b)};
+ const odd=[1,3,5,7,9,11,13,15],sync=[3,6,7,9,10,11,14,15],full=P(.6);
+ if(["funk","rock","hiphop","mezzo"].includes(st)){const half=st=="mezzo",m={funk:3,rock:2,hiphop:3,mezzo:3}[st],
+   s0=half?[8]:[4,12],s1=half?pk([[8],[8],[8,15]]):st=="rock"?pk([s0,s0,s0,[4,10]]):pk([s0,s0,[4,11],[4,13],[7,12]]),ps=half?[2,3,5,6,7,10,11,13,14,15]:sync.concat(st=="rock"?[8,8]:[2,13]),K0=kicks(ps,m,s0),K1=vary(K0,ps,s1);
+  [[s0,K0],[s1,K1]].forEach(([sn,K],b)=>{bass(K,b);sn.forEach(i=>add("sn",i,st=="rock"?.73:.78,b));const f=full&&st!="rock"||st=="mezzo";cym(b,sn,f);
+   /* ghost notes: vicino ai colpi forti e nei buchi della cassa; con il piatto a due mani solo sugli ottavi vuoti */
+   const no=sn.concat(K);if(!(f&&bpm>85&&bpm<=125))ghost(b,odd.concat(8),st=="funk"?.24:st=="rock"?.08:.17,no);foot(b)});
+  if(cy=="hh")open(pk([0,1]),pk([[6],[14],[10],[6,14]]));if(cy=="hh"&&P(.5))open(1,[14])}
+ else if(st=="lineare"){/* una mano o un piede alla volta */
+  for(let b=0;b<2;b++){let last="",run=0,lk=0;const seq=[];for(let i=0;i<16;i++){let c;if(i==0)c="K";else if(i==4||i==12)c="S";else{const o=["H","H","H","H","H","G","K","K"].filter(x=>!(x==last&&run>1)&&!(x=="K"&&(last=="K"&&(bpm>105||lk>1)))&&!(x=="K"&&(i==3||i==11)&&P(.5)));c=pk(o)}
+    run=c==last?run+1:1;lk=c=="K"?lk+1:0;last=c;seq.push(c)}
+   seq.forEach((c,i)=>{if(c=="K"){add("kick",i,i?.74:1.14,b);if(!i)add(cy,0,.85,b)}else if(c=="S")add("sn",i,.78,b);else if(c=="G")add("sn",i,.2,b);else add(cy=="hh"&&i==14&&b?"ho":cy,i,i%2?.6:.75,b)})}}
+ else if(st=="disco"){const K0=[0,4,8,12],x=pk([[],[7],[15],[10],[6]]).filter(i=>bpm<=105||i%4==2);[0,1].forEach(b=>{bass(b?K0.concat(x):K0,b,.84);[4,12].forEach(i=>add("sn",i,.76,b));
+   for(let i=0;i<16;i++){if(bpm>85&&i%8==4)continue;if(i%4==2)add(cy=="hh"?"ho":"rd",i,.78,b);else if(bpm<=125||i%2==0)add(cy,i,i%4?.4:.6,b)}ghost(b,[7,15],.2,[4,12].concat(x))})}
+ else if(st=="samba"){const rm=pk([[0,3,6,10,12],[0,2,5,8,11,14],[2,6,9,12,14]]),rv=pk([[0,3,6,10,13],[2,5,8,10,14],[0,3,7,10,14]]);[rm,rv].forEach((x,b)=>{for(const i of bpm>105?[0,4,7,8,12,15]:[0,3,4,7,8,11,12,15])add("kick",i,i?i%4?.48:.64:1.14,b);x.forEach(i=>add("rim",i,.72,b));if(cy=="rd"){for(let i=0;i<16;i+=2)add("rd",i,i%4?.72:.55,b);foot(b)}else for(let i=0;i<16;i++)if(bpm<=110||i%2==0)add("hh",i,i%4==2?.75:i%4==0?.6:.38,b)})}
+ else if(st=="afro"){const K0=kicks([3,6,7,10,14,11],3,[]),K1=vary(K0,[3,6,7,10,11,14],[]);[K0,K1].forEach((K,b)=>{bass(K,b,.74);const sn=b?pk([[4,12],[4,11],[5,12]]):[4,12];sn.forEach(i=>add("sn",i,.7,b));for(let i=0;i<16;i+=2)add(cy,i,i%4?.82:.58,b);if(bpm<=100)[pk([3,7]),pk([11,15])].forEach(i=>add(cy,i,.4,b));ghost(b,odd,.13,sn.concat(K));if(cy=="hh")open(b,[6,14]);foot(b)})}
+ else if(st=="jazz"){[0,1].forEach(b=>{if(cy=="rd"){for(const [i,v] of[[0,.8],[3,1],[5,.64],[6,.8],[9,1],[11,.64]])add("rd",i,v,b);foot(b)}else for(const [k,i,v] of[["ho",0,.6],["hh",3,.9],["hh",5,.6],["ho",6,.6],["hh",9,.9],["hh",11,.6]])add(k,i,v,b);
+   /* rullante e cassa si dividono le note del comping */let l=9;for(const i of shuf([2,4,5,7,8,10,11,3,9]).slice(0,pk([2,3,3])).sort((x,y)=>x-y)){if(P(.36)&&i-l>1){add("kick",i,.58,b);l=i}else add("sn",i,pk([.2,.38,.46]),b)}add("kick",0,1.1,b)})}
+ else{/* shuffle e mezzo tempo shuffle: terzine con ghost notes */const half=st=="mezzoshuffle",ps=half?[2,3,5,8,9,11]:[2,5,6,6,8,11],s0=half?[6]:[3,9],K0=kicks(ps,2,s0),s1=half&&P(.2)?[6,11]:s0,K1=vary(K0,ps,s1);
+  [[s0,K0],[s1,K1]].forEach(([sn,K],b)=>{bass(K,b,.66);sn.forEach(i=>add("sn",i,half?.78:.68,b));for(let i=0;i<12;i++)if(i%3!=1)add(cy,i,i%3?.52:.85,b);ghost(b,half?[1,4,7,10]:[1,2,4,5,7,8,10,11],half?.55:.14,sn.concat(K),.2);foot(b);if(cy=="hh"&&b)open(1,[11,8,5])})}
+ /* pulizia: niente colpi doppi nello stesso punto; troppe casse attaccate (anche a cavallo delle due misure): via le piu' deboli */
+ const T=n*8,ab=x=>x.b*n*4+x.i,seen={};A.sort((x,y)=>y.v-x.v);for(const x of A){const k=x.n+ab(x);if(seen[k])x.v=0;seen[k]=1}
+ for(const x of A.filter(x=>x.n=="kick"&&x.i&&x.v).reverse()){const on=d=>A.some(y=>y.n=="kick"&&y.v&&ab(y)==(ab(x)+d+T)%T),p=on(-1),z=on(1);if(bpm>105?p||z:(p&&(z||on(-2)))||(z&&on(2)))x.v=0}
+ const out=[];for(let bar=0;bar<4;bar++)for(const {n:k,q,v,b} of A)if(b==bar%2&&v>.01)out.push({n:k,bar,q,v:v*(.95+R()*.1)*.86});out.st=st;out.cy=cy;return out}
 /* linea di basso casuale di 2-4 battute (4/4), che poi si ripete uguale. Note: {q: inizio in quarti, d: durata, m: nota midi, v: volume}
    Stili: ogni schema e' [inizio, durata, grado (0 fondamentale, 2 terza, 4 quinta, 6 settima, 7 ottava), volume] dentro la battuta */
 const T3=1/3,BST={
@@ -723,7 +791,7 @@ function bassLine(force){const R=Math.random,pk=a=>a[Math.floor(R()*a.length)],s
 /* nota di basso (corda pizzicata: armoniche che si spengono in fretta), lunga len campioni */
 function bassTone(m,len){const f=440*2**((m-69)/12),B=new Float32Array(len);for(const [h,a,z] of [[1,.3,1.1],[2,.18,2.2],[3,.1,3.6],[4,.045,5.5]])for(let i=0;i<len;i++){const t=i/SR;B[i]+=a*Math.exp(-z*t)*Math.sin(6.283185307*f*h*t)}return B}
 /* clavi: un giro intero (lato da 3 + lato da 2) in una battuta. In 4/4 una casella = un sedicesimo (in 2/4 il giro dura 2 battute), in 6/8 un sedicesimo, in 12/8 un ottavo */
-const CLAVI={bin:[["Son 3-2","x..x..x...x.x..."],["Son 2-3","..x.x...x..x..x."],["Rumba 3-2","x..x...x..x.x..."],["Rumba 2-3","..x.x...x..x...x"],["Bossa 3-2","x..x..x...x..x.."],["Bossa 2-3","..x..x..x..x..x."]],
+const CLAVI={bin:[["Son 3-2","x..x..x...x.x..."],["Son 2-3","..x.x...x..x..x."],["Rumba 3-2","x..x...x..x.x..."],["Rumba 2-3","..x.x...x..x...x"],["Bossa 3-2","x..x..x...x..x.."],["Bossa 2-3","..x..x..x..x..x."],["Cascara 3-2","x.xx.x.xx.x.xx.x"],["Cascara 2-3","x.x.xx.xx.xx.x.x"]],
  ter:[["Son 3-2","x.x.x..x.x.."],["Son 2-3",".x.x..x.x.x."],["Rumba 3-2","x.x..x.x.x.."],["Rumba 2-3",".x.x..x.x..x"]]};
 const clvFor=m=>({"4/4":CLAVI.bin,"2/4":CLAVI.bin,"6/8":CLAVI.ter,"12/8":CLAVI.ter})[m||"4/4"]||null,BMAX=300;
 /* nota di basso vera: il campione piu' vicino, portato all'altezza giusta (interpolazione sinc). Elettrico per funk e dritto, contrabbasso per gli altri */
@@ -734,23 +802,24 @@ function bassRec(m,len,st){const p=BEL.includes(st)?"e":"m";let k=0;for(const x 
  return B}
 /* costruisce il file audio, battuta per battuta. Ogni battuta ha un numero B (da b0 in poi) da cui dipende tutto:
    x: accento acuto ogni x suddivisioni; tr: 4 misure di batteria, 4 di metronomo; bs: linea di basso (solo 4/4); clv: clave;
+   gv: groove da ripetere; 4 misure di metronomo, 4 di groove, e due di groove al posto del conto (goff: stessa durata, ma tutto metronomo);
    gap {on,off}: battute con e senza suono; tt {inc,ev}: +inc BPM ogni ev battute; prep: battuta di conto; sec: durata (0 = senza limite).
    Oltre gli 11 minuti suona in ciclo un blocco di circa 5 minuti; con i BPM che cambiano, invece, un pezzo da 10 minuti dopo l'altro (cont) */
 function track(c,ck,bl){const M=METERS[c.meter||"4/4"]||METERS["4/4"],sub=c.sub||1,K=M.n*sub,b0=c.b0||0,g=c.gap,gn=g?g.on+g.off:1,spb=(c.meter||"4/4").endsWith("/8")?12:M.n*4,
  bpmA=B=>c.tt?Math.min(BMAX,Math.max(c.bpm,c.bpm+c.tt.inc*Math.floor(Math.max(0,B)/c.tt.ev))):c.bpm,bl4=b=>Math.round(60/b*M.n*SR),gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a/gcd(a,b)*b,
- fix=!c.tt||bpmA(b0)>=BMAX,l0=bl4(bpmA(b0)),sec=Math.round((c.sec||0)*SR),pr=c.prep?1:0,lng=!sec||pr*l0+sec>660*SR,loop=fix&&lng,cont=!fix&&lng,bars=[];
- let p=0,B=b0,LN=sec;const add=(prep,n)=>{const b=bpmA(n),l=bl4(b),imp=!prep&&!!c.tr&&n%8<4;bars.push({s:p,l,bpm:b,B:n,prep,imp,mute:!prep&&!!g&&n%gn>=g.on&&!imp});p+=l};
- if(pr)add(1,b0);
- if(loop){const U=[c.tr?8:1,c.bs?c.bs.n:1,c.x||1,gn,c.clv?c.clv.length/gcd(c.clv.length,spb):1].reduce(lcm),n=U*Math.max(1,Math.round(300*SR/l0/U));while(bars.length<n)add(0,B++);
-  if(sec&&c.tr){let k=Math.ceil(sec/l0-.001);while((b0+k)%8)k++;LN=k*l0}}
- else{const lim=pr*l0+(cont?600*SR:sec);while(p<lim-l0*.001||(c.tr&&B%8))add(0,B++);if(cont||c.tr)LN=p-pr*l0}
- const end=loop?p:pr*l0+LN,N=loop||cont?end:end+bl.length,W=new Int16Array(22+N),D=W.subarray(22),mx=Math.max(...bars.map(b=>b.l)),TL=Math.max(Math.round(1.25*SR),mx),F=new Float32Array(mx+TL),xt=!!(c.bs||c.clv||c.tr),cg=c.bs?.8:1,bg=(c.clv?1:1.5)*(REC.ok?1.25:1);/* cg, bg: volume di click e basso */
+ fix=!c.tt||bpmA(b0)>=BMAX,l0=bl4(bpmA(b0)),sec=Math.round((c.sec||0)*SR),pr=c.prep?c.gv?2:1:0,lng=!sec||pr*l0+sec>660*SR,loop=fix&&lng,cont=!fix&&lng,bars=[];
+ let p=0,B=b0,LN=sec;const add=(prep,n)=>{const b=bpmA(n),l=bl4(b),imp=c.gv?!c.goff&&(!!prep||n%8>3):!prep&&!!c.tr&&n%8<4;bars.push({s:p,l,bpm:b,B:n,prep,imp,mute:!prep&&!!g&&n%gn>=g.on&&!imp});p+=l};
+ for(let i=1;i<=pr;i++)add(i,b0);
+ if(loop){const U=[c.tr||c.gv?8:1,c.bs?c.bs.n:1,c.x||1,gn,c.clv?c.clv.length/gcd(c.clv.length,spb):1].reduce(lcm),n=U*Math.max(1,Math.round(300*SR/l0/U));while(bars.length<n)add(0,B++);
+  if(sec&&(c.tr||c.gv)){let k=Math.ceil(sec/l0-.001);while((b0+k)%(c.gv?4:8))k++;LN=k*l0}}
+ else{const lim=pr*l0+(cont?600*SR:sec);while(p<lim-l0*.001||(c.tr&&B%8)||(c.gv&&B%(cont?8:4)))add(0,B++);if(cont||c.tr||c.gv)LN=p-pr*l0}
+ const end=loop?p:pr*l0+LN,N=loop||cont?end:end+bl.length,W=new Int16Array(22+N),D=W.subarray(22),mx=Math.max(...bars.map(b=>b.l)),TL=Math.max(Math.round(1.25*SR),mx),F=new Float32Array(mx+TL),xt=!!(c.bs||c.clv||c.tr||(c.gv&&!c.goff)),cg=c.bs?.8:1,bg=(c.clv?1:1.5)*(REC.ok?1.25:1);/* cg, bg: volume di click e basso */
  const mix=(w,at,v,n)=>{n=Math.min(n||w.length,F.length-at);for(let i=0;i<n;i++)F[at+i]+=w[i]*v},ln=w=>{if(!w.n0){let i=w.length;while(i>1&&Math.abs(w[i-1])<1e-4)i--;w.n0=i}return w.n0};
  const q15=x=>{if(xt){const a=Math.abs(x);if(a>.7)x=Math.sign(x)*(.7+.3*Math.tanh((a-.7)/.3))}return Math.max(-1,Math.min(1,x))*32767};
  const tones={},td=c.bs?Math.max(...c.bs.nt.map(n=>n.d)):0,tone=m=>tones[m]=tones[m]||(REC.ok?bassRec(m,Math.ceil(td/4*mx)+2,c.bs.st):bassTone(m,Math.ceil(td/4*mx)+2)),cw=c.clv?clvW():null;let ph=null;
  for(const b of bars){const {l,B}=b;
-  if(b.imp){if(!ph||B%8==0)ph=improvPhrase();const at=e=>e.bar*4+e.q;
-   for(const e of ph)if(e.bar==B%8){let w=drumW(e),n=0;/* l'hi-hat aperto si chiude al colpo di hi-hat dopo */if(e.n=="ho"&&REC.ok){const x=Math.min(99,...ph.filter(z=>(z.n=="hh"||z.n=="ho")&&at(z)>at(e)+.01).map(at))-at(e);n=Math.round(x/4*l);if(n<w.length){const m=Math.min(900,n>>1);w=w.slice(0,n);for(let i=0;i<m;i++)w[n-1-i]*=i/m}}mix(w,Math.round(e.q/4*l),e.v*1.55)}}
+  if(b.imp){const bar=c.gv?(b.prep?b.prep-1:B%8-4):B%8;if(c.gv)ph=c.gv;else if(!ph||!bar)ph=improvPhrase();const at=e=>e.bar*4+e.q;
+   for(const e of ph)if(e.bar==bar){let w=drumW(e),n=0;/* l'hi-hat aperto si chiude al colpo di hi-hat dopo */if(e.n=="ho"&&REC.ok){const x=Math.min(99,...ph.filter(z=>(z.n=="hh"||z.n=="ho")&&at(z)>at(e)+.01).map(at))-at(e);n=Math.round(x/4*l);if(n<w.length){const m=Math.min(900,n>>1);w=w.slice(0,n);for(let i=0;i<m;i++)w[n-1-i]*=i/m}}mix(w,Math.round(e.q/4*l),e.v*1.55)}}
   else if(!b.mute){if(!c.clv||b.prep)/* con la clave il click tace, tranne nella battuta di conto */for(let k=0;k<K;k++){const bt=Math.floor(k/sub),lv=!b.prep&&c.x?((B*K+k)%c.x==0?0:k%sub?3:2):k%sub?3:bt==0?0:M.acc.includes(bt)?1:2,w=ck[lv];mix(w,Math.round(k*l/K),cg,ln(w))}
    if(c.clv&&!b.prep)for(let j=0;j<spb;j++)if(c.clv[(B*spb+j)%c.clv.length]=="x")mix(cw,Math.round(j*l/spb),1);
    if(c.bs&&!b.prep)for(const n of c.bs.nt)if(Math.floor(n.q/4+1e-6)==B%c.bs.n){const w=tone(n.m),at=Math.round((n.q/4-B%c.bs.n)*l),len=Math.min(w.length,Math.round(n.d/4*l)),rl=Math.min(1600,len>>2);for(let i=0;i<len&&at+i<F.length;i++)F[at+i]+=w[i]*bg*n.v*(i<220?i/220:1)*(i>len-rl?(len-i)/rl:1)}}
@@ -764,19 +833,23 @@ function track(c,ck,bl){const M=METERS[c.meter||"4/4"]||METERS["4/4"],sub=c.sub|
 /* volume (0-1, in S.prof.vol). Su iPhone e iPad il volume di un <audio> non si puo' cambiare da una pagina: li' si riscrive il file gia' abbassato */
 const volG=()=>{const v=S.prof.vol??1;return v*v},VLIVE=(()=>{if(/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1))return false;try{const a=new Audio();a.volume=.5;return a.volume==.5}catch(e){return false}})();
 /* lettore: file audio; se il browser non lo accetta (per esempio in un'anteprima) ripiega su Web Audio */
-function player(k,ev,m=new Audio()){const mkU=()=>{const g=VLIVE?1:volG();let W=k.W;if(g<1){W=W.slice();for(let i=22;i<W.length;i++)W[i]*=g}return URL.createObjectURL(new Blob([W],{type:"audio/wav"}))};let url=mkU(),w0=0,dead=false,wa=null,want=0,live=false;
- m.onloadedmetadata=null;if(VLIVE)m.volume=volG();m.preload="auto";m.loop=k.loop;m.setAttribute("playsinline","");m.src=url;
+function player(k,ev,m=new Audio(),mu=false){const mkU=()=>{const g=VLIVE?1:volG();let W=k.W;if(g<1){W=W.slice();for(let i=22;i<W.length;i++)W[i]*=g}return URL.createObjectURL(new Blob([W],{type:"audio/wav"}))};let url=mkU(),w0=0,dead=false,wa=null,want=0,live=false;
+ m.onloadedmetadata=null;m.playbackRate=1;m.muted=mu;if(VLIVE)m.volume=volG();m.preload="auto";m.loop=k.loop;m.setAttribute("playsinline","");m.src=url;
  const wrap=(ct,w)=>k.loop?ct+k.len*Math.max(0,Math.round((w-ct)/k.len)):ct,now=()=>performance.now()/1000;
  const on=()=>{if(dead||live)return;live=true;w0=now()-want;ev.play()},offp=()=>{if(dead||!live)return;want=P.t();live=false;ev.pause()};
  m.onplaying=on;m.onpause=()=>{if(!m.ended&&!wa)offp()};m.onended=()=>{if(!dead&&ev.ended)ev.ended()};
  m.onerror=()=>{if(!dead&&!wa)fall()};
- const waGo=at=>{const s=ac.createBufferSource();s.buffer=wa.buf;s.loop=k.loop;if(!wa.g){wa.g=ac.createGain();wa.g.gain.value=volG();wa.g.connect(ac.destination)}s.connect(wa.g);s.start(0,at%k.len);wa.s=s;wa.t0=ac.currentTime-at;want=at;on()};
+ const waGo=at=>{const s=ac.createBufferSource();s.buffer=wa.buf;s.loop=k.loop;if(!wa.g){wa.g=ac.createGain();wa.g.gain.value=mu?0:volG();wa.g.connect(ac.destination)}s.connect(wa.g);s.start(0,at%k.len);wa.s=s;wa.t0=ac.currentTime-at;want=at;on()};
  const fall=()=>{if(!audio())return;const b=ac.createBuffer(1,k.N,SR),f=b.getChannelData(0);for(let i=0;i<k.N;i++)f[i]=k.D[i]/32768;wa={buf:b};waGo(want)};
- const P={el:m,get mode(){return wa?"wa":"file"},t:()=>!live?want:wa?ac.currentTime-wa.t0:wrap(m.currentTime,now()-w0),
+ const P={el:m,get live(){return live},
+  /* muto senza fermarsi: su iPhone e iPad "muted" funziona, il volume no */
+  mute(b){mu=b;m.muted=b;if(wa&&wa.g)wa.g.gain.value=b?0:volG();if(!b)m.playbackRate=1},set(t){want=t},
+  /* tiene allineata la copia muta a quella che si sente, correggendo di pochissimo la velocita' */
+  sync(t){if(wa||!live)return;const d=t-P.t();if(Math.abs(d)>.25)m.currentTime=k.loop?t%k.len:t;else m.playbackRate=Math.abs(d)<.006?1:1+Math.max(-.12,Math.min(.12,d))},get mode(){return wa?"wa":"file"},t:()=>!live?want:wa?ac.currentTime-wa.t0:wrap(m.currentTime,now()-w0),
   play(at){want=at;if(wa){audio();waGo(at);return}const x=k.loop?at%k.len:at;if(Math.abs(m.currentTime-x)>.001)m.currentTime=x;const p=m.play();if(p)p.catch(e=>{if(dead||wa)return;if(e.name=="NotSupportedError")fall();else if(e.name!="AbortError")ev.pause()})},
   pause(){if(wa){want=P.t();try{wa.s.stop()}catch(e){}live=false;ev.pause()}else m.pause()},
   /* end: dito alzato dalla barra (su iPhone e iPad il file si cambia solo allora, ripartendo dallo stesso punto) */
-  vol(end){if(wa){if(wa.g)wa.g.gain.value=volG();return}if(VLIVE){m.volume=volG();return}if(!end)return;
+  vol(end){if(wa){if(wa.g)wa.g.gain.value=mu?0:volG();return}if(VLIVE){m.volume=volG();return}if(!end)return;
    const was=live,t=P.t();want=t;live=false;m.pause();URL.revokeObjectURL(url);url=mkU();m.src=url;const x=k.loop?t%k.len:t;m.onloadedmetadata=()=>{m.onloadedmetadata=null;if(!dead&&Math.abs(m.currentTime-x)>.02)m.currentTime=x};if(was)P.play(t)},
   kill(keep){dead=true;if(wa)try{wa.s.stop()}catch(e){}m.pause();if(!keep)m.removeAttribute("src");URL.revokeObjectURL(url)}};
  return P}
@@ -790,15 +863,15 @@ const IPAUSE='<svg width="104" height="104" viewBox="0 0 24 24" fill="currentCol
 function lockT(T){try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(l=>{if(tmr===T&&T.phase!="end")T.lock=l;else l.release()}).catch(()=>{})}catch(e){}}
 function mSess(T,o){const q=navigator.mediaSession;if(!q)return;try{if(!T){q.metadata=null;q.playbackState="none";for(const a of["play","pause"])q.setActionHandler(a,null);return}
  q.metadata=new MediaMetadata({title:o.title,artist:f1(o.bpm)+" "+UNIT+" · "+(o.meter||"4/4"),album:"RythMax"});q.setActionHandler("play",()=>T.go());q.setActionHandler("pause",()=>T.stop())}catch(e){}}
-function killT(){if(!tmr)return;clearInterval(tmr.iv);cancelAnimationFrame(tmr.raf);tmr.pl&&tmr.pl.kill();mSess(null);try{tmr.lock&&tmr.lock.release()}catch(e){}const e=tmr.el;tmr=null;e.remove()}
+function killT(){if(!tmr)return;clearInterval(tmr.iv);cancelAnimationFrame(tmr.raf);(tmr.pls||[tmr.pl]).forEach(p=>p&&p.kill());mSess(null);try{tmr.lock&&tmr.lock.release()}catch(e){}const e=tmr.el;tmr=null;e.remove()}
 /* sfondo del timer: colore dell’area dell’esercizio; a caso (mai due volte di fila lo stesso) per il metronomo libero */
 const TCOL=AREAS.map(a=>a[0]).concat("pri");
 function timer(o){killT();try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}const M=METERS[o.meter||"4/4"]||METERS["4/4"],prep=o.prep===0?0:M.n,free=!(o.sec>0);
  const ds=M.n<=4?44:M.n<=6?36:M.n<=8?30:22;
- const el=document.createElement("div");el.id="tm";el.className=prep?"prep":"work";
- el.innerHTML=`<button id="tx" aria-label="Chiudi"><svg width="40" height="40" viewBox="0 0 40 40" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4L36 36M36 4L4 36"/></svg></button><div${o.nt?' class="nt"':""}>${o.nt?"":`<div id="tset">${esc(o.title)}</div>`}<div id="tops">${["gap","clv","tt"].map(k=>`<button data-op="${k}"></button>`).join("")}</div></div><div id="tmid"><div id="tring"><svg viewBox="0 0 320 320" fill="none" stroke-width="20" aria-hidden="true"><circle id="tdisc" cx="160" cy="160" r="155" style="fill:var(--bg)"/><circle cx="160" cy="160" r="145" stroke="#000" stroke-opacity=".18"/></svg><i id="tfill"></i><svg id="tcap" viewBox="0 0 320 320" aria-hidden="true"><circle r="10" style="opacity:0"/><circle r="10" style="opacity:0"/></svg><div><div id="tph">${prep?"Pronti":""}</div><div id="tnum">${prep?prep:free?"0:00":mmss(o.sec)}</div><div id="tbpm">${o.bpm?`<span id="tbv">${f1(o.bpm)}</span> ${UNIT} · ${o.meter||"4/4"}${o.tr?"<br><small>batteria ↔ metronomo</small>":(o.sub||1)>1?"<br><small>"+SUBN[o.sub]+(o.x?", accento ogni "+o.x:"")+"</small>":""}`:""}</div></div></div>${o.bpm?`<div id="tdots"${M.n==12?' style="max-width:210px"':""}>${Array.from({length:M.n},()=>`<i style="width:${ds}px;height:${ds}px"></i>`).join("")}</div>`:""}<div id="tinfo"></div></div><div id="tbot"><label id="tvol"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><input type="range" min="0" max="100" value="${Math.round((S.prof.vol??1)*100)}" aria-label="Volume"></label><button id="tplay" aria-label="Pausa">${IPAUSE}</button><button id="tdone" hidden>Chiudi</button></div>`;
+ const el=document.createElement("div");el.id="tm";el.className=prep?"prep":"work";if(o.sp)el.dataset.sp=1;
+ el.innerHTML=`<button id="tx" aria-label="Chiudi"><svg width="40" height="40" viewBox="0 0 40 40" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4L36 36M36 4L4 36"/></svg></button><div${o.nt?' class="nt"':""}>${o.nt?"":`<div id="tset">${esc(o.title)}</div>`}${o.sp?"":`<div id="tops">${["gap","clv","tt"].map(k=>`<button data-op="${k}"></button>`).join("")}</div>`}</div><div id="tmid"><div id="tring"><svg viewBox="0 0 320 320" fill="none" stroke-width="20" aria-hidden="true"><circle id="tdisc" cx="160" cy="160" r="155" style="fill:var(--bg)"/><circle cx="160" cy="160" r="145" stroke="#000" stroke-opacity=".18"/></svg><i id="tfill"></i><svg id="tcap" viewBox="0 0 320 320" aria-hidden="true"><circle r="10" style="opacity:0"/><circle r="10" style="opacity:0"/></svg><div><div id="tph">${prep?"Pronti":""}</div><div id="tnum">${prep?prep*(o.gv?2:1):free?"0:00":mmss(o.sec)}</div><div id="tbpm">${o.bpm?`<span id="tbv">${f1(o.bpm)}</span> ${UNIT} · ${o.meter||"4/4"}${o.tr?"<br><small>batteria ↔ metronomo</small>":(o.sub||1)>1?"<br><small>"+SUBN[o.sub]+(o.x?", accento ogni "+o.x:"")+"</small>":""}`:""}</div></div></div>${o.sp?'<div id="tsp"></div>':""}${o.bpm?`<div id="tdots"${M.n==12?' style="max-width:210px"':""}>${Array.from({length:M.n},()=>`<i style="width:${ds}px;height:${ds}px"></i>`).join("")}</div>`:""}<div id="tinfo"></div></div><div id="tbot"><label id="tvol"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><input type="range" min="0" max="100" value="${Math.round((S.prof.vol??1)*100)}" aria-label="Volume"></label><button id="tplay" aria-label="Pausa">${IPAUSE}</button>${o.gv?'<button id="tgrv" class="on" aria-pressed="true">Groove</button>':""}<button id="tdone" hidden>Chiudi</button></div>`;
  document.body.appendChild(el);
- let col=o.col;if(!col){const c=TCOL.filter(x=>x!=S.tc&&!(S.prof.gl==2&&x=="pri"));col=c[Math.floor(Math.random()*c.length)];S.tc=col;save()}el.style.background="var(--"+col+")";if(o.bpm)el.style.setProperty("--hop",(60/o.bpm*.55).toFixed(3)+"s");el.style.setProperty("--tc","var(--"+col+")");el.style.setProperty("--dc",SEC[col]);el.style.setProperty("--mc",o.tr?"rgba(0,0,0,.3)":SEC[col]);
+ let col=o.col;if(!col){const c=TCOL.filter(x=>x!=S.tc&&!(S.prof.gl==2&&x=="pri"));col=c[Math.floor(Math.random()*c.length)];S.tc=col;save()}el.style.background="var(--"+col+")";if(o.bpm)el.style.setProperty("--hop",(60/o.bpm*.55).toFixed(3)+"s");el.style.setProperty("--tc","var(--"+col+")");el.style.setProperty("--dc",SEC[col]);el.style.setProperty("--mc",o.tr||o.gv?"rgba(0,0,0,.3)":SEC[col]);
  const T=tmr={el,lock:null,pl:null,k:-1,iv:0,raf:0,phase:prep?"prep":"work",paused:false,go(){},stop(){}};lockT(T);
  const q=s=>el.querySelector(s),dots=[...el.querySelectorAll("#tdots i")];
  /* arco sfumato: dal colore abbinato allo sfondo (inizio) al nero (giro completo) */
@@ -811,37 +884,45 @@ function timer(o){killT();try{if(navigator.audioSession)navigator.audioSession.t
  q("#tx").onclick=closeEnd;q("#tdone").onclick=closeEnd;
  /* op: funzioni accese dai pulsanti in alto. sg: tratto in corso (e0 = secondi gia' fatti, B = numero della prima battuta, bpm = velocita' di partenza).
     A ogni cambio il file audio si rifa' dalla battuta in cui si era */
- const op={gap:null,clv:null,tt:null},sg={e0:0,B:0,bpm:o.bpm};let c=null,pl=null,pre=0,live=false,am;
+ const op={gap:null,clv:null,tt:null},sg={e0:0,B:0,bpm:o.bpm,sp:o.sp0||0};let c=null,pl=null,pre=0,live=false,am=[],cs=[],pls=[],gi=0,gph=null;/* con il groove i file sono due e suonano insieme: 0 = con groove, 1 = solo metronomo, uno dei due muto */
  const lab=()=>{const L={gap:op.gap?`Gap ${op.gap.on}+${op.gap.off}`:"Gap click",clv:op.clv?op.clv[0]:"Clave",tt:op.tt?`+${op.tt.inc} ogni ${op.tt.ev}`:"Time training"};el.querySelectorAll("[data-op]").forEach(b=>{b.textContent=L[b.dataset.op];b.classList.toggle("on",!!op[b.dataset.op]);b.setAttribute("aria-pressed",!!op[b.dataset.op])})};lab();
  /* battuta e battito alla posizione t dell'audio */
  const at=t=>{const cy=c.loop?Math.floor((t+1e-3)/c.len):0,x=Math.max(0,(t-cy*c.len+1e-3)*SR);let a=0,z=c.bars.length-1;while(a<z){const m=(a+z+1)>>1;if(c.bars[m].s<=x)a=m;else z=m-1}const b=c.bars[a];return{b,t0:cy*c.len+b.s/SR,k:Math.min(M.n-1,Math.floor((x-b.s)/b.l*M.n)),id:cy*c.bars.length+a}};
+ /* spartito: battuta contata da quando e' partito l'esercizio (sg.sp = battuta da cui si riparte) */
+ const spB=w=>sg.sp+sg.B+w.id-(pre?1:0),spT=(w,t)=>{if(o.sp){const k=spB(w);const f=Math.max(0,(t-w.t0)/(w.b.l/SR)),on=t-pre>-.002;spDraw(q("#tsp"),o.sp,Math.max(sg.sp,k),f,on);/* riga finita proprio alla fine: vale la prossima */if(on&&o.spK)o.spK(k+(f>.95?1:0))}};
  /* tutto si ricava dalla posizione dell'audio: resta esatto anche al ritorno dal background */
- const tick=f=>{if(tmr!==T||T.phase=="end"||!c||(!live&&f!==true))return;const t=pl.t(),w=at(t),e=t-pre,E=sg.e0+e,k=w.id*M.n+w.k;
+ const tick=f=>{if(tmr!==T||T.phase=="end"||!c||(!live&&f!==true))return;const t=pl.t(),w=at(t),e=t-pre,E=sg.e0+e,k=w.id*M.n+w.k;spT(w,t);
   if(k!=T.k){T.k=k;beat(w.k);const D=q("#tdots").classList;D.toggle("imp",w.b.imp);D.toggle("mute",w.b.mute);if(T.bpm!=w.b.bpm){T.bpm=w.b.bpm;q("#tbv").textContent=f1(T.bpm);el.style.setProperty("--hop",(60/T.bpm*.55).toFixed(3)+"s")}}
-  if(e<-.002){if(T.phase!="prep"){T.phase="prep";el.className="prep";q("#tph").textContent="Pronti"}setR(0);setN(prep-w.k);return}
+  if(e<-.002){if(T.phase!="prep"){T.phase="prep";el.className="prep";q("#tph").textContent="Pronti"}setR(0);setN((o.gv?3-w.b.prep:1)*prep-w.k);return}
   if(T.phase!="work"){T.phase="work";el.className="work";q("#tph").textContent=""}
   if(c.cont){if(e>=c.LN){next();return}}else if(!free&&e>=c.LN-.02){fine();return}
   if(free){setN(mmss(Math.floor(Math.max(0,E))));setR(E%60/60);return}
-  setN(mmss(Math.max(0,Math.ceil(o.sec-E))));setR(E/o.sec)};
- const load=(pp,play)=>{if(tmr!==T||T.phase=="end")return;if(pl)pl.kill(true);live=false;
-  c=track({bpm:sg.bpm,meter:o.meter,sub:o.sub,x:o.x,tr:o.tr,bs:o.bs,sec:free?0:Math.max(.05,o.sec-sg.e0),prep:pp,b0:sg.B,gap:op.gap,clv:op.clv&&op.clv[1],tt:op.tt},CLK[S.prof.snd||0].ok,BELL.ok);pre=pp?c.bar:0;T.k=-1;
-  pl=T.pl=player(c,{play(){live=true;if(T.phase!="end")btn(false)},pause(){live=false;if(T.phase!="end"){tick(true);if(T.phase!="end")btn(true)}},ended(){tick(true)}},am);am=pl.el;
-  if(play)pl.play(0);else tick(true)};
+  setN(mmss(Math.max(0,Math.ceil(o.sec-Math.max(sg.e0,E)))));setR(Math.max(sg.e0,E)/o.sec)};
+ const load=(pp,play)=>{if(tmr!==T||T.phase=="end")return;pls.forEach(p=>p.kill(true));live=false;
+  if(o.gv&&!gph)gph=groovePhrase(o.bpm);/* un solo groove, generato all'apertura */
+  const q0={bpm:sg.bpm,meter:o.meter,sub:o.sub,x:o.x,tr:o.tr,gv:gph,bs:o.bs,sec:free?0:Math.max(.05,o.sec-sg.e0),prep:pp,b0:sg.B,gap:op.gap,clv:op.clv&&op.clv[1],tt:op.tt};
+  cs=(o.gv?[0,1]:[0]).map(x=>track({...q0,goff:x},CLK[S.prof.snd||0].ok,BELL.ok));c=cs[gi];pre=pp?c.bar*(o.gv?2:1):0;T.k=-1;
+  pls=T.pls=cs.map((x,i)=>player(x,{play(){if(i!=gi)return;live=true;if(T.phase!="end")btn(false)},pause(){if(i!=gi)return;live=false;if(T.phase!="end"){tick(true);if(T.phase!="end")btn(true)}},ended(){if(i==gi)tick(true)}},am[i],i!=gi));am=pls.map(p=>p.el);pl=T.pl=pls[gi];
+  if(play)pls.forEach(p=>p.play(0));else tick(true)};
+ /* groove acceso o spento senza fermarsi: si passa all'altro file, che sta gia' andando */
+ const flip=()=>{if(T.phase=="end")return;const b=q("#tgrv");if(!c){gi^=1}else{const t=pl.t();pl.mute(true);gi^=1;c=cs[gi];pl=T.pl=pls[gi];pl.mute(false);T.k=-1;if(live){if(!pl.live)pl.play(t)}else{pls.forEach(p=>p.set(t));tick(true)}}
+  b.classList.toggle("on",!gi);b.setAttribute("aria-pressed",!gi)};if(o.gv)q("#tgrv").onclick=flip;
+ const pair=()=>{if(pls.length>1&&live&&T.phase!="end"){const x=pls[1-gi],t=pl.t();if(x.live)x.sync(t);else if(!(c.cont&&t>c.len-1)&&t>.5&&(c.loop||t<c.len-1))x.play(t)}};
  /* con i BPM che cambiano: finito un pezzo da 10 minuti si passa al successivo */
  const next=()=>{sg.e0+=c.LN;sg.B=c.B;load(0,true)};
- const fine=()=>{T.phase="end";clearInterval(T.iv);cancelAnimationFrame(T.raf);if(c.loop){pl.pause();audio();const g=volG()+1e-3;bell(523,3,0,.6*g);bell(784,3,.05,.4*g)}beat(-1);q("#tdots").classList.remove("imp","mute");q("#tops").style.visibility="hidden";if(T.pop&&T.pop.isConnected)closePop(true);setR(1);el.className="end";q("#tph").textContent="Finito";setN("0:00");q("#tplay").hidden=true;q("#tvol").hidden=true;q("#tdone").hidden=false;try{T.lock&&T.lock.release()}catch(e){}
+ const fine=()=>{T.phase="end";clearInterval(T.iv);cancelAnimationFrame(T.raf);pls.forEach(p=>p!==pl&&p.kill(true));if(c.loop){pl.pause();audio();const g=volG()+1e-3;bell(523,3,0,.6*g);bell(784,3,.05,.4*g)}beat(-1);q("#tdots").classList.remove("imp","mute");if(q("#tops"))q("#tops").style.visibility="hidden";if(T.pop&&T.pop.isConnected)closePop(true);setR(1);el.className="end";q("#tph").textContent="Finito";setN("0:00");q("#tplay").hidden=true;q("#tvol").hidden=true;if(o.gv)q("#tgrv").hidden=true;q("#tdone").hidden=false;try{T.lock&&T.lock.release()}catch(e){}
   if(o.onEnd){const m=o.onEnd();if(m)q("#tinfo").textContent=m}};
  const setOp=(k,v)=>{closePop();if(tmr!==T||T.phase=="end")return;op[k]=v;lab();if(!c)return;const w=at(pl.t());if(!w.b.prep||w.t0>0)sg.e0+=Math.max(0,w.t0-pre);sg.bpm=w.b.bpm;sg.B=0;
   const go=()=>load(prep?1:0,!T.paused);if(op.clv&&!(DRMP&&DRMP.ok))drums().then(go);else go()};
  el.querySelectorAll("[data-op]").forEach(b=>b.onclick=()=>{if(T.phase!="end"){opPop(b.dataset.op,op,o.meter||"4/4",setOp);T.pop=$("#pop")}});
  const vi=q("#tvol input"),vf=()=>vi.style.setProperty("--v",vi.value+"%");vf();
- vi.oninput=()=>{S.prof.vol=vi.value/100;vf();if(pl)pl.vol(false)};vi.onchange=()=>{save();if(pl)pl.vol(true)};
+ vi.oninput=()=>{S.prof.vol=vi.value/100;vf();pls.forEach(p=>p.vol(false))};vi.onchange=()=>{save();pls.forEach(p=>p.vol(true))};
  const start=()=>{if(tmr!==T)return;
   /* dopo una pausa si riparte dall'inizio della battuta */
-  T.go=()=>{if(T.phase!="end"&&!live)pl.play(at(pl.t()).t0)};T.stop=()=>{if(T.phase!="end"&&live)pl.pause()};
+  T.go=()=>{if(T.phase!="end"&&!live){const t=at(pl.t()).t0;pls.forEach(p=>p.play(t))}};T.stop=()=>{if(T.phase!="end"&&live)pls.forEach(p=>p.pause())};
   T.tick=tick;q("#tplay").onclick=()=>T.paused?T.go():T.stop();load(prep?1:0,true);
-  T.iv=setInterval(tick,250);const lp=()=>{tick();if(tmr===T&&T.phase!="end")T.raf=requestAnimationFrame(lp)};lp();mSess(T,o)};
- if(CLK[S.prof.snd||0]&&CLK[S.prof.snd||0].ok&&BELL&&BELL.ok&&(!o.tr||(DRMP&&DRMP.ok)))start();else Promise.all([clicks(S.prof.snd||0),bellS(),o.tr?drums():0]).then(start)}
+  T.iv=setInterval(()=>{tick();pair()},250);const lp=()=>{tick();if(tmr===T&&T.phase!="end")T.raf=requestAnimationFrame(lp)};lp();mSess(T,o)};
+ if(CLK[S.prof.snd||0]&&CLK[S.prof.snd||0].ok&&BELL&&BELL.ok&&(!(o.tr||o.gv)||(DRMP&&DRMP.ok)))start();else Promise.all([clicks(S.prof.snd||0),bellS(),o.tr||o.gv?drums():0]).then(start)}
 /* popup dei tre pulsanti del metronomo; gli ultimi valori scelti restano proposti la volta dopo */
 function opPop(k,op,meter,set){const O=S.mop=Object.assign({on:2,off:2,inc:5,ev:4},S.mop),sel=(id,t,a,v)=>`<label class="ppf"><span>${t}</span><select id="${id}">${a.map(x=>`<option${x==v?" selected":""}>${x}</option>`).join("")}</select></label>`,rg=n=>Array.from({length:n},(_,i)=>i+1);
  if(k=="clv"){const L=clvFor(meter);popup('<h3 style="margin:0 0 14px;font-size:20px">Clave</h3>'+(L?`<div class="dgo clv"><button data-c="-1"${op.clv?"":' class="on"'}>Nessuna</button>${L.map(([n],i)=>`<button data-c="${i}"${op.clv&&op.clv[0]==n?' class="on"':""}>${n}</button>`).join("")}</div>`:`<p>In ${meter} non ci sono clavi tipiche: funziona in 2/4, 4/4, 6/8 e 12/8.</p>`));
