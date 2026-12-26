@@ -229,7 +229,7 @@ nav{gap:8px;margin-bottom:18px}nav button:not(.round){font-size:17px;padding:12p
 </head>
 <body>
 <main>
-<header><div><h1>RythMax<small class="tag">Il Massimo del Ritmo</small><small class="ver">V 1.20</small></h1></div><button id="who">Profilo</button></header>
+<header><div><h1>RythMax<small class="tag">Il Massimo del Ritmo</small><small class="ver">V 1.21</small></h1></div><button id="who">Profilo</button></header>
 <nav id="nav"></nav>
 <div id="view"></div>
 </main>
@@ -314,7 +314,7 @@ const SPART={stick:{rep:20,righe:[
 const EXOLD=[{id:"imp2",a:"imp",n:"Improvvisazione",m:"4/4",s:1}];
 const EX=EX0.map(([id,a,n,o={}])=>({...o,id,a,n,m:o.m||"4/4",s:o.s||1}));
 const CAT={};
-const UNIT="BPM",BSTEP=1,DEF_DUR=2,KEY="batteriatest-v1",APPV="1.20";
+const UNIT="BPM",BSTEP=1,DEF_DUR=2,KEY="batteriatest-v1",APPV="1.21";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const num=x=>{x=String(x??"").trim().replace(",",".");if(x==="")return null;const n=+x;return isFinite(n)?n:null};
@@ -468,7 +468,7 @@ $("#cron").onclick=()=>freeGo({});
 /* groove a caso di una battuta, anche in 3/4 e 5/4 (come "Casuale" in Crea il tuo groove) */
 function freeGrv(bpm,m,st){const g=groovePhrase(bpm,st);if(m==4)return g;const e=g.filter(e=>!e.bar&&e.q<m);if(m==5)for(const x of e.slice())if(x.q>=2&&x.q<3)e.push({...x,q:x.q+2});
  const h=[0,1,2,3].flatMap(b=>e.map(x=>({...x,bar:b})));h.st=g.st;h.cy=g.cy;h.su=g.su;h.m=m;return h}
-/* groove un po' diverso, dello stesso stile: cambiano uno o due movimenti (ch = quali), e in ognuno piatto, rullante e cassa, da soli o insieme.
+/* groove un po' diverso, dello stesso stile: cambia sempre un solo movimento (ch = [quale]), e dentro cambiano uno o due elementi tra piatto, rullante e cassa.
    Rullante e cassa vengono da un altro groove dello stesso stile, il piatto dai disegni CYV; valgono le regole della cassa di groovePhrase, anche a cavallo tra un movimento e l'altro */
 const CYV={rock:["02","0","02o","023"],disco:["2o","02o","012o3","2"],samba:["02","0123","023"],afro:["02","2","023","02o"],jazz:["02","0","02o"],shuffle:["02","0","02o","012"],mezzoshuffle:["02","0","02o","012"],"":["02","02o","0123","023","012","0","2"]};
 function grvMut(g,bpm){const R=Math.random,Q=g.m||4,tri=["mezzoshuffle","jazz","shuffle"].includes(g.st),n=tri?3:4,T=Q*n,st=e=>Math.floor(e.q+1e-6)*n+Math.min(n-1,Math.round((e.q-Math.floor(e.q+1e-6))*n)),old=grvL,
@@ -482,8 +482,8 @@ function grvMut(g,bpm){const R=Math.random,Q=g.m||4,tri=["mezzoshuffle","jazz","
     for(const [,i,o] of L[Math.floor(R()*L.length)].matchAll(/(\d)(o?)/g))x.push(put({n:o?"ho":g.cy,v:(o?.62:+i==0?(g.st=="jazz"&&k%2==0?.62:.73):+i==2?.48:.33)*(.95+R()*.1)},k*n+ +i))}
    /* piatto in sedicesimi a due mani: dove suona il rullante il piatto tace */
    if(!tri&&g.st!="samba"&&bpm>85&&x.some(e=>cym(e)&&st(e)%2)){const S=x.filter(sna).map(st);x=x.filter(e=>!cym(e)||!S.includes(st(e)))}}
-  return key(a,()=>1)==key(x,()=>1)?null:e.filter(e=>Math.floor(e.q+1e-6)!=k).concat(x)};
- for(let t=0;t<900&&!out;t++){const ks=[...Array(Q).keys()].map(k=>[R(),k]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,t<600&&R()<.4?2:1).sort();let e=g.filter(x=>!x.bar);for(const k of ks)if(e)e=mov(e,k);if(!e)continue;
+  const d=[cym,sna,kik].filter(f=>key(a,f)!=key(x,f)).length;return!d||d>2?null:e.filter(e=>Math.floor(e.q+1e-6)!=k).concat(x)};
+ for(let t=0;t<900&&!out;t++){const ks=[...Array(Q).keys()].map(k=>[R(),k]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,1),e=mov(g.filter(x=>!x.bar),ks[0]);if(!e)continue;
   const K=[...new Set(e.filter(kik).map(st))],h=i=>K.includes((i+T)%T);if(g.st!="disco"&&g.st!="samba"&&K.some(i=>h(i+1)&&(bpm>KB||tri||h(i+2))))continue;
   out=[0,1,2,3].flatMap(bar=>e.map(x=>({...x,bar})));out.st=g.st;out.cy=g.cy;out.su=g.su;out.m=Q;out.ch=ks}
  grvL=old;return out||g}
@@ -562,7 +562,7 @@ function gvSvg(g){const tri=["mezzoshuffle","jazz","shuffle"].includes(g.st),n=t
      if(z>j)h+=rc(N[j].x-.6,y,N[z].x-N[j].x+1.2);else if(lv==2&&N.length>1&&N.some((a,i)=>i!=j&&a.bm))h+=j?rc(N[j].x-6.4,y,7):rc(N[j].x-.6,y,7);else if(lv==1)fl(N[j].x,N[j].bm,N[j].i);j=z}};
    if(dn){run(1,YB-3);run(2,YB-9)}else{run(1,1);run(2,7)}
    if(tri&&!(on.length==1&&on[0]==0)){const a=X(b,0),z=X(b,2)+6,m=(a+z)/2;h+=dn?`<path d="M${F(a-6)} ${YB+4}v4H${F(m-6)}M${F(m+6)} ${YB+8}H${F(z)}v-4" fill="none" stroke="currentColor" stroke-width="1"/><text x="${F(m)}" y="${YB+12}" text-anchor="middle" font-size="11" font-weight="700">3</text>`:`<path d="M${F(a-2)}-8v-4H${F(m-6)}M${F(m+6)}-12H${F(z)}v4" fill="none" stroke="currentColor" stroke-width="1"/><text x="${F(m)}" y="-8.5" text-anchor="middle" font-size="11" font-weight="700">3</text>`}return b};
-  /* g.ch = movimenti diversi dal groove di prima */
+  /* g.ch = [movimento diverso dal groove di prima] */
   for(let b=0;b<Q;b++){const a=b,k=h.length;b=beat(b);if(g.ch&&g.ch.some(x=>x>=a&&x<=b))h=h.slice(0,k)+'<g class="chg" fill="currentColor">'+h.slice(k)+"</g>"}};
  const piede=e=>e.n=="kick"||g.cy=="rd"&&(e.n=="hh"||e.n=="ho"),E0=g.filter(e=>!e.bar);h+='<g class="nts" fill="currentColor">';voice(E0.filter(e=>!piede(e)),false);h+="</g>";voice(E0.filter(piede),true);
  return`<svg viewBox="0 -20 362 106" style="overflow:visible" fill="currentColor" role="img" aria-label="Groove">${h}</svg>`}
