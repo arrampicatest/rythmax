@@ -1,6 +1,6 @@
 # RythMax
 
-**Il Massimo del Ritmo** · V 1.23 – web app per lo studio della batteria: routine settimanale, metronomo e diario.
+**Il Massimo del Ritmo** · V 1.25 – web app per lo studio della batteria: routine settimanale, metronomo e diario.
 Funziona nel browser, si aggiunge alla schermata Home di iPad e telefono e, dopo la prima apertura, si usa anche senza connessione.
 
 ## Metterla online con GitHub Pages
@@ -25,6 +25,8 @@ Carica i file nuovi al posto dei vecchi (stesso procedimento del punto 2). I dat
 ## Dati
 
 Log e impostazioni restano solo nel browser del dispositivo: non finiscono su GitHub. Ogni indirizzo ha i suoi: per portarli qui da un'altra copia dell'app, o per conservarli, usa il backup nel Profilo (esporta e importa).
+
+Anche la registrazione dell'ultima sessione resta solo sul dispositivo; non fa parte del backup.
 
 ## File
 
