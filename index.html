@@ -109,18 +109,9 @@ select{width:auto;text-align:left}
 .thb{margin-left:auto;border:0!important;background:none!important;padding:6px!important;line-height:0;color:var(--txt);border-radius:50%}
 /* ---- Mosaico: sulla scheda gialla la zona obiettivo e' oliva, come nella palette ---- */
 html[data-tema=mosaico] .ca.eq{--neo:#8f8104;--mk:#5f5600}html[data-tema=mosaico] .ca.eq .done{background:#000;color:#f9eb32}html[data-tema=mosaico] .ca.lt .star{color:#000}
-/* ---- temi traslucidi (data-gl) ---- */
-html[data-gl] body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--mesh);pointer-events:none}
-html[data-gl] .card{border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);margin-bottom:8px}
-html[data-gl] .card[style*="--bg"]{background:none!important;border-color:transparent;box-shadow:none}
-html[data-gl] .swr .row{background:transparent}html[data-gl] .swr.drag .row{background:var(--solid)}html[data-gl] .row.off{background:rgba(0,0,0,.16)}
-html[data-gl] nav button:not(.on),html[data-gl] #who{background:var(--sf)}
-html[data-gl] nav button.on,html[data-gl] .pill.on{background:linear-gradient(135deg,color-mix(in srgb,var(--pri),#fff 38%),var(--pri))}
-html[data-gl] .popov{background:rgba(10,9,24,.42);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-html[data-gl] .popov .wbox{background:linear-gradient(160deg,rgba(222,252,128,.95),rgba(198,244,50,.9))}
-html[data-gl] #tm{background:radial-gradient(90% 60% at 15% 5%,color-mix(in srgb,var(--tc),#fff 48%),transparent 70%),radial-gradient(90% 60% at 95% 100%,color-mix(in srgb,var(--tc),#ff7fb0 45%),transparent 72%),var(--tc)!important}
-html[data-gl] .fill{box-shadow:0 0 10px rgba(255,255,255,.25)}
-html[data-gl] .ca{background:linear-gradient(140deg,color-mix(in srgb,var(--ac) 94%,transparent),color-mix(in srgb,var(--a2) 86%,transparent));border-color:rgba(255,255,255,.4)}
+/* ---- Poster, Cacao e Indaco: sulle schede chiare o del colore d'accento la zona obiettivo prende un altro colore della palette ---- */
+html[data-tema=poster] .ca.eq,html[data-tema=poster] .ca.lt{--neo:#fd3c25;--mk:#a81f0d}html[data-tema=cacao] .ca.eq,html[data-tema=cacao] .ca.lt{--neo:#c74e51;--mk:#7a2327}html[data-tema=indaco] .ca.eq,html[data-tema=indaco] .ca.lt{--neo:#5a41c4;--mk:#352481}
+:is(html[data-tema=poster],html[data-tema=cacao],html[data-tema=indaco]) :is(.ca.eq,.ca.lt) .done{color:#fff}
 /* popup */
 .popov{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.88);display:flex;align-items:flex-end;justify-content:center;animation:pvf .12s ease-out}
 .popov .wbox{background:var(--neo);color:#000;border-radius:28px 28px 0 0;padding:22px 22px calc(40px + env(safe-area-inset-bottom));width:100%;max-width:680px;max-height:92vh;overflow:auto;font-size:15px;line-height:1.45;animation:pvs .17s cubic-bezier(.2,.8,.2,1)}
@@ -229,7 +220,7 @@ nav{gap:8px;margin-bottom:18px}nav button:not(.round){font-size:17px;padding:12p
 </head>
 <body>
 <main>
-<header><div><h1>RythMax<small class="tag">Il Massimo del Ritmo</small><small class="ver">V 1.21</small></h1></div><button id="who">Profilo</button></header>
+<header><div><h1>RythMax<small class="tag">Il Massimo del Ritmo</small><small class="ver">V 1.23</small></h1></div><button id="who">Profilo</button></header>
 <nav id="nav"></nav>
 <div id="view"></div>
 </main>
@@ -314,7 +305,7 @@ const SPART={stick:{rep:20,righe:[
 const EXOLD=[{id:"imp2",a:"imp",n:"Improvvisazione",m:"4/4",s:1}];
 const EX=EX0.map(([id,a,n,o={}])=>({...o,id,a,n,m:o.m||"4/4",s:o.s||1}));
 const CAT={};
-const UNIT="BPM",BSTEP=1,DEF_DUR=2,KEY="batteriatest-v1",APPV="1.21";
+const UNIT="BPM",BSTEP=1,DEF_DUR=2,KEY="batteriatest-v1",APPV="1.23";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const num=x=>{x=String(x??"").trim().replace(",",".");if(x==="")return null;const n=+x;return isFinite(n)?n:null};
@@ -358,9 +349,8 @@ const curBpm=id=>{if(fixB(id))return fixB(id);const n=num(S.bpm[id]);if(n!==null
  nextB=id=>{const L=logs(id).at(-1);return L?Math.min(300,L.v+(L.ok===0?0:1)):base(id)};
 const ratio=(id,v)=>{const b=base(id),g=goal(id);return g>b?Math.max(0,(v-b)/(g-b)):0};
 const pos=r=>Math.max(0,Math.min(r*78,100));
-/* ---- temi. cat: colore di ogni area (nell'ordine di AREAS) · cat2: secondo colore delle sfumature Iride · sec: colore iniziale del cerchio (l'ultimo e' per lo sfondo "pri") ---- */
+/* ---- temi. cat: colore di ogni area (nell'ordine di AREAS) · sec: colore iniziale del cerchio (l'ultimo e' per lo sfondo "pri") ---- */
 const C11=["#f08a7e","#9b8cf0","#7fd1b9","#f6c76b","#e9d5f5","#86c5f0","#f4a261","#b7d38a","#d08be6","#f7a8c4","#5dbccb"],
- I11=["#ff8fc0","#7cc8ff","#c9ef6a","#ff9d7a","#b7a4ff","#a6a0ff","#ff8fa0","#6fd6b0","#ff9ad0","#ffc08a","#8fe0b0"],
  S11=(n=>[n,n,"#7a5cf0","#7a5cf0","#f0604f","#f0604f","#7a5cf0","#7a5cf0",n,"#7a5cf0",n,"#7a5cf0"])("#c6f432"),
  M11=["#ff522a","#968bab","#f9eb32","#dae6d8","#8f8104","#ff9478","#c6bdd6","#fdf6a0","#a9bfa6","#c2b53a","#7f7299"],
  N11=((y,k)=>[y,y,k,k,y,y,k,k,k,k,y,k])("#f9eb32","#ff522a");
@@ -371,16 +361,29 @@ let appliedTh="";const SEC={};
 const lumC=h=>{const f=[1,3,5].map(i=>{const v=parseInt(h.slice(i,i+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*f[0]+.7152*f[1]+.0722*f[2]};
 /* classi della scheda di un'area: chiara, scura, o uguale al colore d'accento */
 const acls=k=>{const l=lumC(CAT[k]),n=getComputedStyle(document.documentElement).getPropertyValue("--neo").trim().toLowerCase();return "ca"+(l>.68?" lt":"")+(l<.24?" dk":"")+(CAT[k]==n?" eq":"")};
-/* ---- tema traslucido: il pulsante a stella del Profilo alterna tema base, Iride (GL) e Mosaico (MOS) ---- */
-const LUNA={fd:"#f08a7e",en:"#9b8cf0",fz:"#f6c76b",fx:"#e9d5f5",bo:"#7fd1b9",ten:"#000000",tenf:"#000000"},SCURO={mode:"dark",txt:"#ffffff",mut:"#cfc8e6",line:"rgba(255,255,255,.16)",track:"rgba(255,255,255,.2)",fill:"#ffffff",field:"rgba(255,255,255,.1)",gold:"#c6f432",red:"#ff9d92",sf:"rgba(255,255,255,.08)",sf2:"rgba(255,255,255,.14)",bd:"rgba(255,255,255,.34)",pri:"#c6f432",onpri:"#0a0918"};
-const GL={n:"Iride",cat:C11,cat2:I11,sec:S11,...SCURO,...LUNA,bg:"#100e24",sf:"rgba(255,255,255,.07)",solid:"#211e3c",mesh:"radial-gradient(70% 40% at 50% 0%,rgba(155,140,240,.38),transparent 75%),radial-gradient(70% 40% at 50% 100%,rgba(240,138,126,.3),transparent 75%),#100e24"};
+/* ---- il pulsante a stella del Profilo passa da un tema all'altro: base, Mosaico, Poster, Cacao, Indaco ---- */
 /* tema Mosaico: nero con schede piatte rosso, viola, giallo, menta e oliva */
 const MOS={cat:M11,sec:N11,mode:"dark",bg:"#000000",txt:"#dae6d8",mut:"#9ba59a",line:"#363a35",track:"#363a35",fill:"#dae6d8",field:"#232522",gold:"#f9eb32",red:"#ff522a",sf:"#161715",sf2:"#2a2d29",bd:"#dae6d8",pri:"#f9eb32",onpri:"#000000",fd:"#ff522a",en:"#968bab",fz:"#f9eb32",fx:"#dae6d8",bo:"#8f8104",ten:"#000000",tenf:"#000000",neo:"#f9eb32",mk:"#c9bb00"};
-const TEMI=[TH.night[0],GL,MOS];
+/* tre temi da palette: schede e fondo nei colori della palette, il resto sono loro tinte piu' chiare */
+const PAL=(cat,sec,o)=>({cat,sec,mode:"dark",line:"rgba(255,255,255,.16)",track:"rgba(255,255,255,.18)",fill:o.txt,gold:o.pri,neo:o.pri,fd:cat[0],en:cat[1],fz:cat[2],fx:cat[3],bo:cat[4],ten:"#000000",tenf:"#000000",...o}),
+/* prugna con rosso, orchidea, giallo e lime */
+POS=PAL(["#fd3c25","#f56cfb","#fde602","#c0f400","#ff9a1f","#fbaefd","#ff8a76","#dcfa85","#cf6389","#fff27a","#d7a0b8"],
+ ["#c0f400","#c0f400","#f56cfb","#f56cfb","#f56cfb","#c0f400","#c0f400","#f56cfb","#c0f400","#f56cfb","#c0f400","#f56cfb"],
+ {bg:"#45041b",sf:"#5b1230",sf2:"#742445",field:"#6a1c3c",txt:"#fff3f0",mut:"#e2a3b6",bd:"#f56cfb",pri:"#c0f400",onpri:"#45041b",red:"#ff8a76",mk:"#8fb800"}),
+/* cioccolato con rosa malva, caramello, arancio e rosso */
+CAC=PAL(["#c74e51","#ea9dae","#fbde9c","#f99256","#e58a8c","#f4c6d0","#fdecc4","#fbb98f","#ad6a72","#d9b274","#d97f6a"],
+ ["#fbde9c","#b0202f","#b0202f","#ea9dae","#fbde9c","#b0202f","#b0202f","#b0202f","#fbde9c","#b0202f","#fbde9c","#b0202f"],
+ {bg:"#45151b",sf:"#5a232a",sf2:"#73333b",field:"#682c34",txt:"#fdeedd",mut:"#e3aab5",bd:"#ea9dae",pri:"#fbde9c",onpri:"#45151b",red:"#ff9d8f",mk:"#d9a84a"}),
+/* indaco con fiordaliso, rosa kunzite, rosa chiaro e grigio */
+IND=PAL(["#8d90e7","#dc77bb","#edd1e6","#cabfc7","#b4b6f1","#eba9d5","#a58fe0","#f7e6f2","#a99fb0","#c98fd6","#7f78d0"],
+ ["#5a2fd0","#5a2fd0","#5a2fd0","#5a2fd0","#5a2fd0","#5a2fd0","#5a2fd0","#5a2fd0","#5a2fd0","#5a2fd0","#fbeaf6","#5a2fd0"],
+ {bg:"#352481",sf:"#443396",sf2:"#5a49ae",field:"#4f3ea3",txt:"#f8ecf5",mut:"#bfbbf0",bd:"#8d90e7",pri:"#dc77bb",onpri:"#1c1150",red:"#ffa3c9",mk:"#a8478a"});
+/* il posto 1 era del tema traslucido, tolto nella 1.23: chi lo usava torna al tema base */
+const TEMI=[TH.night[0],null,MOS,POS,CAC,IND];
 function applyTheme(){const g=TEMI[S.prof.gl]?+S.prof.gl:0,T=TEMI[g],key="t"+g;if(key===appliedTh)return false;appliedTh=key;
- const r=document.documentElement;if(g==1)r.dataset.gl="iride";else delete r.dataset.gl;r.dataset.tema=["base","iride","mosaico"][g];r.style.setProperty("--neo","#c6f432");r.style.setProperty("--mk","#a7d80a");
+ const r=document.documentElement;r.dataset.tema=["base","","mosaico","poster","cacao","indaco"][g];r.style.setProperty("--neo","#c6f432");r.style.setProperty("--mk","#a7d80a");
  for(const k in T)if(typeof T[k]=="string"&&k!="n"&&k!="mode")r.style.setProperty("--"+k,T[k]);r.style.setProperty("--up",T.txt);r.style.colorScheme=T.mode;
- AREAS.forEach(([k],i)=>{CAT[k]=T.cat[i];SEC[k]=T.sec[i];r.style.setProperty("--"+k,T.cat[i]);r.style.setProperty("--"+k+"2",(T.cat2||T.cat)[i])});SEC.pri=T.sec[AREAS.length];
+ AREAS.forEach(([k],i)=>{CAT[k]=T.cat[i];SEC[k]=T.sec[i];r.style.setProperty("--"+k,T.cat[i])});SEC.pri=T.sec[AREAS.length];
  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=T.bg;return true}
 /* ---- generazione del piano ----
    Ogni giorno: tutte le aree con priorita' + una sola delle altre, a turno. I minuti si dividono in parti uguali tra le aree del giorno
@@ -498,7 +501,7 @@ function home(){let h="";
  h+='<p class="sub">Ultimo log di ogni esercizio · bianco: progresso · barra da base a obiettivo (modificabili nel Profilo)</p>';
  h+='<div class="cards">';
  for(const [k,n] of AREAS){const ex=act.filter(e=>e.a==k);if(!ex.length)continue;
-  h+=`<section class="card ${acls(k)}" style="--ac:var(--${k});--a2:var(--${k}2)"><h2>${esc(n)}</h2>`;
+  h+=`<section class="card ${acls(k)}" style="--ac:var(--${k})"><h2>${esc(n)}</h2>`;
   for(const e of ex){if(e.f){const s=logs(e.id),L=s.at(-1);h+=`<div class="row" data-x="${e.id}"><div class="name">${esc(e.n)}</div><div class="vals" style="margin:0"><span>${e.f} ${UNIT} fissi</span></div><div class="ok">${L?`fatto ${s.length} ${s.length==1?"volta":"volte"} · ultimo ${dfmt(L.d)}`:"Registra il primo log in Routine o nel Diario"}</div></div>`;continue}
    const s=logs(e.id),L=s.at(-1),P=s.at(-2),r=L?ratio(e.id,L.v):0,g=goal(e.id);let inf="";
    if(L){inf=r>=1?"Obiettivo raggiunto":"avanzamento "+Math.round(r*100)+"% verso l’obiettivo";
@@ -902,7 +905,7 @@ function lagGo(){if(lagT){lagStop();return}Promise.all([clicks(S.prof.snd||0),be
 function bindStd(){
  const lg=d=>{S.prof.lag=Math.max(0,Math.min(600,(S.prof.lag||0)+d));save();$("#lgv").textContent=S.prof.lag+" ms"};lg(0);$("#lgm").onclick=()=>lg(-10);$("#lgp").onclick=()=>lg(10);$("#lgt").onclick=lagGo;
  const lo=()=>{$("#lgr").classList.toggle("no",!!S.prof.lagOff);$("#lgr").inert=!!S.prof.lagOff};lo();$("#lgo").onchange=e=>{S.prof.lagOff=e.target.checked?0:1;save();lagStop();lo()};
- $("#thm").onclick=()=>{S.prof.gl=((+S.prof.gl||0)+1)%TEMI.length;save();applyTheme();const y=scrollY;go("std");scrollTo(0,y);try{const v=$("#thm svg");if(v&&v.animate)v.animate([{transform:"rotate(-72deg) scale(.9)"},{transform:"rotate(5deg) scale(1.05)",offset:.7},{transform:"rotate(0) scale(1)"}],{duration:450,easing:"ease-out"})}catch(e){}};
+ $("#thm").onclick=()=>{do S.prof.gl=((+S.prof.gl||0)+1)%TEMI.length;while(!TEMI[S.prof.gl]);save();applyTheme();const y=scrollY;go("std");scrollTo(0,y);try{const v=$("#thm svg");if(v&&v.animate)v.animate([{transform:"rotate(-72deg) scale(.9)"},{transform:"rotate(5deg) scale(1.05)",offset:.7},{transform:"rotate(0) scale(1)"}],{duration:450,easing:"ease-out"})}catch(e){}};
  const mv=d=>{S.prof.min=Math.max(2,Math.min(240,S.prof.min+d));$("#mv").textContent=S.prof.min;save()};
  $("#mm").onclick=()=>mv(-2);$("#mp").onclick=()=>mv(2);
  $$("[data-day]").forEach(b=>b.onclick=()=>{const i=+b.dataset.day,D=S.prof.days;if(D.includes(i)){if(D.length<2)return;S.prof.days=D.filter(x=>x!=i)}else S.prof.days=D.concat(i).sort();b.classList.toggle("on",S.prof.days.includes(i));b.setAttribute("aria-pressed",S.prof.days.includes(i));save()});
@@ -1208,7 +1211,7 @@ function timer(o){killT();try{if(navigator.audioSession)navigator.audioSession.t
  const el=document.createElement("div");el.id="tm";el.className=prep?"prep":"work";if(o.sp||o.gv||o.ear)el.dataset.sp=1;if(o.gv)el.dataset.gv=1;if(o.fl)el.dataset.fl=1;if(o.nt)el.dataset.nt=1;
  el.innerHTML=`<button id="tx" aria-label="Chiudi"><i></i></button><div${o.nt?' class="nt"':""}>${o.nt?"":`<div id="tset">${esc(o.title)}</div>`}${o.sp||o.gv||o.ear?"":`<div id="tops">${["gap","clv","tt"].map(k=>`<button data-op="${k}"></button>`).join("")}${o.nt?`<button id="tmt" aria-label="Tempo: ${o.meter}">${o.meter}</button><button id="tsb"></button>`:""}</div>`}</div><div id="tmid"><div id="tring"><svg viewBox="0 0 320 320" fill="none" stroke-width="20" aria-hidden="true"><circle id="tdisc" cx="160" cy="160" r="155" style="fill:var(--bg)"/><circle cx="160" cy="160" r="145" stroke="#000" stroke-opacity=".18"/></svg><i id="tfill"></i><svg id="tcap" viewBox="0 0 320 320" aria-hidden="true"><circle r="10" style="opacity:0"/><circle r="10" style="opacity:0"/></svg>${o.nt?'<svg id="tkn" viewBox="0 0 320 320" aria-hidden="true"></svg>':""}<div><div id="tph">${prep?"Pronti":""}</div><div id="tnum">${o.nt?"":prep?prep*PB:free?"0:00":mmss(o.nb?Math.ceil(o.nb*M.n*60/o.bpm):o.sec)}</div><div id="tbpm">${o.bpm&&!o.nt?`<span id="tbv">${f1(o.bpm)}</span> · ${o.meter||"4/4"}<span id="tsu">${o.tr&&!o.ear?"<br><small>batteria ↔ metronomo</small>":(o.sub||1)>1?"<br><small>"+SUBN[o.sub]+(o.x?", accento ogni "+o.x:"")+"</small>":""}</span>`:""}</div></div></div>${o.gv&&!o.seq?`<div id="tsw"><div id="tsp"></div><button id="gst" aria-pressed="false" hidden><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2.8l2.85 5.95 6.5.85-4.78 4.5 1.2 6.45L12 17.4l-5.77 3.15 1.2-6.45L2.65 9.6l6.5-.85z"/></svg></button></div>`:o.sp||o.seq||o.ear?'<div id="tsp"></div>':""}${o.bpm?`<div id="tdots"${M.n==12?' style="max-width:210px"':""}>${Array.from({length:M.n},()=>`<i style="--d:${ds}px"></i>`).join("")}</div>`:""}<div id="tinfo"></div></div><div id="tbot"><label id="tvol"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><input type="range" min="0" max="100" value="${Math.round((S.prof.vol??1)*100)}" aria-label="Volume"></label>${o.nt?`<button class="tst" data-st="-1" aria-label="Meno BPM"><svg width="34" height="34" viewBox="0 0 26 26" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 13h18"/></svg></button>`:""}<button id="tplay" aria-label="Pausa">${IPAUSE}</button>${o.nt?`<button class="tst" data-st="1" aria-label="Più BPM"><svg width="34" height="34" viewBox="0 0 26 26" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 13h18M13 4v18"/></svg></button>`:""}${o.nt?`<div id="tex">${o.bs?`<button id="trn" aria-label="Nuova melodia a caso"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7L20 8.6"/><path d="M20 3.6v5h-5"/></svg></button>`:""}<button id="tgrv"${o.gv||o.bs?' class="on"':""}>${o.gv?FXT.gv[0]:o.bs?FXT.bs[0]:"Extra"}</button></div>`:o.gv||o.bs?`<button id="tgrv" class="on" aria-pressed="true">${o.seq?o.seq.lab||"Accenti":o.gv?"Groove":"Melodia"}</button>`:""}<div id="tcl" hidden><button data-ok="1">Pulito</button><button data-ok="0">Da rifare</button></div></div>`;
  document.body.appendChild(el);
- let col=o.col;if(!col){const c=TCOL.filter(x=>x!=S.tc&&!(S.prof.gl==2&&x=="pri"));col=c[Math.floor(Math.random()*c.length)];S.tc=col;save()}el.style.background="var(--"+col+")";if(o.bpm)el.style.setProperty("--hop",(60/o.bpm*.55).toFixed(3)+"s");el.style.setProperty("--tc","var(--"+col+")");el.style.setProperty("--dc",SEC[col]);el.style.setProperty("--mc",o.tr||o.gv?"rgba(0,0,0,.3)":SEC[col]);
+ let col=o.col;if(!col){const c=TCOL.filter(x=>x!=S.tc&&!(S.prof.gl>1&&x=="pri"));col=c[Math.floor(Math.random()*c.length)];S.tc=col;save()}el.style.background="var(--"+col+")";if(o.bpm)el.style.setProperty("--hop",(60/o.bpm*.55).toFixed(3)+"s");el.style.setProperty("--tc","var(--"+col+")");el.style.setProperty("--dc",SEC[col]);el.style.setProperty("--mc",o.tr||o.gv?"rgba(0,0,0,.3)":SEC[col]);
  const T=tmr={el,lock:null,pl:null,k:-1,iv:0,raf:0,phase:prep?"prep":"work",paused:false,go(){},stop(){}};if(!o.ready)lockT(T);
  const q=s=>el.querySelector(s),dots=[...el.querySelectorAll("#tdots i")];
  /* arco sfumato: dal colore abbinato allo sfondo (inizio) al nero (giro completo) */
