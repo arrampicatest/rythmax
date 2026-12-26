@@ -111,8 +111,10 @@ select{width:auto;text-align:left}
 .srw{display:flex;align-items:center;gap:8px;margin-top:8px}.srw #ses{margin-top:0}#rcb,#rcp,.rpl{width:48px;height:48px;padding:0;border-radius:50%;display:grid;place-items:center;flex:none}#rcp[hidden]{display:none}#rcb i{width:18px;height:18px;border-radius:50%;background:#ff4b3e;opacity:.6;transition:.15s}#rcb.on{border-color:#ff4b3e}#rcb.on i{opacity:1;box-shadow:0 0 0 5px rgba(255,75,62,.27)}
 @media(max-width:480px){.tdy:has(#rcp:not([hidden])){gap:14px}.tdy:has(#rcp:not([hidden])) .tdr{width:104px}.tdy:has(#rcp:not([hidden])) .tdr b{font-size:26px}.srw{gap:6px}.srw #ses{padding:0 18px;height:44px;font-size:17px}.srw #rcb,.srw #rcp{width:42px;height:42px}}
 .rpl{width:64px;height:64px;color:#000;border:2px solid #000;margin:18px auto 0}
-.rec #tm::after,.rec #sesp::after{content:"";position:absolute;top:calc(22px + env(safe-area-inset-top,0px));left:22px;width:14px;height:14px;border-radius:50%;background:#e02418;animation:rcd 1s infinite alternate}@keyframes rcd{to{opacity:.25}}
+.rec #tm::after,.rec #sesp::after{content:"";position:absolute;top:calc(22px + env(safe-area-inset-top,0px));left:22px;width:14px;height:14px;border-radius:50%;background:#e02418;transform:scale(var(--lv,1));transition:transform .12s;animation:rcd 1s infinite alternate}@keyframes rcd{to{opacity:.45}}
+.rec.hold #tm::after{animation:none;opacity:.3;transform:none}
 #rpv{position:fixed;inset:0;z-index:58;color:#000;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.6vh,24px);padding:calc(26px + env(safe-area-inset-top,0px)) 18px calc(24px + env(safe-area-inset-bottom,0px));text-align:center}#rpv::before,#rpv::after{content:"";margin:auto}#rpv button{color:#000;border-color:#000}#rpv h3{margin:0 44px;font-size:24px;font-weight:800;line-height:1.2}#rpx{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;border:0;background:none;padding:6px;line-height:0}
+#rpn{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font-weight:600}#rpn[hidden]{display:none}#rpn button{height:40px;padding:0 16px;font-size:14px}
 #rpv canvas{width:min(100%,960px);height:clamp(120px,25vh,220px);display:block;flex:none}.rpr{display:flex;align-items:center;justify-content:center;gap:24px;flex:none}.rpr button{height:44px;font-size:15px}.rpr [data-p]{border:0;padding:0;height:auto;line-height:0;background:none}#rpv .on{background:#000;color:#fff}.al{gap:10px!important;font-size:15px;font-weight:500}.al button{width:44px;padding:0;border-radius:50%;font-size:20px}.al b{min-width:66px;font-size:17px}
 #rpv input{-webkit-appearance:none;appearance:none;width:min(100%,960px);height:34px;margin:-6px 0;padding:0;border:0;background:none;flex:none;touch-action:none}#rpv input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#000 var(--v,0%),rgba(0,0,0,.22) var(--v,0%))}#rpv input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#000;margin-top:-8px}
 .rpl2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:min(100%,960px);flex:none}#rpv .rpl2 button{height:auto;border:0;border-radius:14px;padding:8px 14px;background:rgba(0,0,0,.12);font-size:14px;line-height:1.25;white-space:normal}#rpv .rpl2 button.on{background:#000}.rpl2 b,.rpl2 small{display:block}.rpl2 b{font-weight:600}.rpl2 small{font-size:12px;font-weight:400}
@@ -154,7 +156,8 @@ html[data-tema=poster] .ca.eq,html[data-tema=poster] .ca.lt{--neo:#fd3c25;--mk:#
 #tbpm{font-size:calc(var(--R)*.06);font-weight:600;line-height:1.3;margin-top:4px;min-height:2.6em}#tdots{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:22px auto 0;max-width:340px}#tdots i{position:relative;box-sizing:border-box;flex:none;width:var(--d);height:var(--d);border-radius:50%;border:3px solid currentColor;cursor:pointer;touch-action:manipulation;transition:width .22s cubic-bezier(.3,1.5,.5,1),height .22s cubic-bezier(.3,1.5,.5,1),margin .22s cubic-bezier(.3,1.5,.5,1)}#tdots i::after{content:"";position:absolute;inset:-10px}#tdots i.off{width:calc(var(--d)*.68);height:calc(var(--d)*.68);margin:calc(var(--d)*.16)}#tdots i.off::after{inset:calc(-10px - var(--d)*.16)}.end #tdots i{cursor:default}#tdots i.on{background:currentColor;animation:hop var(--hop,.35s) cubic-bezier(.2,.6,.4,1)}@keyframes hop{from{transform:scale(1.28)}to{transform:none}}#tplay{width:120px;height:120px;border:0;background:none;display:grid;place-items:center;padding:0;margin:8px auto}#tph{min-height:1.2em}#tinfo{font-size:20px;font-weight:600;position:absolute;left:0;right:0;top:calc(100% + 16px)}#tmid{position:relative;padding-top:28px}#tring #tph{position:absolute;left:0;right:0;bottom:calc(50% + var(--R)*.15)}#tring #tbpm{position:absolute;left:0;right:0;top:calc(50% + var(--R)*.14);margin:0;min-height:0}
 .adj{display:inline-flex;align-items:center;gap:0}.adj b{font-size:15px;font-weight:600;text-align:center;white-space:nowrap}.adj button{width:34px;height:34px;padding:0;border:0;border-radius:8px;font-size:24px;font-weight:400;line-height:1}
 .arh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 0 2px;font-size:15px}.arh b{font-weight:800}.arh label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);cursor:pointer}.arh .sw{width:38px;height:22px}.arh .sw i{border-radius:11px}.arh .sw i::after{top:2px;left:2px;width:18px;height:18px}.arh .sw input:checked+i::after{transform:translateX(16px)}.arh .sw input:checked+i{background:var(--vel)}html[data-tema=mosaico] .arh .sw input:checked+i{background:var(--tec)}#lgd{width:44px;height:44px;border-radius:50%;border:3px solid var(--txt);flex:none}#lgd.on{background:var(--txt)}#lgv{min-width:64px}.lgh{display:flex;align-items:center;justify-content:space-between;gap:12px}#lgr{transition:opacity .15s}#lgr.no{opacity:.32;pointer-events:none}
-[data-gr][hidden],[data-ga][hidden],.hd3[hidden]{display:none!important}.frow.gor{padding:5px 0}.gor .pin3{height:38px}.fxn{width:132px;text-align:right;align-self:center;font-size:12.5px;color:var(--mut)}
+[data-gr][hidden],[data-ga][hidden],.hd3[hidden]{display:none!important}.frow.gor{padding:5px 0}
+.fold{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0;padding:6px 0!important;min-height:44px;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--txt)!important;font-size:19px;font-weight:800;line-height:1.1;text-align:left}.fold svg{flex:none;transition:transform .2s}.fold[aria-expanded=true] svg{transform:rotate(180deg)}.fbd[hidden]{display:none!important}.gor .pin3{height:38px}.fxn{width:132px;text-align:right;align-self:center;font-size:12.5px;color:var(--mut)}
 .adj .fxb{width:138px!important}.swr .name b{overflow-wrap:break-word;min-width:0}
 .ckp{display:flex;align-items:center;gap:10px;margin:16px 0 0 4px;font-size:15px;font-weight:500;position:relative;cursor:pointer}.ckp input{position:absolute;opacity:0;width:26px!important;height:26px!important;padding:0}.ckp i{flex:none;width:26px;height:26px;border:1.5px solid #000;border-radius:8px;display:grid;place-items:center}.ckp input:checked+i{background:#000}.ckp input:checked+i::after{content:"";width:7px;height:13px;border:solid var(--neo);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}.ckp input:focus-visible+i{outline:2px solid #000;outline-offset:2px}
 #tbot{position:relative;width:100%;min-height:136px;display:flex;align-items:center;justify-content:center}#tvol{position:absolute;left:0;width:calc(50% - 66px);display:flex;align-items:center;gap:6px}#tvol svg{flex:none}#tvol input{-webkit-appearance:none;appearance:none;flex:1;min-width:0;width:0;height:44px;margin:0;padding:0;background:none;border:0;cursor:pointer;touch-action:none}#tvol input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#000 var(--v),rgba(0,0,0,.22) var(--v))}#tvol input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#000;border:0;box-shadow:none!important;filter:none}#tvol input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#000 var(--v),rgba(0,0,0,.22) var(--v))}#tvol input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#000;border:0;box-shadow:none}#tvol input{box-shadow:none;-webkit-tap-highlight-color:transparent}
@@ -229,7 +232,7 @@ nav{gap:8px;margin-bottom:18px}nav button:not(.round){font-size:17px;padding:12p
 </head>
 <body>
 <main>
-<header><div><h1>RythMax<small class="tag">Il Massimo del Ritmo</small><small class="ver">V 2.0</small></h1></div><button id="who">Profilo</button></header>
+<header><div><h1>RythMax<small class="tag">Il Massimo del Ritmo</small><small class="ver">V 2.2</small></h1></div><button id="who">Profilo</button></header>
 <nav id="nav"></nav>
 <div id="view"></div>
 </main>
@@ -314,7 +317,7 @@ const SPART={stick:{rep:20,righe:[
 const EXOLD=[{id:"imp2",a:"imp",n:"Improvvisazione",m:"4/4",s:1}];
 const EX=EX0.map(([id,a,n,o={}])=>({...o,id,a,n,m:o.m||"4/4",s:o.s||1}));
 const CAT={};
-const UNIT="BPM",BSTEP=1,DEF_DUR=2,KEY="batteriatest-v1",APPV="2.0";
+const UNIT="BPM",BSTEP=1,DEF_DUR=2,KEY="batteriatest-v1",APPV="2.2";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const num=x=>{x=String(x??"").trim().replace(",",".");if(x==="")return null;const n=+x;return isFinite(n)?n:null};
@@ -332,7 +335,7 @@ const cuEx=c=>({id:c.id,a:c.a,n:c.n,m:c.m||"4/4",s:c.s||1,p:c.p||0,c:1});
 function syncCust(){EX.length=EX0.length;for(const c of S.cust||[])if(!c.del)EX.push(cuEx(c))}
 const exOf=id=>EX.find(e=>e.id==id)||(S.cust||[]).filter(c=>c.id==id).map(cuEx)[0]||EXOLD.find(e=>e.id==id),areaN=k=>(AREAS.find(a=>a[0]==k)||[,k])[1];
 /* ---- stato ---- */
-const DEF=()=>({prof:{min:30,b:40,g:120,days:[0,1,2,3,4,5,6],gl:0,snd:0,csn:0,lag:0,lagOff:0,pad:0,rlat:null,radj:0},off:{},dur:{},base:{},goal:{},log:[],v:4,grv:{},mio:[],mkd:null,nopri:{},oldLog:[],spos:{},plans:{},plansP:{},ptr:{},skip:{},cust:[],extra:{},rem:{},bpm:{},free:{bpm:100,meter:"4/4",sub:1,x:"",du:"m",sec:0,bars:0},lastBackup:""});
+const DEF=()=>({prof:{min:30,b:40,g:120,days:[0,1,2,3,4,5,6],gl:0,snd:0,csn:0,lag:0,lagOff:0,pad:0,rlat:null,radj:0,rmic:""},off:{},dur:{},base:{},goal:{},log:[],v:4,grv:{},mio:[],mkd:null,nopri:{},oldLog:[],spos:{},plans:{},plansP:{},ptr:{},skip:{},cust:[],extra:{},rem:{},bpm:{},free:{bpm:100,meter:"4/4",sub:1,x:"",du:"m",sec:0,bars:0},lastBackup:""});
 /* v2: gli esercizi segnaposto sono stati sostituiti da quelli veri. I log di prova restano in oldLog (anche nel backup) ma non si vedono */
 function norm(p){const n=Object.assign(DEF(),{v:0},p);n.prof=Object.assign(DEF().prof,p.prof||{});delete n.spart;
  if(!(p.v>=2)){const ph=/^[a-e][1-4]$/,mp={fd:"tec",en:"vel",fz:"flu",fx:"tim",bo:"gro"};
@@ -395,39 +398,46 @@ function applyTheme(){const g=TEMI[S.prof.gl]?+S.prof.gl:0,T=TEMI[g],key="t"+g;i
  AREAS.forEach(([k],i)=>{CAT[k]=T.cat[i];SEC[k]=T.sec[i];r.style.setProperty("--"+k,T.cat[i])});SEC.pri=T.sec[AREAS.length];
  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=T.bg;return true}
 /* ---- generazione del piano ----
-   Ogni giorno: tutte le aree con priorita' + una sola delle altre, a turno. I minuti si dividono in parti uguali tra le aree del giorno
-   (l'eventuale resto va a chi nella settimana ha avuto meno). Mai due volte lo stesso esercizio nello stesso giorno.
+   Ogni giorno: tutte le aree con priorita' + almeno una delle altre (quella che manca da piu' giorni). I minuti si dividono in parti uguali;
+   se gli esercizi di un'area non bastano a riempire la sua parte entrano altre aree, e solo quando non c'e' piu' niente da aggiungere gli esercizi si allungano.
+   Mai due volte lo stesso esercizio nello stesso giorno.
    S.plans = piano "set"; S.plansP = piano "pad", ricavato dal primo. */
 const prio=k=>!(S.nopri||{})[k];
-const sig=()=>JSON.stringify([3,S.prof.min,S.prof.days,AREAS.filter(a=>!prio(a[0])).map(a=>a[0]),EX.filter(e=>isOn(e.id)).map(e=>e.id+":"+dur(e.id)+(e.p?"p":""))]);
+const sig=()=>JSON.stringify([4,S.prof.min,S.prof.days,AREAS.filter(a=>!prio(a[0])).map(a=>a[0]),EX.filter(e=>isOn(e.id)).map(e=>e.id+":"+dur(e.id)+(e.p?"p":""))]);
 const aIdx=id=>AREAS.findIndex(a=>a[0]==(exOf(id)||{}).a),byArea=L=>L.map((x,k)=>[x,k]).sort((a,b)=>aIdx(a[0])-aIdx(b[0])||a[1]-b[1]).map(x=>x[0]);
-/* riempie A minuti di un'area: prima gli esercizi da tenere, poi a rotazione; se avanza tempo +1 minuto a testa, a giro */
-function fillArea(k,A,pool,keep,pk){const out=[],m={};let rem=A;const put=e=>{out.push(e.id);m[e.id]=dur(e.id);rem-=m[e.id]};
- for(const e of keep)if(dur(e.id)<=rem&&!m[e.id])put(e);
- const st=(S.ptr[pk]||0)%pool.length;let last=-1;
- for(let i=0;i<pool.length&&rem>0;i++){const j=(st+i)%pool.length,e=pool[j];if(!m[e.id]&&dur(e.id)<=rem){put(e);last=j}}
- if(last>=0)S.ptr[pk]=(last+1)%pool.length;
- for(let i=0;rem>0&&out.length;i++,rem--)m[out[i%out.length]]++;
- return{ids:out,m}}
 /* tolti a mano con lo swipe (S.rem = {data:[id]}): se la settimana si ricalcola non tornano, ne' quel giorno ne' in un altro in cui non c'erano gia' */
 function genWeek(wk,src){const ref=src||S.plans[wk],rm=new Set([0,1,2,3,4,5,6].flatMap(i=>S.rem[addD(wk,i)]||[])),ban=(i,id)=>rm.has(id)&&((S.rem[addD(wk,i)]||[]).includes(id)||!(ref&&ref.days[i].includes(id)));
  const pad=!!src,min=S.prof.min,days=[],mins=[],tw={},didLong={},SD=S.prof.days.slice().sort((a,b)=>a-b),wn=Math.floor((Date.parse(wk+"T12:00:00Z")/864e5+3)/7);
- const pool={};AREAS.forEach(([k])=>{const x=EX.filter(e=>e.a==k&&isOn(e.id)&&dur(e.id)<=min&&(!pad||e.p));if(x.length)pool[k]=x;tw[k]=0});
- 
+ const pool={},last={},pv=((pad?S.plansP:S.plans)||{})[addD(wk,-7)];AREAS.forEach(([k])=>{const x=EX.filter(e=>e.a==k&&isOn(e.id)&&dur(e.id)<=min&&(!pad||e.p));if(x.length)pool[k]=x;tw[k]=0});
+ if(pv&&pv.days)pv.days.forEach((d,i)=>d.forEach(id=>{const e=exOf(id);if(e)last[e.a]=i-7}));/* il turno continua dalla settimana prima */
  for(let i=0;i<7;i++){const si=SD.indexOf(i);days.push([]);mins.push({});
   const dp={};for(const k in pool){const x=rm.size?pool[k].filter(e=>!ban(i,e.id)):pool[k];if(x.length)dp[k]=x}
   const av=Object.keys(dp),mn=k=>Math.min(...dp[k].map(e=>dur(e.id))),pri=av.filter(prio),rot=av.filter(k=>!prio(k));if(si<0||!av.length)continue;
-  const ord=wn*SD.length+si;let D=[],sum=0;const add=k=>{if(sum+mn(k)<=min&&!D.includes(k)){D.push(k);sum+=mn(k)}};
-  if(pad){av.filter(k=>src.days[i].some(id=>(exOf(id)||{}).a==k)).sort((a,b)=>tw[a]-tw[b]).forEach(add);if(!D.length)add(av[ord%av.length])}
-  else{pri.map((k,j)=>[k,(j+ord)%pri.length]).sort((a,b)=>tw[a[0]]-tw[b[0]]||a[1]-b[1]).forEach(x=>add(x[0]));if(rot.length)add(rot[ord%rot.length])}
+  const ord=wn*SD.length+si,turn=rot.map((k,j)=>[k,last[k]??-99,(j+rot.length*99-wn*SD.length%rot.length)%rot.length]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0]);
+  let D=[],sum=0;const add=k=>{if(D.includes(k)||sum+mn(k)>min)return false;D.push(k);sum+=mn(k);return true};
+  if(pad)av.filter(k=>src.days[i].some(id=>(exOf(id)||{}).a==k)).sort((a,b)=>tw[a]-tw[b]).forEach(add);
+  else{pri.map((k,j)=>[k,(j+ord)%pri.length]).sort((a,b)=>tw[a[0]]-tw[b[0]]||a[1]-b[1]).forEach(x=>add(x[0]));turn.some(add)}
+  if(pad&&!D.some(k=>!prio(k)))turn.some(add);if(!D.length&&![...pri].some(add))continue;const oth=[...pri,...turn].filter(k=>!D.includes(k));
   /* un esercizio piu' lungo della quota dell'area entra una volta a settimana, se agli altri resta il minimo */
-  const share=Math.floor(min/D.length);let lg=null;
+  const share=min/D.length;let lg=null;
   if(D.length>1)for(const k of D){for(const [j,e] of dp[k].entries()){const d=dur(e.id);if(d<=share||didLong[e.id]||min-d<sum-mn(k))continue;
     if(prio(k)&&si<(wn*3+j*2+aIdx(e.id))%SD.length)continue;lg={k,e};break}if(lg)break}
-  const al={};D.forEach(k=>{al[k]=mn(k)});if(lg){al[lg.k]=dur(lg.e.id);didLong[lg.e.id]=1}
-  for(let t=D.reduce((a,k)=>a+al[k],0);t<min;t++){let b=D[0];for(const k of D)if(al[k]<al[b]||(al[k]==al[b]&&tw[k]<tw[b]))b=k;al[b]++}
-  for(const k of D){const keep=lg&&lg.k==k?[lg.e]:pad?src.days[i].map(exOf).filter(e=>e&&e.a==k&&e.p&&isOn(e.id)&&!ban(i,e.id)):[],x=fillArea(k,al[k],dp[k],keep,(pad?"p":"")+k);days[i].push(...x.ids);Object.assign(mins[i],x.m);tw[k]+=al[k]}
-  days[i]=byArea(days[i])}
+  const m={},ids=[],tm={},st={},lp={},pk=k=>(pad?"p":"")+k;let rem=min;const res=k=>D.reduce((a,x)=>a+(x!=k&&!tm[x]?mn(x):0),0),put=(k,e)=>{const d=dur(e.id);ids.push(e.id);m[e.id]=d;rem-=d;tm[k]=(tm[k]||0)+d};
+  if(lg){put(lg.k,lg.e);didLong[lg.e.id]=1}
+  if(pad)for(const id of src.days[i]){const e=exOf(id);if(e&&e.p&&isOn(id)&&!m[id]&&D.includes(e.a)&&!ban(i,id)&&dur(id)<=rem-res(e.a))put(e.a,e)}
+  /* un esercizio alla volta all'area che oggi ne ha avuto meno, a rotazione dentro l'area */
+  const next=(k,ok)=>{const L=dp[k],s0=st[k]??=(S.ptr[pk(k)]||0)%L.length;for(let i=0;i<L.length;i++){const e=L[(s0+i)%L.length],d=dur(e.id);if(!m[e.id]&&d<=rem-res(k)&&ok(k,d))return[k,e,i]}return null},
+   fill=ok=>{for(;;){let b=null;for(const k of D){const x=next(k,ok);if(x&&(!b||((tm[k]||0)-(tm[b[0]]||0)||prio(b[0])-prio(k)&&(prio(k)?-1:1)||tw[k]-tw[b[0]])<0))b=x}if(!b)return;put(b[0],b[1]);lp[b[0]]=Math.max(lp[b[0]]??0,b[2])}};
+  /* quanto manca alle aree del giorno per riempire la loro parte: tocca ad altre aree. Il resto (arrotondamenti) torna a quelle del giorno */
+  let miss=D.reduce((a,k)=>a+Math.max(0,share-dp[k].reduce((z,e)=>z+dur(e.id),0)),0);const one=D.length<2;fill((k,d)=>one||(tm[k]||0)+d<=Math.max(Math.ceil(share),mn(k)));
+  for(const k of oth)if(Math.min(miss,rem)>=mn(k)){D.push(k);const B=Math.min(miss,rem),x0=rem;fill((x,d)=>x==k&&(tm[k]||0)+d<=Math.min(B,Math.ceil(share)));miss-=x0-rem}
+  fill((k,d)=>one&&D.length<2||d<=Math.max(share,mn(k)));
+  for(const k of oth)if(rem&&!D.includes(k)&&mn(k)<=rem){D.push(k);fill((x,d)=>d<=Math.max(share,mn(x)))}
+  fill(()=>true);
+  /* ultima risorsa: +1 minuto a testa */
+  for(;rem>0&&ids.length;rem--){const q=id=>m[id]/dur(id),a=id=>exOf(id).a;let b=ids[0];for(const x of ids)if((q(x)-q(b)||(prio(a(x))==prio(a(b))?0:prio(a(x))?-1:1)||tw[a(x)]-tw[a(b)])<0)b=x;m[b]++;tm[a(b)]++}
+  for(const k in lp)S.ptr[pk(k)]=(st[k]+lp[k]+1)%dp[k].length;for(const k in tm){tw[k]+=tm[k];last[k]=i}
+  days[i]=byArea(ids);mins[i]=m}
  return{sig:sig(),days,mins}}
 /* aggiunte a mano (S.extra = {data:[id]}): si sommano ai minuti del piano e restano anche quando il piano si ricalcola */
 function putDay(p,i,id){const e=EX.find(x=>x.id==id);if(!p||!e||p.days[i].includes(id))return;p.days[i].push(id);p.days[i]=byArea(p.days[i]);if(!p.mins[i][id])p.mins[i][id]=dur(id)}
@@ -458,7 +468,7 @@ const PAGES={home:[home,bindHome],allen:[allen,bindAllen],diario:[diarioPage,bin
 const NAV=[["home","Risultati"],["allen","Routine"],["diario","Diario"]];
 $("#nav").innerHTML=NAV.map(([k,n])=>`<button data-p="${k}">${n}</button>`).join("")+'<button id="grvb" class="round" aria-label="Crea il tuo groove"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.6 17.4V6.2l8.6-2.3v5.2"/><ellipse cx="5.2" cy="17.6" rx="2.5" ry="2" fill="currentColor"/><path d="M17.6 13v7.4M13.9 16.7h7.4"/></svg></button><button id="cron" class="round" aria-label="Metronomo libero"><svg width="23" height="23" viewBox="14 17 72 70" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" overflow="visible"><path d="m64.52 36.77 6.25-11.84c0.51953-0.98047 0.14062-2.1914-0.82812-2.6992-0.98047-0.51172-2.1914-0.14062-2.6992 0.83984l-5.0781 9.6406-3.2812-5.6211c-1.8984-3.1602-5.2109-5.0508-8.8594-5.0508-3.6484 0-6.9492 1.8711-8.8203 5l-19.621 33.66c-1.0195 1.7617-1.5703 3.7617-1.5703 5.8008 0 6.3516 5.1602 11.512 11.512 11.512h36.98c6.3516 0 11.512-5.1602 11.512-11.512v-0.12109c0-2.0391-0.53906-4.0508-1.5703-5.8086l-13.91-23.789zm-2.1992 4.1719 9.9805 17.059h-18.98zm-17.711-11.852c1.1484-1.9102 3.1602-3.0508 5.3906-3.0508s4.2383 1.1406 5.3906 3.0508l4.5508 7.7812-11.148 21.129h-21.031l16.852-28.91zm31.391 37.398c0 4.1406-3.3711 7.5117-7.5117 7.5117h-36.977c-4.1406 0-7.5117-3.3711-7.5117-7.5117 0-1.1602 0.28906-2.3281 0.82031-3.3906l0.55078-1.0898h49.34l0.53906 1.1406c0.48828 1.0312 0.73828 2.1211 0.73828 3.2305v0.12109z"/></svg></button>';
 let page="home",selWk=null,selD=0,selK="";
-function go(p){lagStop();syncCust();applyTheme();const ch=page!==p;page=p;$$("#nav button[data-p]").forEach(b=>b.classList.toggle("on",b.dataset.p==p));
+function go(p){lagStop();syncCust();applyTheme();const ch=page!==p;page=p;if(ch)FOLD={es:true,ob:false};$$("#nav button[data-p]").forEach(b=>b.classList.toggle("on",b.dataset.p==p));
  const v=$("#view");v.dataset.p=p;v.innerHTML=PAGES[p][0]();v.classList.remove("pgin");if(ch){void v.offsetWidth;v.classList.add("pgin")}PAGES[p][1]()}
 $$("#nav button[data-p]").forEach(b=>b.onclick=()=>{if(b.dataset.p=="allen"){selWk=null;selK=""}go(b.dataset.p)});
 $("#who").onclick=()=>go("std");
@@ -730,34 +740,59 @@ const rdb=()=>new Promise((ok,no)=>{const q=indexedDB.open(RKEY,1);q.onupgradene
  rget=async k=>{const d=await rdb();try{return await new Promise((ok,no)=>{const q=d.transaction("r").objectStore("r").get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}finally{d.close()}},
  rput=async(L,clr)=>{const d=await rdb();try{await new Promise((ok,no)=>{const t=d.transaction("r","readwrite"),o=t.objectStore("r");if(clr)o.clear();for(const [k,v] of L)o.put(v,k);t.oncomplete=()=>ok();t.onerror=t.onabort=()=>no(t.error)})}finally{d.close()}};
 const RS={want:false,on:false,meta:null,err:"",cur:null,pend:Promise.resolve(),s:null,g:null,
- /* microfono del dispositivo, non quello delle cuffie, e senza filtri per la voce */
- async mic(){const ses=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}},C=x=>({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,...x}}),own=/ipad|iphone|built-?in|integrat|incorporat|interno/i;ses("auto");let m=await navigator.mediaDevices.getUserMedia(C());
-  try{const t=m.getAudioTracks()[0],d=(await navigator.mediaDevices.enumerateDevices()).find(d=>d.kind=="audioinput"&&own.test(d.label));if(d&&!own.test(t.label)){t.stop();m=await navigator.mediaDevices.getUserMedia(C({deviceId:{exact:d.deviceId}})).catch(()=>navigator.mediaDevices.getUserMedia(C()))}}catch(e){}
-  ses("play-and-record");await ac.resume();return m},
- async open(){if(RS.on)await RS.close();RS.err="";RS.items=[];RS.sid=Date.now();const s=await RS.mic();RS.s=s;RS.on=true;const a=ac.createMediaStreamSource(s),m=ac.createChannelMerger(2),ref=ac.createGain(),dst=ac.createMediaStreamDestination();a.connect(m,0,0);ref.connect(m,0,1);m.connect(dst);RS.g={a,m,ref,dst};document.documentElement.classList.add("rec")},
- begin(ex,bpm){RS.drop();const mt=["audio/mp4;codecs=mp4a.40.2","audio/mp4","audio/webm;codecs=opus","audio/webm"].find(x=>window.MediaRecorder&&MediaRecorder.isTypeSupported(x)),c=RS.cur={ex,bpm,ck:[],p:[],parts:[],nx:0,iv:0,key:"",cut:0};
-  try{const r=c.r=new MediaRecorder(RS.g.dst.stream,{...(mt?{mimeType:mt}:{}),audioBitsPerSecond:160000});r.ondataavailable=e=>{if(e.data&&e.data.size)c.parts.push(e.data)};r.onstart=()=>c.t0=ac.currentTime;r.start(2000)}catch(e){RS.err="Registrazione non riuscita.";RS.cur=null;return}
+ /* microfono del dispositivo, non quello delle cuffie, e senza filtri per la voce. Su iPad, chiudere un microfono e aprirne subito un altro puo' dare una traccia muta:
+    percio' quello giusto si ricorda (S.prof.rmic) e si chiede direttamente, e se serve cambiare si aspetta prima che l'altro sia chiuso. any: va bene qualunque microfono */
+ async mic(any){const ses=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}},own=/ipad|iphone|built-?in|integrat|incorporat|interno/i,get=id=>navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,...(id?{deviceId:{ideal:id}}:{})}});
+  ses("auto");let m=await get(any?"":S.prof.rmic);if(!any){let d=null;try{d=(await navigator.mediaDevices.enumerateDevices()).find(d=>d.kind=="audioinput"&&own.test(d.label))}catch(e){}
+   if(d&&!own.test(m.getAudioTracks()[0].label)){m.getTracks().forEach(t=>t.stop());await RS.nap(700);ses("auto");m=await get(d.deviceId);RS.dg.sw++}if(d&&d.deviceId!=S.prof.rmic){S.prof.rmic=d.deviceId;save()}}
+  ses("play-and-record");await ac.resume();RS.dg.mic=m.getAudioTracks()[0].label.replace(/ (di|de|von|of) .*$/i,"");return m},
+ nap:t=>new Promise(r=>setTimeout(r,t)),dg:{},
+ link(m){const g=RS.g;RS.unlink();RS.s=m;g.a=ac.createMediaStreamSource(m);g.a.connect(g.m,0,0);g.a.connect(g.an)},
+ unlink(){const g=RS.g;try{if(g&&g.a)g.a.disconnect()}catch(e){}if(g)g.a=null;if(RS.s)RS.s.getTracks().forEach(t=>t.stop());RS.s=null},
+ /* livello del microfono: un microfono vero ha sempre un po' di fruscio, uno muto da' esattamente zero */
+ lev(){const g=RS.g,b=g.bf;g.an.getFloatTimeDomainData(b);let m=0;for(let i=0;i<b.length;i++){const v=Math.abs(b[i]);if(v>m)m=v}return m},
+ async hear(ms){const t=Date.now();while(Date.now()-t<ms){await RS.nap(100);if(!RS.g)return false;if(RS.lev()>1e-5)return true}return false},
+ /* apre il microfono e controlla che senta davvero; se e' muto lo chiude e riprova, l'ultima volta con quello che propone il dispositivo */
+ async get(){const g=RS.g;for(let i=0;i<3;i++){const m=await RS.mic(i==2);if(RS.g!==g){m.getTracks().forEach(t=>t.stop());return false}RS.link(m);RS.dg.try++;if(await RS.hear(1800))return true;if(RS.g!==g)return false;RS.unlink();await RS.nap(900)}return false},
+ async open(){if(RS.on)await RS.close();RS.err="";RS.items=[];RS.sid=Date.now();RS.dg={v:APPV,sw:0,try:0,fix:0,sr:ac.sampleRate};RS.on=true;
+  const m=ac.createChannelMerger(2),ref=ac.createGain(),dst=ac.createMediaStreamDestination(),an=ac.createAnalyser(),z=ac.createGain(),g=RS.g={m,ref,dst,an,z,bf:new Float32Array(2048)};an.fftSize=2048;z.gain.value=0;ref.connect(m,0,1);m.connect(dst);m.connect(z);an.connect(z);z.connect(ac.destination);
+  let ok=false;try{ok=await RS.get()}catch(e){await RS.close();throw e}if(RS.g!==g)throw{name:"Closed"};if(!ok){await RS.close();throw{name:"Silent"}}
+  document.documentElement.classList.add("rec");RS.look()},
+ /* durante la sessione: se il microfono si ammutolisce (chiamata, cambio di cuffie) si riapre da solo, sullo stesso file. Il pallino rosso segue il livello */
+ look(){const g=RS.g;let z=0,busy=false;clearInterval(RS.iv);RS.iv=setInterval(async()=>{if(RS.g!==g)return clearInterval(RS.iv);if(busy||document.hidden||ac.state!="running")return;const l=RS.s?RS.lev():0;if(RS.cur)RS.cur.lv=Math.max(RS.cur.lv||0,l);document.documentElement.style.setProperty("--lv",(1+Math.min(1.1,Math.sqrt(l)*1.6)).toFixed(2));if(l>1e-5){z=0;return}if(++z<20)return;
+  busy=true;RS.dg.fix++;try{RS.unlink();await RS.nap(700);await RS.get()}catch(e){}z=-10;busy=false},120)},
+ begin(ex,bpm){RS.drop();const mt=["audio/mp4;codecs=mp4a.40.2","audio/mp4","audio/webm;codecs=opus","audio/webm"].find(x=>window.MediaRecorder&&MediaRecorder.isTypeSupported(x)),c=RS.cur={ex,bpm,ck:[],p:[],parts:[],nx:0,iv:0,key:"",old:[]};
+  try{const r=c.r=new MediaRecorder(RS.g.dst.stream,{...(mt?{mimeType:mt}:{}),audioBitsPerSecond:160000});r.ondataavailable=e=>{if(e.data&&e.data.size)c.parts.push(e.data)};c.up=new Promise(k=>{r.onstart=()=>{c.t0=ac.currentTime;k()};setTimeout(k,600)});r.start(2000)}catch(e){RS.err="Registrazione non riuscita.";RS.cur=null;return}
   c.t0=ac.currentTime;c.nx=c.t0+.4;const w=RS.imp||(RS.imp=(()=>{const n=Math.round(.004*ac.sampleRate),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=.6*Math.sin(6.2832*2500*i/ac.sampleRate)*(1-i/n);return b})()),st=()=>{while(c.nx<ac.currentTime+1.2){const t=Math.max(c.nx,ac.currentTime+.02),q=ac.createBufferSource();q.buffer=w;q.connect(RS.g.ref);q.start(t);c.p.push(t);c.nx=t+5}};st();c.iv=setInterval(st,400)},
  /* battiti sentiti: [istante, muto (Gap), movimento]. Se si va in pausa o cambiano i BPM si ricomincia da li' */
  beat(live,w,pl,n){const c=RS.cur;if(!c)return;const now=ac.currentTime;if(!live){if(c.key){c.key="";while(c.ck.length&&c.ck.at(-1)[0]>now)c.ck.pop()}return}
   if(c.pl===pl&&c.key===w.id+"/")return;const cont=c.pl===pl&&c.key;c.pl=pl;c.key=w.id+"/";const b0=now-pl.t()+w.t0,bt=w.b.l/SR/n;while(c.ck.length&&c.ck.at(-1)[0]>now)c.ck.pop();const l=c.ck.length?c.ck.at(-1)[0]:-9;for(let k=0;k<n;k++){const t=b0+k*bt;if(t>l+bt*.5&&(cont||t>now-.08))c.ck.push([t,w.b.mute?1:0,k])}},
  stopR(c){clearInterval(c.iv);return new Promise(ok=>{if(!c.r||c.r.state=="inactive")return ok();c.r.onstop=ok;setTimeout(ok,4000);try{c.r.stop()}catch(e){ok()}})},
- drop(){const c=RS.cur;RS.cur=null;if(c)RS.stopR(c)},
- end(lg){const c=RS.cur;RS.cur=null;if(!c)return;RS.pend=RS.pend.then(async()=>{await new Promise(r=>setTimeout(r,700));await RS.stopR(c);if(!c.parts.length)throw 0;const i=RS.items.length,x={ex:c.ex,bpm:c.bpm,lg:lg.id,m:lg.m,ck:c.ck.filter(b=>b[0]<ac.currentTime),p:c.p,t0:c.t0},M={sid:RS.sid,d:Date.now(),items:RS.items.concat(x)};
-   await rput([["b"+i,new Blob(c.parts,{type:c.r.mimeType||c.parts[0].type})],["m",M]],!i);RS.items.push(x);RS.meta=M}).catch(e=>{RS.err=e&&e.name=="QuotaExceededError"?"Registrazione non salvata: non c’è abbastanza spazio.":"Registrazione non riuscita."})},
- async close(){if(!RS.on)return;const g=RS.g;RS.drop();await RS.pend;if(!RS.on||RS.g!==g)return;RS.on=false;document.documentElement.classList.remove("rec");try{RS.g.a.disconnect();RS.g.m.disconnect();RS.s.getTracks().forEach(t=>t.stop())}catch(e){}RS.s=RS.g=null;audio();if(page=="allen"&&!SES)recB()}};
+ /* in pausa: si ferma dopo un attimo, il tempo di sentire gli ultimi colpi (il suono arriva in ritardo) */
+ hold(){const c=RS.cur;if(!RS.on||!c||c.off)return;document.documentElement.classList.add("hold");c.off=RS.nap(Math.max(300,(S.prof.rlat||0)+120)).then(()=>RS.stopR(c))},
+ async again(){const c=RS.cur;if(!RS.on||!c||!c.off)return;await c.off;if(RS.cur!==c)return;document.documentElement.classList.remove("hold");const old=c.old.concat(c);RS.begin(c.ex,c.bpm);const n=RS.cur;if(!n)return;n.old=old;await n.up},
+ drop(){document.documentElement.classList.remove("hold");const c=RS.cur;RS.cur=null;if(c)RS.stopR(c)},
+ end(lg){const c=RS.cur;RS.cur=null;if(!c)return;RS.pend=RS.pend.then(async()=>{await new Promise(r=>setTimeout(r,700));await RS.stopR(c);const L=c.old.concat(c).filter(z=>z.parts.length),sg=L.map(z=>({ck:z.ck.filter(b=>b[0]<ac.currentTime),p:z.p,t0:z.t0}));if(!L.length)throw 0;const i=RS.items.length,x={ex:c.ex,bpm:c.bpm,lg:lg.id,m:lg.m,...sg[0],...(sg.length>1?{sg}:{}),lv:Math.max(...L.map(z=>z.lv||0))},M={sid:RS.sid,d:Date.now(),dg:RS.dg,items:RS.items.concat(x)};/* si salvano i byte, non un Blob: su iPad i Blob nell'archivio danno problemi */const by=[];for(const z of L)by.push(await new Blob(z.parts).arrayBuffer());x.kb=Math.round(by.reduce((a,b)=>a+b.byteLength,0)/1024);
+   await rput([["b"+i,by.length>1?by:by[0]],["m",M]],!i);RS.items.push(x);RS.meta=M}).catch(e=>{RS.err=e&&e.name=="QuotaExceededError"?"Registrazione non salvata: non c’è abbastanza spazio.":"Registrazione non riuscita."})},
+ async close(){if(!RS.on)return;const g=RS.g;RS.drop();await RS.pend;if(!RS.on||RS.g!==g)return;RS.on=false;document.documentElement.classList.remove("rec");clearInterval(RS.iv);RS.unlink();try{RS.g.m.disconnect();RS.g.z.disconnect()}catch(e){}RS.g=null;audio();if(page=="allen"&&!SES)recB()}};
 rget("m").then(m=>{if(m&&m.items&&m.items.length){RS.meta=m;if(page=="allen")recB()}}).catch(()=>{});
 /* pulsanti nella scheda Oggi: rec accanto a Inizia, play se c'e' una registrazione */
 const recB=()=>{const a=$("#rcb"),b=$("#rcp");if(a){const p=()=>{a.classList.toggle("on",RS.want);a.setAttribute("aria-pressed",RS.want)};p();a.onclick=()=>{RS.want=!RS.want;p()}}if(b){b.hidden=!RS.meta;b.onclick=recOpen}};
 /* apre il file di un esercizio: suono del microfono, livelli per il disegno e istanti dei click nel file */
-async function recRead(x,blob){const ab=await blob.arrayBuffer(),dec=(c,z)=>new Promise((ok,no)=>{const p=c.decodeAudioData(z,ok,no);if(p&&p.then)p.then(ok,no)}),O=window.OfflineAudioContext||window.webkitOfflineAudioContext;let b;try{b=await dec(new O(2,1,(x.m||3)>5?24000:44100),ab.slice(0))}catch(e){b=await dec(ac,ab)}
+async function recRead(x,blob){if(!Array.isArray(blob))return recOne(x,blob);
+ /* piu' pezzi, uno per ogni pausa: si toglie il vuoto prima del primo click e si uniscono */
+ const L=[];for(let i=0;i<blob.length;i++){const R=await recOne({...x,...x.sg[i]},blob[i]),H=R.H,a=i&&R.ck[0]?Math.max(0,Math.floor((R.ck[0][0]-.2)*R.sr/H)):0;L.push({R,a,n:Math.max(0,R.P.length-a)})}
+ const R=L[0].R,N=L.reduce((z,l)=>z+l.n,0),b=ac.createBuffer(1,Math.max(1,N*R.H),R.sr),X=b.getChannelData(0),P=new Float32Array(N),ck=[],F=Math.round(R.sr*.006);let o=0;
+ for(const l of L){const y=l.R.b.getChannelData(0).subarray(l.a*R.H,(l.a+l.n)*R.H),z=o*R.H;X.set(y,z);for(let i=0;i<F&&i<y.length;i++){X[z+i]*=i/F;X[z+y.length-1-i]*=i/F}P.set(l.R.P.subarray(l.a),o);for(const [t,m,k] of l.R.ck)ck.push([t+(o-l.a)*R.H/R.sr,m,k]);o+=l.n;l.R.b=null}
+ return{b,sr:R.sr,H:R.H,P,pk:Math.max(...L.map(l=>l.R.pk)),ck,T:X.length/R.sr,of:L.flatMap(l=>l.R.of)}}
+async function recOne(x,blob){const ab=blob.arrayBuffer?await blob.arrayBuffer():blob,dec=(c,z)=>new Promise((ok,no)=>{const p=c.decodeAudioData(z,ok,no);if(p&&p.then)p.then(ok,no)}),O=window.OfflineAudioContext||window.webkitOfflineAudioContext;let b;try{b=await dec(new O(2,1,(x.m||3)>5?24000:44100),ab.slice(0))}catch(e){b=await dec(ac,ab)}
  const sr=b.sampleRate,X=b.getChannelData(0),of=[];if(b.numberOfChannels>1){const Y=b.getChannelData(1);let m=0;for(let i=0;i<Y.length;i++){const v=Math.abs(Y[i]);if(v>m)m=v}if(m>.02){const on=(a,z)=>{for(let i=Math.max(0,Math.round(a*sr));i<Math.min(Y.length,z*sr);i++)if(Math.abs(Y[i])>m*.3)return i/sr;return null},f=on(0,8);if(f!=null)for(const p of x.p){const e=f+p-x.p[0],h=on(e-.12,e+.12);if(h!=null)of.push([p,h-p])}}}
  if(!of.length)of.push([x.t0,-x.t0]);const ck=x.ck.map(([t,m,k])=>{let o=of[0][1];for(const q of of)if(q[0]<=t)o=q[1];return[t+o,m,k]}),H=Math.max(1,Math.round(sr/400)),P=new Float32Array(Math.ceil(X.length/H));let pk=0;for(let i=0;i<P.length;i++){let m=0;for(let j=i*H,z=Math.min(X.length,j+H);j<z;j++){const v=Math.abs(X[j]);if(v>m)m=v}P[i]=m;if(m>pk)pk=m}
  return{b,sr,H,P,pk,ck,T:X.length/sr,of}}
 /* ---- riascolto ---- */
 function recOpen(){const M=RS.meta;if(!M)return;audio();clicks(S.prof.snd||0);const el=document.createElement("div"),q=x=>el.querySelector(x);el.id="rpv";let I=0,R=null,run=false,pos=0,t0=0,src=null,g2=null,iv=0,raf=0,ci=0,ckOn=true,sc=[],tok=0;
  const nm=x=>(exOf(x.ex)||{n:x.ex}).n,ok=x=>{const l=S.log.find(l=>l.id==x.lg);return l?l.ok===1?" · pulito":l.ok===0?" · da rifare":"":""};
- el.innerHTML=`<button id="rpx" aria-label="Chiudi"><svg width="40" height="40" viewBox="0 0 40 40" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4L36 36M36 4L4 36"/></svg></button><h3></h3><canvas></canvas><input type="range" min="0" max="1000" value="0" aria-label="Posizione"><div class="rpr"><button data-c>Click</button><button data-p></button><button data-k>Calibra</button></div><div class="rpr al"><span>Allinea</span><button data-m="-5" aria-label="Click prima">−</button><b></b><button data-m="5" aria-label="Click dopo">+</button></div><div class="rpl2">${M.items.map((x,i)=>`<button data-i="${i}"><b>${esc(nm(x))}</b><small></small></button>`).join("")}</div>`;document.body.append(el);
+ el.innerHTML=`<button id="rpx" aria-label="Chiudi"><svg width="40" height="40" viewBox="0 0 40 40" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4L36 36M36 4L4 36"/></svg></button><h3></h3><div id="rpn" hidden><span>Qui il microfono non ha sentito nulla.</span><button>Copia dettagli</button></div><canvas></canvas><input type="range" min="0" max="1000" value="0" aria-label="Posizione"><div class="rpr"><button data-c>Click</button><button data-p></button><button data-k>Calibra</button></div><div class="rpr al"><span>Allinea</span><button data-m="-5" aria-label="Click prima">−</button><b></b><button data-m="5" aria-label="Click dopo">+</button></div><div class="rpl2">${M.items.map((x,i)=>`<button data-i="${i}"><b>${esc(nm(x))}</b><small></small></button>`).join("")}</div>`;document.body.append(el);
  const cv=q("canvas"),cx=cv.getContext("2d"),rg=q("input"),sh=()=>((S.prof.rlat||0)+(S.prof.radj||0))/1000,now=()=>run?Math.max(0,Math.min(R.T,ac.currentTime-t0)):pos,first=()=>Math.max(0,(R.ck[0]?R.ck[0][0]:0)-.3),col=()=>(exOf(M.items[I].ex)||{a:"tec"}).a;
  const hush=()=>{sc.forEach(x=>{try{x.stop()}catch(e){}});sc=[]},off=()=>{clearInterval(iv);cancelAnimationFrame(raf);if(src){src.onended=null;try{src.stop()}catch(e){}src=null}hush()},stop=()=>{pos=R?now():0;run=false;off()},
   step=()=>{const W=CLK[S.prof.snd||0].ok;if(!W)return;const t=now();while(ci<R.ck.length&&R.ck[ci][0]+sh()<t+.3){const [u,,k]=R.ck[ci++],a=t0+u+sh();if(a<ac.currentTime-.01)continue;const w=W[k?2:0],b=ac.createBuffer(1,w.length,SR),x=ac.createBufferSource();b.copyToChannel(w,0);x.buffer=b;x.connect(g2);x.start(a);sc.push(x)}},
@@ -769,8 +804,8 @@ function recOpen(){const M=RS.meta;if(!M)return;audio();clicks(S.prof.snd||0);co
    const pps=W/(240/M.items[I].bpm),x0=W*.35,m=h/2+9,a=(h-22)/2-3,k=a/Math.max(.02,R.pk);cx.fillStyle="#000";for(let i=0;i<W;i++){const u=(i-x0)/pps+t,z=u+1/pps;let v=0;for(let j=Math.max(0,Math.floor(u*R.sr/R.H));j<=z*R.sr/R.H;j++)v=Math.max(v,R.P[j]||0);v=Math.max(1,v*k);cx.globalAlpha=i<x0?.38:.78;cx.fillRect(i,m-v,1,v*2)}cx.globalAlpha=1;
    if(ckOn){const c=lumC(CAT[col()])>.5?SEC[col()]:"#fff";for(const [u,mu,b] of R.ck){const p=x0+(u+sh()-t)*pps;if(p<-4||p>W+4)continue;cx.strokeStyle=c;cx.lineWidth=b?2:4;cx.setLineDash(mu?[6,6]:[]);cx.beginPath();cx.moveTo(p,22);cx.lineTo(p,h);cx.stroke();cx.setLineDash([]);cx.fillStyle="#000";cx.font="600 13px Outfit,sans-serif";cx.textAlign="center";cx.fillText(b+1,p,14)}}
    cx.fillStyle="#000";cx.fillRect(x0-1.5,16,3,h-16);const p=t/R.T;rg.value=p*1000;rg.style.setProperty("--v",p*100+"%");if(run)raf=requestAnimationFrame(dr)},
-  load=async(i,go)=>{const k=++tok;stop();R=null;I=i;const x=M.items[i];el.style.background="var(--"+col()+")";q("h3").textContent=nm(x);cx.clearRect(0,0,9999,9999);lb();try{const b=await rget("b"+i),z=await recRead(x,b);if(k!=tok||!el.isConnected)return;R=z;el._R=z;pos=first();if(go)play(pos);lb();dr()}catch(e){if(k==tok)q("h3").textContent="Questa registrazione non si apre"}};
- q("[data-p]").onclick=()=>{if(!R)return;if(run)stop();else play(pos>R.T-.2?first():pos);lb();dr()};q("[data-c]").onclick=()=>{ckOn=!ckOn;if(g2)g2.gain.value=ckOn?volG()*.7:0;lb();if(!run)dr()};
+  load=async(i,go)=>{const k=++tok;stop();R=null;I=i;const x=M.items[i];el.style.background="var(--"+col()+")";q("h3").textContent=nm(x);cx.clearRect(0,0,9999,9999);lb();try{const b=await rget("b"+i),z=await recRead(x,b);if(k!=tok||!el.isConnected)return;R=z;el._R=z;pos=first();q("#rpn").hidden=z.pk>.002;if(go)play(pos);lb();dr()}catch(e){if(k==tok)q("h3").textContent="Questa registrazione non si apre"}};
+ q("#rpn button").onclick=async e=>{const b=e.target,x=M.items[I],t="RythMax registrazione · "+JSON.stringify({...M.dg,n:M.items.length,es:x.ex,lv:x.lv,kb:x.kb,pz:x.sg?x.sg.length:1,pk:R&&R.pk,imp:R&&R.of.length,can:R&&R.b.numberOfChannels,T:R&&Math.round(R.T),ck:(x.sg||[x]).reduce((a,z)=>a+z.ck.length,0)})+" · "+navigator.userAgent;try{await navigator.clipboard.writeText(t);b.textContent="Copiato"}catch(e){b.textContent="Non riuscito"}};q("[data-p]").onclick=()=>{if(!R)return;if(run)stop();else play(pos>R.T-.2?first():pos);lb();dr()};q("[data-c]").onclick=()=>{ckOn=!ckOn;if(g2)g2.gain.value=ckOn?volG()*.7:0;lb();if(!run)dr()};
  el.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{S.prof.radj=(S.prof.radj||0)+ +b.dataset.m;save();if(run)play(now());lb();dr()});el.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>load(+b.dataset.i,run));
  rg.oninput=()=>{if(!R)return;const t=Math.min(R.T-.05,rg.value/1000*R.T);if(run)play(t);else pos=t;dr()};const rs=()=>{if(!run)dr()};addEventListener("resize",rs);
  q("#rpx").onclick=()=>{tok++;stop();removeEventListener("resize",rs);el.remove();const y=scrollY;go("allen");scrollTo(0,y)};
@@ -788,20 +823,20 @@ function recLag(x,sr,ck){const H=Math.round(sr/1000),n=Math.floor(x.length/H),e=
  const M=med(L),G=L.filter(v=>Math.abs(v-M)<8);return{ms:med(G),n:G.length,sp:G.length?Math.max(...G)-Math.min(...G):99}}
 let SES=null;const SPAU=10;
 function sesStart(L,no){audio();const rec=RS.want&&!no,u=MUTO(),mk=()=>{const a=new Audio();a.setAttribute("playsinline","");if(rec)return a;a.src=u;const p=a.play();if(p)p.catch(()=>{});return a};
- const am=[mk(),mk()],br=mk();br.loop=true;const me=SES={L,i:0,am,br,lg:[],min:0,iv:0};if(!rec){sesPlay();return}
- RS.open().then(()=>{if(SES===me)sesPlay();else RS.close()},e=>{if(SES!==me)return;SES=null;popup(`<h3 style="margin:0 0 8px;font-size:20px">Non riesco a registrare</h3><p style="margin:0">${e&&e.name=="NotAllowedError"?"Il microfono non è permesso. Consentilo quando l’iPad lo chiede, oppure nelle Impostazioni.":"Il microfono non risponde. Chiudi e riapri l’app, poi riprova."}</p><div class="opb"><button class="pb" id="rno">Inizia senza registrare</button></div>`);$("#rno").onclick=()=>{closePop(true);sesStart(L,1)}})}
+ const am=[mk(),mk()],br=mk();br.loop=true;const me=SES={L,i:-1,am,br,lg:[],min:0,iv:0,wait:rec};sesPause();if(!rec)return;/* i 10 secondi partono quando il microfono e' pronto */
+ RS.open().then(()=>{if(SES===me)me.wait=false;else RS.close()},e=>{if(SES!==me)return;clearInterval(me.iv);const y=$("#sesp");if(y)y.remove();SES=null;popup(`<h3 style="margin:0 0 8px;font-size:20px">Non riesco a registrare</h3><p style="margin:0">${e&&e.name=="Silent"?"Il microfono è aperto ma non sente nulla. Chiudi del tutto l’app, riaprila e riprova.":e&&e.name=="NotAllowedError"?"Il microfono non è permesso. Consentilo quando l’iPad lo chiede, oppure nelle Impostazioni.":"Il microfono non risponde. Chiudi e riapri l’app, poi riprova."}</p><div class="opb"><button class="pb" id="rno">Inizia senza registrare</button></div>`);$("#rno").onclick=()=>{closePop(true);sesStart(L,1)}})}
 function sesEnd(){if(SES){clearInterval(SES.iv);SES.br.pause();SES.br.removeAttribute("src")}SES=null;RS.close();killT();const e=$("#sesp");if(e)e.remove();const y=scrollY;go("allen");scrollTo(0,y)}
 function sesPlay(){const me=SES,x=me.L[me.i],e=$("#sesp");clearInterval(me.iv);if(e)e.remove();
  if(RS.on)RS.begin(x.id,curBpm(x.id));playEx(x.id,iso(new Date()),curBpm(x.id),x.mn,{ses:1,am:me.am,onX:sesEnd,after:lg=>{me.lg.push(lg);me.min+=x.mn;if(RS.on)RS.end(lg);else{const p=me.br.play();if(p)p.catch(()=>{})}setTimeout(()=>{if(SES!==me)return;killT();sesPause(lg)},1500)}});
  /* il file muto si ferma quando il metronomo sta gia' suonando */
  const w=setInterval(()=>{if(SES!==me||tmr&&tmr.pl&&tmr.pl.live){clearInterval(w);me.br.pause()}},200)}
 function sesPause(lg){const me=SES,x=me.L[me.i],nx=me.L[me.i+1],e=document.createElement("div");e.id="sesp";e.style.background=nx?"var(--"+exOf(nx.id).a+")":"var(--neo)";
- e.innerHTML='<button id="sx" aria-label="Chiudi"><svg width="40" height="40" viewBox="0 0 40 40" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4L36 36M36 4L4 36"/></svg></button>'+(fixB(x.id)?"":`<p class="sq">Com’era <b>${esc(exOf(x.id).n)}</b>?</p><div class="sb"><button data-a="1">Pulito</button><button data-a="0">Da rifare</button></div>`)+(nx?`<div class="sn"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="8"/><circle id="sr" cx="60" cy="60" r="54" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 60 60)"/></svg><b id="sv">${SPAU}</b></div><p class="sp">Poi</p><p class="st">${esc(exOf(nx.id).n)}</p><p class="sp">${f1(curBpm(nx.id))} ${UNIT} · ${nx.mn} min · ${me.i+2} di ${me.L.length}</p>`:`<p class="st fi">Finito!</p><p class="sp">${me.min} minuti · ${me.L.length} ${me.L.length==1?"esercizio":"esercizi"}</p><p class="sp" id="sf"></p><div id="srp"></div>`);
+ e.innerHTML='<button id="sx" aria-label="Chiudi"><svg width="40" height="40" viewBox="0 0 40 40" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4L36 36M36 4L4 36"/></svg></button>'+(!x||fixB(x.id)?"":`<p class="sq">Com’era <b>${esc(exOf(x.id).n)}</b>?</p><div class="sb"><button data-a="1">Pulito</button><button data-a="0">Da rifare</button></div>`)+(nx?`<div class="sn"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="8"/><circle id="sr" cx="60" cy="60" r="54" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 60 60)"/></svg><b id="sv">${SPAU}</b></div><p class="sp">${x?"Poi":"Si parte con"}</p><p class="st">${esc(exOf(nx.id).n)}</p><p class="sp">${f1(curBpm(nx.id))} ${UNIT} · ${nx.mn} min · ${me.i+2} di ${me.L.length}</p>`:`<p class="st fi">Finito!</p><p class="sp">${me.min} minuti · ${me.L.length} ${me.L.length==1?"esercizio":"esercizi"}</p><p class="sp" id="sf"></p><div id="srp"></div>`);
  document.body.append(e);
  const rec=()=>{const f=$("#sf"),a=me.lg.filter(l=>l.ok===1).length,b=me.lg.filter(l=>l.ok===0).length;if(f)f.textContent=[a?a+(a==1?" pulito":" puliti"):"",b?b+" da rifare":""].filter(Boolean).join(" · ")};rec();
  e.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{lg.ok=+b.dataset.a;save();e.querySelectorAll("[data-a]").forEach(y=>y.classList.toggle("on",y==b));rec()});
- $("#sx").onclick=sesEnd;if(!nx){me.br.pause();if(RS.on)RS.close().then(()=>{const p=$("#srp");if(!p)return;if(RS.err)p.innerHTML=`<p class="sp">${esc(RS.err)}</p>`;else{p.innerHTML=`<button class="rpl" aria-label="Riascolta">${RPLAY}</button>`;p.firstChild.onclick=()=>{sesEnd();recOpen()}}});return}
- const t0=Date.now();me.iv=setInterval(()=>{if(SES!==me)return clearInterval(me.iv);const n=Math.max(0,SPAU-Math.floor((Date.now()-t0)/1000));$("#sv").textContent=n;$("#sr").setAttribute("stroke-dasharray",n/SPAU*100+" 100");if(!n){me.i++;sesPlay()}},250)}
+ $("#sx").onclick=sesEnd;if(!nx){me.br.pause();if(RS.on)RS.close().then(()=>{const p=$("#srp");if(!p)return;if(!RS.err&&RS.items.length&&RS.items.every(x=>x.lv<1e-4))RS.err="Il microfono non ha sentito nulla.";if(RS.err)p.innerHTML=`<p class="sp">${esc(RS.err)}</p>`;else{p.innerHTML=`<button class="rpl" aria-label="Riascolta">${RPLAY}</button>`;p.firstChild.onclick=()=>{sesEnd();recOpen()}}});return}
+ let t0=Date.now();me.iv=setInterval(()=>{if(SES!==me)return clearInterval(me.iv);if(me.wait)t0=Date.now();const n=Math.max(0,SPAU-Math.floor((Date.now()-t0)/1000));$("#sv").textContent=n;$("#sr").setAttribute("stroke-dasharray",n/SPAU*100+" 100");if(!n){me.i++;sesPlay()}},250)}
 /* S.grv = {esercizio: groove di una battuta}: finche' la stellina e' accesa l'esercizio riparte sempre da li' */
 function grvGet(id){const x=(S.grv||{})[id];if(!x||!Array.isArray(x.e))return null;const g=[0,1,2,3].flatMap(b=>x.e.map(e=>({...e,bar:b})));g.st=x.st;g.cy=x.cy;g.m=x.m||4;g.su=x.su;return g}
 /* ---- log ---- */
@@ -870,11 +905,12 @@ function custPop(wk){const f=(l,i,x)=>`<label class="ppf"><span>${l}</span><inpu
   const id="u"+Date.now().toString(36);(S.cust=S.cust||[]).push({id,n,a,m:$("#cum").value,s:+$("#cus").value,p:$("#cup").checked?1:0});S.off[id]=1;if(d!==""&&d!=DEF_DUR)S.dur[id]=d;if(b!=="")S.base[id]=b;if(o!=="")S.goal[id]=o;save();syncCust();daysPop(id,wk)}}
 function helpPop(){popup(`<h3 style="margin:0 0 8px;font-size:20px">Come funziona</h3><ul class="hq">
 <li>Divido i tuoi minuti in parti uguali tra le aree. Mai due volte lo stesso esercizio in un giorno.</li>
-<li><b>Aree con priorità:</b> ci sono tutti i giorni. Le altre fanno a turno, una al giorno.</li>
-<li>Gli esercizi girano, così prima o poi li fai tutti. Avanza tempo? Durano un po’ di più.</li>
+<li><b>Aree con priorità:</b> ci sono tutti i giorni. Le altre fanno a turno: almeno una al giorno.</li>
+<li>Avanza tempo? Aggiungo altre aree. Solo se non basta, gli esercizi durano di più.</li>
+<li>Gli esercizi girano, così prima o poi li fai tutti.</li>
 <li><b>Set / Pad:</b> niente batteria? Tocca e ti lascio solo cose da pad.</li>
-<li><b>Inizia:</b> gli esercizi di oggi uno dopo l’altro, con 10 secondi di pausa.</li>
-<li><b>Cerchio rosso:</b> registra la sessione. Riascolti l’ultima con il play accanto, anche con il click sopra.</li>
+<li><b>Inizia:</b> gli esercizi di oggi uno dopo l’altro, con 10 secondi prima di ognuno.</li>
+<li><b>Cerchio rosso:</b> registra la sessione. Se metti in pausa, si ferma anche lei. Riascolti l’ultima con il play accanto, anche con il click sopra.</li>
 <li><b>▶</b> parte il metronomo. Se arrivi in fondo, il log si salva da solo.</li>
 <li><b>Pulito:</b> la volta dopo sali di 1 BPM. <b>Da rifare:</b> resti dove sei, ma due volte di fila scendi del 5%. Se non rispondi, i BPM non cambiano.</li>
 <li><b>Scorri a sinistra:</b> fatto. <b>A destra:</b> per quel giorno niente.</li>
@@ -948,25 +984,27 @@ function bindDiario(){bindBk();if($("#dall"))$("#dall").onclick=()=>{allD=!allD;
   popup(`<h3 style="margin:0 0 10px;font-size:20px">Eliminare questo log?</h3><p>${esc(e.n)} · ${f1(l.v)} ${UNIT} · ${dfmt(l.d)}</p><button class="pb" id="dok">Elimina</button>`);
   $("#dok").onclick=()=>{S.log=S.log.filter(x=>x.id!=l.id);save();closePop(true);go("diario")}})}
 /* ---- ogni quanto torna un esercizio di ogni area: si generano 10 settimane future finte (senza toccare il piano) e si conta ---- */
-function rotF(){const p0=JSON.stringify(S.ptr),W=10,c={},o={};let w=addD(monday(iso(new Date())),700);for(let i=0;i<W;i++,w=addD(w,7))genWeek(w).days.forEach(d=>d.forEach(id=>c[id]=(c[id]||0)+1));S.ptr=JSON.parse(p0);
+function rotF(){const p0=JSON.stringify(S.ptr),W=10,c={},o={};let w=addD(monday(iso(new Date())),700);for(let i=0;i<W;i++,w=addD(w,7)){S.plans[w]=genWeek(w);S.plans[w].days.forEach(d=>d.forEach(id=>c[id]=(c[id]||0)+1));delete S.plans[addD(w,-7)]}delete S.plans[addD(w,-7)];S.ptr=JSON.parse(p0);
  for(const [k] of AREAS){const E=EX.filter(e=>e.a==k&&isOn(e.id)),n=E.length&&E.reduce((a,e)=>a+(c[e.id]||0),0)/E.length/W,g=Math.round(7/n);/* n = volte a settimana */
   o[k]=!E.length?"nessun esercizio attivo":!n?"con questi minuti non ci sta mai":(E.length==1?"torna ":"ogni esercizio torna ")+(n>S.prof.days.length-.35?"ogni giorno di studio":g<2?"quasi ogni giorno":`ogni ${g} giorni`)}return o}
 let rotT=0;const rotUp=()=>{const L=$$("[data-rot]");if(!L.length)return;const o=rotF();L.forEach(x=>x.textContent=o[x.dataset.rot])};
 for(const t of["change","click","input"])document.addEventListener(t,()=>{if(page=="std"){clearTimeout(rotT);rotT=setTimeout(rotUp,80)}});
 /* ---- profilo ---- */
+let FOLD={};/* card del Profilo aperte: ogni volta che si entra, gli esercizi si' e gli obiettivi no */
+const foldH=(k,t)=>`<button class="fold" data-fold="${k}" aria-expanded="${!!FOLD[k]}"><span>${t}</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="fbd" data-fb="${k}"${FOLD[k]?"":" hidden"}>`;
 function stdp(){const P=S.prof,H2='<h2 class="h2" style="font-size:19px!important;margin:10px 0 4px">';
  let h=`<div class="two"><div><section class="card">${H2}Tempo disponibile<button class="thb" id="thm" aria-label="Cambia tema dei colori"><svg width="32" height="31" viewBox="-14 -14 433 415" fill="currentColor" stroke="currentColor" stroke-width="26" stroke-linejoin="round"><path d="M314.78,18c1.53,0,2.89,1.5,2.33,3.21l-25.01,76.97c-10.37,31.9.99,66.85,28.13,86.57l65.48,47.57c1.92,1.39.93,4.42-1.44,4.42h-80.94c-33.54,0-63.27,21.6-73.64,53.5l-25.01,76.97c-.37,1.13-1.35,1.69-2.33,1.69s-1.96-.56-2.33-1.69l-25.01-76.97c-10.37-31.9-40.1-53.5-73.64-53.5H20.45c-2.37,0-3.35-3.03-1.44-4.42l65.48-47.57c27.14-19.72,38.49-54.67,28.13-86.57l-25.01-76.97c-.56-1.72.81-3.21,2.33-3.21.48,0,.97.15,1.43.48l65.48,47.57c13.57,9.86,29.54,14.79,45.51,14.79s31.94-4.93,45.51-14.79l65.48-47.57c.46-.33.95-.48,1.43-.48M314.78,0c-4.33,0-8.48,1.35-12.01,3.92l-65.48,47.57c-10.22,7.43-22.3,11.35-34.93,11.35s-24.71-3.92-34.93-11.35L101.96,3.92c-3.53-2.56-7.68-3.92-12.01-3.92-6.53,0-12.72,3.16-16.57,8.46-3.82,5.26-4.9,12.11-2.89,18.32l25.01,76.98c7.98,24.56-.7,51.26-21.59,66.44L8.44,217.77c-7.19,5.22-10.17,14.41-7.43,22.86,2.75,8.45,10.56,14.13,19.45,14.13h80.94c25.83,0,48.54,16.5,56.52,41.06l25.01,76.97c2.75,8.45,10.56,14.13,19.45,14.13s16.7-5.68,19.44-14.13l25.01-76.97c7.98-24.56,30.69-41.06,56.52-41.06h80.94c8.89,0,16.7-5.68,19.45-14.13,2.75-8.45-.24-17.64-7.43-22.86l-65.48-47.57c-20.89-15.18-29.57-41.88-21.59-66.44l25.01-76.97c2.02-6.21.94-13.06-2.89-18.32-3.85-5.3-10.04-8.46-16.57-8.46h0Z"/></svg></button></h2>
  <div class="frow"><span>Minuti al giorno<small>Multipli di 2. Il piano riempie ogni giorno di studio questi minuti.</small></span><span class="stp"><button id="mm" aria-label="Meno">−</button><b id="mv">${P.min}</b><button id="mp" aria-label="Più">+</button></span></div></section>
  <section class="card">${H2}Giorni di studio</h2><p class="sub" style="margin:0 0 10px">Gli esercizi vengono inseriti solo nei giorni selezionati; gli altri sono giorni di riposo.</p><div class="dpl">${["Lun","Mar","Mer","Gio","Ven","Sab","Dom"].map((n,i)=>`<button class="pill${P.days.includes(i)?" on":""}" data-day="${i}" aria-pressed="${P.days.includes(i)}">${n}</button>`).join("")}</div></section>
- <section class="card">${H2}Esercizi che faccio</h2><p class="sub" style="margin:0 0 6px">Spunta quelli da includere nel piano. Le aree con <b>priorità</b> ci sono in tutti i giorni di studio; le altre a rotazione, una al giorno.</p>`;
+ <section class="card">${foldH("es","Esercizi che faccio")}<p class="sub" style="margin:0 0 6px">Spunta quelli da includere nel piano. Le aree con <b>priorità</b> ci sono in tutti i giorni di studio; le altre a turno, almeno una al giorno.</p>`;
  for(const [k,n] of AREAS){h+=`<div class="arh" style="color:${CAT[k]}"><span class="rtw"><b>${esc(n)}</b><small class="rot" data-rot="${k}"></small></span><label>priorità<span class="sw"><input type="checkbox" data-pri="${k}"${prio(k)?" checked":""} aria-label="Priorità ${esc(n)}"><i></i></span></label></div>`;
   for(const e of EX.filter(x=>x.a==k))h+=`<label class="frow exr"><span>${esc(e.n)}</span><span class="sw"><input type="checkbox" data-on="${e.id}"${isOn(e.id)?" checked":""}><i></i></span></label>`}
- h+=`</section></div><div><section class="card">${H2}Obiettivi, partenza e durata</h2>
+ h+=`</div></section></div><div><section class="card">${foldH("ob","Obiettivi, partenza e durata")}
  <p class="sub" style="margin:0 0 6px">Partenza: valore da cui parte la barra. Obiettivo: valore da raggiungere (in ${UNIT}). Avanzamento = (ultimo log − partenza) ÷ (obiettivo − partenza). Di default da <span data-d="b">${f1(P.b)}</span> a <span data-d="g">${f1(P.g)}</span>; il campo vuoto usa il valore predefinito. Durata in minuti.</p>
  <div class="frow"><span>Predefiniti per tutti</span><span style="display:flex;gap:8px"><input class="pin3" inputmode="decimal" id="db" value="${P.b}" aria-label="Partenza predefinita"><input class="pin3" inputmode="decimal" id="dg" value="${P.g}" aria-label="Obiettivo predefinito"><span style="width:62px"></span></span></div>
  <div class="hd3"><span>partenza</span><span>obiettivo</span><span>min</span></div>`;
  for(const [k,n] of AREAS){h+=`<div class="arh" data-ga="${k}" style="color:${CAT[k]}"><b>${esc(n)}</b></div>`;for(const e of EX.filter(x=>x.a==k))h+=`<div class="frow gor" data-gr="${e.id}"><span>${esc(e.n)}</span><span style="display:flex;gap:8px">${e.f?`<span class="fxn">${e.f} ${UNIT} fissi</span>`:`<input class="pin3" inputmode="decimal" data-bs="${e.id}" placeholder="${f1(P.b)}" value="${S.base[e.id]??""}" aria-label="Partenza ${esc(e.n)}"><input class="pin3" inputmode="decimal" data-gl="${e.id}" placeholder="${f1(P.g)}" value="${S.goal[e.id]??""}" aria-label="Obiettivo ${esc(e.n)}">`}<input class="pin3" inputmode="numeric" data-du="${e.id}" value="${dur(e.id)}" aria-label="Durata ${esc(e.n)}"></span></div>`}
- h+=`</section><section class="card">${H2}Suono del metronomo</h2><p class="sub" style="margin:0 0 4px">Tocca per sceglierlo; senti l’anteprima.</p>`;
+ h+=`</div></section><section class="card">${H2}Suono del metronomo</h2><p class="sub" style="margin:0 0 4px">Tocca per sceglierlo; senti l’anteprima.</p>`;
  SOUNDS.forEach((n,i)=>{h+=`<div class="frow snd" data-snd="${i}"><span class="rd${(P.snd||0)==i?" on":""}"></span><span style="flex:1">${n}</span><button class="small" data-try aria-label="Ascolta ${n}">▶</button></div>`});
  h+=`</section><section class="card">${H2}Suono della clave</h2>`;
  CLVN.forEach((n,i)=>{h+=`<div class="frow snd" data-csnd="${i}"><span class="rd${(P.csn||0)==i?" on":""}"></span><span style="flex:1">${n}</span><button class="small" data-try aria-label="Ascolta ${n}">▶</button></div>`});
@@ -983,6 +1021,7 @@ function lagStop(){if(!lagT)return;cancelAnimationFrame(lagT.raf);lagT.p.kill();
 function lagGo(){if(lagT){lagStop();return}Promise.all([clicks(S.prof.snd||0),bellS()]).then(()=>{const c=track({bpm:80,meter:"4/4",sub:1,sec:0,prep:0},CLK[S.prof.snd||0].ok.map((w,i,a)=>a[2]),BELL.ok),L=lagT={raf:0,p:player(c,{play(){},pause(){}})};$("#lgt").textContent="Ferma";L.p.play(0);
  const f=()=>{if(lagT!==L)return;const d=$("#lgd"),t=L.p.t()-lagMs()/1000;if(d)d.classList.toggle("on",L.p.live&&t>=0&&t%.75<.13);L.raf=requestAnimationFrame(f)};f()})}
 function bindStd(){
+ $$("[data-fold]").forEach(b=>b.onclick=()=>{const k=b.dataset.fold,o=FOLD[k]=!FOLD[k];b.setAttribute("aria-expanded",o);$(`[data-fb="${k}"]`).hidden=!o});
  const lg=d=>{S.prof.lag=Math.max(0,Math.min(600,(S.prof.lag||0)+d));save();$("#lgv").textContent=S.prof.lag+" ms"};lg(0);$("#lgm").onclick=()=>lg(-10);$("#lgp").onclick=()=>lg(10);$("#lgt").onclick=lagGo;
  const lo=()=>{$("#lgr").classList.toggle("no",!!S.prof.lagOff);$("#lgr").inert=!!S.prof.lagOff};lo();$("#lgo").onchange=e=>{S.prof.lagOff=e.target.checked?0:1;save();lagStop();lo()};
  rotUp();$("#thm").onclick=()=>{do S.prof.gl=((+S.prof.gl||0)+1)%TEMI.length;while(!TEMI[S.prof.gl]);save();applyTheme();const y=scrollY;go("std");scrollTo(0,y);try{const v=$("#thm svg");if(v&&v.animate)v.animate([{transform:"rotate(-72deg) scale(.9)"},{transform:"rotate(5deg) scale(1.05)",offset:.7},{transform:"rotate(0) scale(1)"}],{duration:450,easing:"ease-out"})}catch(e){}};
@@ -1301,7 +1340,7 @@ function timer(o){killT();if(!RS.on)try{if(navigator.audioSession)navigator.audi
   /* metronomo libero: con una durata, in grande il tempo e sotto i BPM; senza, si scambiano di posto */
   numB=()=>{const d='<button id="tdu"></button>',b=f1(nbpm??T.bpm??o.bpm);q("#tnum").innerHTML=free?`<span id="tbv">${b}</span>`:d;q("#tbpm").innerHTML=free?d:`<span id="tbv">${b}</span>`;q("#tdu").onclick=()=>T.flipU&&T.flipU()};
  const beat=b=>dots.forEach((d,i)=>d.classList.toggle("on",i==b));
- const btn=p=>{T.paused=p;q("#tplay").innerHTML=p?IPLAY:IPAUSE;q("#tplay").setAttribute("aria-label",p?"Riprendi":"Pausa");try{navigator.mediaSession.playbackState=p?"paused":"playing"}catch(e){}};
+ const btn=p=>{T.paused=p;if(o.ses&&RS.on)p?RS.hold():RS.again();q("#tplay").innerHTML=p?IPLAY:IPAUSE;q("#tplay").setAttribute("aria-label",p?"Riprendi":"Pausa");try{navigator.mediaSession.playbackState=p?"paused":"playing"}catch(e){}};
  const closeEnd=()=>{const was=T.phase=="end";killT();if(was&&o.onDone)o.onDone()};
  el.querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>{o.onOk(+b.dataset.ok);closeEnd()});
  /* trattino: un tocco chiude; trascinato in basso la schermata segue il dito e, oltre un certo punto o con un gesto veloce, si chiude, altrimenti torna su */
@@ -1432,7 +1471,8 @@ function timer(o){killT();if(!RS.on)try{if(navigator.audioSession)navigator.audi
  vi.oninput=()=>{S.prof.vol=vi.value/100;vf();pls.forEach(p=>p.vol(false))};vi.onchange=()=>{save();pls.forEach(p=>p.vol(true))};
  const start=()=>{if(tmr!==T)return;
   /* dopo una pausa si riparte dall'inizio della battuta */
-  T.go=()=>{if(T.phase!="end"&&!live&&pl){const t=at(pl.t()).t0;pls.forEach(p=>p.play(t))}};T.stop=()=>{if(T.phase!="end"&&live)pls.forEach(p=>p.pause())};
+  T.go=()=>{if(T.phase!="end"&&!live&&pl){const t=at(pl.t()).t0,go=()=>pls.forEach(p=>p.play(t));if(!(o.ses&&RS.on&&RS.cur&&RS.cur.off))return go();
+   /* si riparte quando il registratore e' di nuovo in moto */if(!T.wt){T.wt=1;RS.again().catch(()=>{}).then(()=>{T.wt=0;if(tmr===T&&T.phase!="end"&&!live)go()})}}};T.stop=()=>{if(T.phase!="end"&&live)pls.forEach(p=>p.pause())};
   T.tick=tick;q("#tplay").onclick=()=>T.paused?T.go():T.stop();load(prep?1:0,!R0.paused);if(R0.paused&&!T.ready){btn(true);R0.paused=0}
   T.iv=setInterval(()=>{tick();pair();/* groove che cambia: poco prima della fine del file (5 minuti) si passa al seguente senza stacchi */if(evo&&c&&c.cont&&live&&!pend&&nbpm==null&&c.len-pl.t()<14){nbpm=c.bars[0].bpm;frc=true;tpSwap()}},250);const lp=()=>{tick();if(tmr===T&&T.phase!="end")T.raf=requestAnimationFrame(lp)};lp();mSess(T,o)};
  function begin(){if(CLK[S.prof.snd||0]&&CLK[S.prof.snd||0].ok&&BELL&&BELL.ok&&(!(o.tr||o.gv||op.clv)||(DRMP&&DRMP.ok)))start();else Promise.all([clicks(S.prof.snd||0),bellS(),o.tr||o.gv||op.clv?drums():0]).then(start)}

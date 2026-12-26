@@ -1,6 +1,6 @@
 # RythMax
 
-**Il Massimo del Ritmo** · V 2.0 – web app per lo studio della batteria: routine settimanale, metronomo e diario.
+**Il Massimo del Ritmo** · V 2.2 – web app per lo studio della batteria: routine settimanale, metronomo e diario.
 Funziona nel browser, si aggiunge alla schermata Home di iPad e telefono e, dopo la prima apertura, si usa anche senza connessione.
 
 ## Metterla online con GitHub Pages
