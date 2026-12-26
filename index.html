@@ -114,7 +114,7 @@ select{width:auto;text-align:left}
 .rec #tm::after,.rec #sesp::after{content:"";position:absolute;top:calc(22px + env(safe-area-inset-top,0px));left:22px;width:14px;height:14px;border-radius:50%;background:#e02418;transform:scale(var(--lv,1));transition:transform .12s;animation:rcd 1s infinite alternate}@keyframes rcd{to{opacity:.45}}
 .rec.hold #tm::after{animation:none;opacity:.3;transform:none}
 #rpv{position:fixed;inset:0;z-index:58;color:#000;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.6vh,24px);padding:calc(26px + env(safe-area-inset-top,0px)) 18px calc(24px + env(safe-area-inset-bottom,0px));text-align:center}#rpv::before,#rpv::after{content:"";margin:auto}#rpv button{color:#000;border-color:#000}#rpv h3{margin:0 44px;font-size:24px;font-weight:800;line-height:1.2}#rpx{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;border:0;background:none;padding:6px;line-height:0}
-#rpn{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font-weight:600}#rpn[hidden]{display:none}#rpn button{height:40px;padding:0 16px;font-size:14px}
+#rpn{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font-weight:600}#rpn[hidden]{display:none}#rcd{display:block;margin:12px auto 0;padding:6px 10px;border:0!important;background:none!important;box-shadow:none!important;color:inherit!important;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}#rpn button{height:40px;padding:0 16px;font-size:14px}
 #rpv canvas{width:min(100%,960px);height:clamp(120px,25vh,220px);display:block;flex:none}.rpr{display:flex;align-items:center;justify-content:center;gap:24px;flex:none}.rpr button{height:44px;font-size:15px}.rpr [data-p]{border:0;padding:0;height:auto;line-height:0;background:none}#rpv .on{background:#000;color:#fff}.al{gap:10px!important;font-size:15px;font-weight:500}.al button{width:44px;padding:0;border-radius:50%;font-size:20px}.al b{min-width:66px;font-size:17px}
 #rpv input{-webkit-appearance:none;appearance:none;width:min(100%,960px);height:34px;margin:-6px 0;padding:0;border:0;background:none;flex:none;touch-action:none}#rpv input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#000 var(--v,0%),rgba(0,0,0,.22) var(--v,0%))}#rpv input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#000;margin-top:-8px}
 .rpl2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:min(100%,960px);flex:none}#rpv .rpl2 button{height:auto;border:0;border-radius:14px;padding:8px 14px;background:rgba(0,0,0,.12);font-size:14px;line-height:1.25;white-space:normal}#rpv .rpl2 button.on{background:#000}.rpl2 b,.rpl2 small{display:block}.rpl2 b{font-weight:600}.rpl2 small{font-size:12px;font-weight:400}
@@ -232,7 +232,7 @@ nav{gap:8px;margin-bottom:18px}nav button:not(.round){font-size:17px;padding:12p
 </head>
 <body>
 <main>
-<header><div><h1>RythMax<small class="tag">Il Massimo del Ritmo</small><small class="ver">V 2.2</small></h1></div><button id="who">Profilo</button></header>
+<header><div><h1>RythMax<small class="tag">Il Massimo del Ritmo</small><small class="ver">V 2.3</small></h1></div><button id="who">Profilo</button></header>
 <nav id="nav"></nav>
 <div id="view"></div>
 </main>
@@ -317,7 +317,7 @@ const SPART={stick:{rep:20,righe:[
 const EXOLD=[{id:"imp2",a:"imp",n:"Improvvisazione",m:"4/4",s:1}];
 const EX=EX0.map(([id,a,n,o={}])=>({...o,id,a,n,m:o.m||"4/4",s:o.s||1}));
 const CAT={};
-const UNIT="BPM",BSTEP=1,DEF_DUR=2,KEY="batteriatest-v1",APPV="2.2";
+const UNIT="BPM",BSTEP=1,DEF_DUR=2,KEY="batteriatest-v1",APPV="2.3";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const num=x=>{x=String(x??"").trim().replace(",",".");if(x==="")return null;const n=+x;return isFinite(n)?n:null};
@@ -745,7 +745,7 @@ const RS={want:false,on:false,meta:null,err:"",cur:null,pend:Promise.resolve(),s
  async mic(any){const ses=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}},own=/ipad|iphone|built-?in|integrat|incorporat|interno/i,get=id=>navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,...(id?{deviceId:{ideal:id}}:{})}});
   ses("auto");let m=await get(any?"":S.prof.rmic);if(!any){let d=null;try{d=(await navigator.mediaDevices.enumerateDevices()).find(d=>d.kind=="audioinput"&&own.test(d.label))}catch(e){}
    if(d&&!own.test(m.getAudioTracks()[0].label)){m.getTracks().forEach(t=>t.stop());await RS.nap(700);ses("auto");m=await get(d.deviceId);RS.dg.sw++}if(d&&d.deviceId!=S.prof.rmic){S.prof.rmic=d.deviceId;save()}}
-  ses("play-and-record");await ac.resume();RS.dg.mic=m.getAudioTracks()[0].label.replace(/ (di|de|von|of) .*$/i,"");return m},
+  ses("play-and-record");if(ac.state!="running")await ac.resume();RS.dg.mic=m.getAudioTracks()[0].label.replace(/ (di|de|von|of) .*$/i,"");return m},
  nap:t=>new Promise(r=>setTimeout(r,t)),dg:{},
  link(m){const g=RS.g;RS.unlink();RS.s=m;g.a=ac.createMediaStreamSource(m);g.a.connect(g.m,0,0);g.a.connect(g.an)},
  unlink(){const g=RS.g;try{if(g&&g.a)g.a.disconnect()}catch(e){}if(g)g.a=null;if(RS.s)RS.s.getTracks().forEach(t=>t.stop());RS.s=null},
@@ -754,13 +754,21 @@ const RS={want:false,on:false,meta:null,err:"",cur:null,pend:Promise.resolve(),s
  async hear(ms){const t=Date.now();while(Date.now()-t<ms){await RS.nap(100);if(!RS.g)return false;if(RS.lev()>1e-5)return true}return false},
  /* apre il microfono e controlla che senta davvero; se e' muto lo chiude e riprova, l'ultima volta con quello che propone il dispositivo */
  async get(){const g=RS.g;for(let i=0;i<3;i++){const m=await RS.mic(i==2);if(RS.g!==g){m.getTracks().forEach(t=>t.stop());return false}RS.link(m);RS.dg.try++;if(await RS.hear(1800))return true;if(RS.g!==g)return false;RS.unlink();await RS.nap(900)}return false},
- async open(){if(RS.on)await RS.close();RS.err="";RS.items=[];RS.sid=Date.now();RS.dg={v:APPV,sw:0,try:0,fix:0,sr:ac.sampleRate};RS.on=true;
+ /* fruscio a -80 dB, che non si sente, dall'inizio alla fine: l'iPad sceglie l'uscita (cuffie o casse) quando il suono comincia; se non smette mai, non la ricambia a ogni esercizio */
+ hum(on){if(RS.kp){try{RS.kp.stop();RS.kp.disconnect()}catch(e){}RS.kp=null}if(!on)return;const n=ac.sampleRate,b=ac.createBuffer(1,n,n),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()<.5?-1:1)*1e-4;const q=RS.kp=ac.createBufferSource();q.buffer=b;q.loop=true;q.connect(ac.destination);q.start()},
+ /* ritardo dell'uscita dichiarato dal dispositivo: alto con le cuffie Bluetooth, quasi zero con le casse */
+ lat:()=>+ac.outputLatency||0,
+ note(e){const L=RS.dg.out=RS.dg.out||[];if(L.length<40)L.push(e+" "+Math.round(RS.lat()*1000))},
+ lost:()=>RS.l0>.07&&RS.lat()<RS.l0*.55,
+ /* se il suono e' passato alle casse si riapre il microfono: con il suono gia' avviato torna alle cuffie */
+ async route(e){RS.note(e);const g=RS.g;for(let i=0;i<2&&RS.g===g&&RS.lost()&&RS.dg.back<4;i++){RS.dg.back++;RS.unlink();await RS.nap(700);const ok=await RS.get();RS.note("riaperto");if(!ok)return false}return true},
+ async open(){if(RS.on)await RS.close();RS.err="";RS.items=[];RS.sid=Date.now();RS.dg={v:APPV,sw:0,try:0,fix:0,back:0,sr:ac.sampleRate};RS.on=true;const id=RS.sid;RS.hum(1);await RS.nap(500);if(!RS.on||RS.sid!=id)throw{name:"Closed"};RS.l0=RS.lat();RS.note("prima");
   const m=ac.createChannelMerger(2),ref=ac.createGain(),dst=ac.createMediaStreamDestination(),an=ac.createAnalyser(),z=ac.createGain(),g=RS.g={m,ref,dst,an,z,bf:new Float32Array(2048)};an.fftSize=2048;z.gain.value=0;ref.connect(m,0,1);m.connect(dst);m.connect(z);an.connect(z);z.connect(ac.destination);
-  let ok=false;try{ok=await RS.get()}catch(e){await RS.close();throw e}if(RS.g!==g)throw{name:"Closed"};if(!ok){await RS.close();throw{name:"Silent"}}
+  let ok=false;try{ok=await RS.get();if(ok)ok=await RS.route("microfono")}catch(e){await RS.close();throw e}if(RS.g!==g)throw{name:"Closed"};if(!ok){await RS.close();throw{name:"Silent"}}
   document.documentElement.classList.add("rec");RS.look()},
  /* durante la sessione: se il microfono si ammutolisce (chiamata, cambio di cuffie) si riapre da solo, sullo stesso file. Il pallino rosso segue il livello */
- look(){const g=RS.g;let z=0,busy=false;clearInterval(RS.iv);RS.iv=setInterval(async()=>{if(RS.g!==g)return clearInterval(RS.iv);if(busy||document.hidden||ac.state!="running")return;const l=RS.s?RS.lev():0;if(RS.cur)RS.cur.lv=Math.max(RS.cur.lv||0,l);document.documentElement.style.setProperty("--lv",(1+Math.min(1.1,Math.sqrt(l)*1.6)).toFixed(2));if(l>1e-5){z=0;return}if(++z<20)return;
-  busy=true;RS.dg.fix++;try{RS.unlink();await RS.nap(700);await RS.get()}catch(e){}z=-10;busy=false},120)},
+ look(){const g=RS.g;let busy=false;RS.z=0;clearInterval(RS.iv);RS.iv=setInterval(async()=>{if(RS.g!==g)return clearInterval(RS.iv);if(busy||RS.bz||document.hidden||ac.state!="running")return;const l=RS.s?RS.lev():0;if(RS.cur)RS.cur.lv=Math.max(RS.cur.lv||0,l);document.documentElement.style.setProperty("--lv",(1+Math.min(1.1,Math.sqrt(l)*1.6)).toFixed(2));if(l>1e-5){if(RS.z>0)RS.z=0;return}if(++RS.z<20)return;
+  busy=true;RS.dg.fix++;try{RS.unlink();await RS.nap(700);await RS.get()}catch(e){}RS.note("ripreso");RS.z=-10;busy=false},120)},
  begin(ex,bpm){RS.drop();const mt=["audio/mp4;codecs=mp4a.40.2","audio/mp4","audio/webm;codecs=opus","audio/webm"].find(x=>window.MediaRecorder&&MediaRecorder.isTypeSupported(x)),c=RS.cur={ex,bpm,ck:[],p:[],parts:[],nx:0,iv:0,key:"",old:[]};
   try{const r=c.r=new MediaRecorder(RS.g.dst.stream,{...(mt?{mimeType:mt}:{}),audioBitsPerSecond:160000});r.ondataavailable=e=>{if(e.data&&e.data.size)c.parts.push(e.data)};c.up=new Promise(k=>{r.onstart=()=>{c.t0=ac.currentTime;k()};setTimeout(k,600)});r.start(2000)}catch(e){RS.err="Registrazione non riuscita.";RS.cur=null;return}
   c.t0=ac.currentTime;c.nx=c.t0+.4;const w=RS.imp||(RS.imp=(()=>{const n=Math.round(.004*ac.sampleRate),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=.6*Math.sin(6.2832*2500*i/ac.sampleRate)*(1-i/n);return b})()),st=()=>{while(c.nx<ac.currentTime+1.2){const t=Math.max(c.nx,ac.currentTime+.02),q=ac.createBufferSource();q.buffer=w;q.connect(RS.g.ref);q.start(t);c.p.push(t);c.nx=t+5}};st();c.iv=setInterval(st,400)},
@@ -774,7 +782,7 @@ const RS={want:false,on:false,meta:null,err:"",cur:null,pend:Promise.resolve(),s
  drop(){document.documentElement.classList.remove("hold");const c=RS.cur;RS.cur=null;if(c)RS.stopR(c)},
  end(lg){const c=RS.cur;RS.cur=null;if(!c)return;RS.pend=RS.pend.then(async()=>{await new Promise(r=>setTimeout(r,700));await RS.stopR(c);const L=c.old.concat(c).filter(z=>z.parts.length),sg=L.map(z=>({ck:z.ck.filter(b=>b[0]<ac.currentTime),p:z.p,t0:z.t0}));if(!L.length)throw 0;const i=RS.items.length,x={ex:c.ex,bpm:c.bpm,lg:lg.id,m:lg.m,...sg[0],...(sg.length>1?{sg}:{}),lv:Math.max(...L.map(z=>z.lv||0))},M={sid:RS.sid,d:Date.now(),dg:RS.dg,items:RS.items.concat(x)};/* si salvano i byte, non un Blob: su iPad i Blob nell'archivio danno problemi */const by=[];for(const z of L)by.push(await new Blob(z.parts).arrayBuffer());x.kb=Math.round(by.reduce((a,b)=>a+b.byteLength,0)/1024);
    await rput([["b"+i,by.length>1?by:by[0]],["m",M]],!i);RS.items.push(x);RS.meta=M}).catch(e=>{RS.err=e&&e.name=="QuotaExceededError"?"Registrazione non salvata: non c’è abbastanza spazio.":"Registrazione non riuscita."})},
- async close(){if(!RS.on)return;const g=RS.g;RS.drop();await RS.pend;if(!RS.on||RS.g!==g)return;RS.on=false;document.documentElement.classList.remove("rec");clearInterval(RS.iv);RS.unlink();try{RS.g.m.disconnect();RS.g.z.disconnect()}catch(e){}RS.g=null;audio();if(page=="allen"&&!SES)recB()}};
+ async close(){if(!RS.on)return;const g=RS.g;if(!g){RS.on=false;RS.hum(0);audio();return}RS.drop();await RS.pend;if(!RS.on||RS.g!==g)return;RS.on=false;document.documentElement.classList.remove("rec");clearInterval(RS.iv);RS.unlink();RS.hum(0);try{RS.g.m.disconnect();RS.g.z.disconnect()}catch(e){}RS.g=null;audio();if(page=="allen"&&!SES)recB()}};
 rget("m").then(m=>{if(m&&m.items&&m.items.length){RS.meta=m;if(page=="allen")recB()}}).catch(()=>{});
 /* pulsanti nella scheda Oggi: rec accanto a Inizia, play se c'e' una registrazione */
 const recB=()=>{const a=$("#rcb"),b=$("#rcp");if(a){const p=()=>{a.classList.toggle("on",RS.want);a.setAttribute("aria-pressed",RS.want)};p();a.onclick=()=>{RS.want=!RS.want;p()}}if(b){b.hidden=!RS.meta;b.onclick=recOpen}};
@@ -805,13 +813,13 @@ function recOpen(){const M=RS.meta;if(!M)return;audio();clicks(S.prof.snd||0);co
    if(ckOn){const c=lumC(CAT[col()])>.5?SEC[col()]:"#fff";for(const [u,mu,b] of R.ck){const p=x0+(u+sh()-t)*pps;if(p<-4||p>W+4)continue;cx.strokeStyle=c;cx.lineWidth=b?2:4;cx.setLineDash(mu?[6,6]:[]);cx.beginPath();cx.moveTo(p,22);cx.lineTo(p,h);cx.stroke();cx.setLineDash([]);cx.fillStyle="#000";cx.font="600 13px Outfit,sans-serif";cx.textAlign="center";cx.fillText(b+1,p,14)}}
    cx.fillStyle="#000";cx.fillRect(x0-1.5,16,3,h-16);const p=t/R.T;rg.value=p*1000;rg.style.setProperty("--v",p*100+"%");if(run)raf=requestAnimationFrame(dr)},
   load=async(i,go)=>{const k=++tok;stop();R=null;I=i;const x=M.items[i];el.style.background="var(--"+col()+")";q("h3").textContent=nm(x);cx.clearRect(0,0,9999,9999);lb();try{const b=await rget("b"+i),z=await recRead(x,b);if(k!=tok||!el.isConnected)return;R=z;el._R=z;pos=first();q("#rpn").hidden=z.pk>.002;if(go)play(pos);lb();dr()}catch(e){if(k==tok)q("h3").textContent="Questa registrazione non si apre"}};
- q("#rpn button").onclick=async e=>{const b=e.target,x=M.items[I],t="RythMax registrazione · "+JSON.stringify({...M.dg,n:M.items.length,es:x.ex,lv:x.lv,kb:x.kb,pz:x.sg?x.sg.length:1,pk:R&&R.pk,imp:R&&R.of.length,can:R&&R.b.numberOfChannels,T:R&&Math.round(R.T),ck:(x.sg||[x]).reduce((a,z)=>a+z.ck.length,0)})+" · "+navigator.userAgent;try{await navigator.clipboard.writeText(t);b.textContent="Copiato"}catch(e){b.textContent="Non riuscito"}};q("[data-p]").onclick=()=>{if(!R)return;if(run)stop();else play(pos>R.T-.2?first():pos);lb();dr()};q("[data-c]").onclick=()=>{ckOn=!ckOn;if(g2)g2.gain.value=ckOn?volG()*.7:0;lb();if(!run)dr()};
+ const det=async b=>{const x=M.items[I],t="RythMax registrazione · "+JSON.stringify({...M.dg,n:M.items.length,es:x.ex,lv:x.lv,kb:x.kb,pz:x.sg?x.sg.length:1,pk:R&&R.pk,imp:R&&R.of.length,can:R&&R.b.numberOfChannels,T:R&&Math.round(R.T),ck:(x.sg||[x]).reduce((a,z)=>a+z.ck.length,0)})+" · "+navigator.userAgent;try{await navigator.clipboard.writeText(t);b.textContent="Copiato"}catch(e){b.textContent="Non riuscito"}};q("#rpn button").onclick=e=>det(e.target);q("[data-p]").onclick=()=>{if(!R)return;if(run)stop();else play(pos>R.T-.2?first():pos);lb();dr()};q("[data-c]").onclick=()=>{ckOn=!ckOn;if(g2)g2.gain.value=ckOn?volG()*.7:0;lb();if(!run)dr()};
  el.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{S.prof.radj=(S.prof.radj||0)+ +b.dataset.m;save();if(run)play(now());lb();dr()});el.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>load(+b.dataset.i,run));
  rg.oninput=()=>{if(!R)return;const t=Math.min(R.T-.05,rg.value/1000*R.T);if(run)play(t);else pos=t;dr()};const rs=()=>{if(!run)dr()};addEventListener("resize",rs);
  q("#rpx").onclick=()=>{tok++;stop();removeEventListener("resize",rs);el.remove();const y=scrollY;go("allen");scrollTo(0,y)};
- const cal=()=>{if(run){stop();lb();dr()}recCal(()=>{lb();dr()})};q("[data-k]").onclick=cal;load(0);if(S.prof.rlat==null)cal()}
+ const cal=()=>{if(run){stop();lb();dr()}recCal(()=>{lb();dr()},det)};q("[data-k]").onclick=cal;load(0);if(S.prof.rlat==null)cal()}
 /* ---- calibrazione: 8 click dalle cuffie al microfono. Il ritardo misurato resta salvato (S.prof.rlat, in ms) ---- */
-function recCal(done){popup(`<h3 style="margin:0 0 8px;font-size:20px">Calibra il click</h3><p style="margin:0" id="rcx">Appoggia un auricolare al microfono dell’iPad e alza un po’ il volume. Senti 8 click: tieni fermo fino alla fine. Si rifà solo se cambi cuffie.</p><div class="opb"><button class="pb" id="rcg">Avvia</button></div>`);const X=$("#rcx"),b=$("#rcg");
+function recCal(done,det){popup(`<h3 style="margin:0 0 8px;font-size:20px">Calibra il click</h3><p style="margin:0" id="rcx">Appoggia un auricolare al microfono dell’iPad e alza un po’ il volume. Senti 8 click: tieni fermo fino alla fine. Si rifà solo se cambi cuffie.</p><div class="opb"><button class="pb" id="rcg">Avvia</button></div><button id="rcd">Copia dettagli</button>`);$("#rcd").onclick=e=>det(e.target);const X=$("#rcx"),b=$("#rcg");
  b.onclick=async()=>{audio();b.disabled=true;b.textContent="Ascolta…";let m="",ok=false;try{await RS.open();RS.begin("",100);const c=RS.cur,t0=ac.currentTime+.6,T=[];let t=0;const n=Math.round(.06*ac.sampleRate),w=ac.createBuffer(1,n,ac.sampleRate),d=w.getChannelData(0);for(let i=0;i<n;i++){const z=i/ac.sampleRate;d[i]=Math.min(1,z/.0004)*(.75*Math.sin(11938*z)*Math.exp(-z/.012)+.3*Math.sin(32233*z)*Math.exp(-z/.004))}
    for(const a of[0,.62,.71,.58,.77,.65,.73,.6]){t+=a;const q=ac.createBufferSource();q.buffer=w;q.connect(ac.destination);q.start(t0+t);T.push([t0+t,0,0])}await new Promise(r=>setTimeout(r,(t+2)*1000));RS.cur=null;await RS.stopR(c);const R=await recRead({ck:T,p:c.p,t0:c.t0,m:1},new Blob(c.parts,{type:c.r.mimeType||"audio/mp4"})),g=recLag(R.b.getChannelData(0),R.sr,R.ck.map(x=>x[0]));
    if(g.n>=6&&g.sp<14){S.prof.rlat=Math.round(g.ms*10)/10;S.prof.radj=0;save();ok=true;m=`Fatto: ${Math.round(g.ms)} ms di ritardo. È salvato per le prossime volte.`}else m="Non sento bene i click. Avvicina l’auricolare al microfono, alza il volume e riprova."}catch(e){RS.drop();m=e&&e.name=="NotAllowedError"?"Il microfono non è permesso. Consentilo e riprova.":"Non è riuscito. Chiudi e riapri l’app, poi riprova."}
@@ -822,12 +830,13 @@ function recLag(x,sr,ck){const H=Math.round(sr/1000),n=Math.floor(x.length/H),e=
  const L=[];for(const t of ck){const a=Math.max(0,Math.round((t+(bl-22)/1000)*sr)),z=Math.min(x.length,a+Math.round(.05*sr));let m=0;for(let j=a+1;j<z;j++)m=Math.max(m,Math.abs(x[j]-x[j-1]));if(m<nz*4)continue;for(let j=a+1;j<z;j++)if(Math.abs(x[j]-x[j-1])>m*.35){L.push((j/sr-t)*1000);break}}
  const M=med(L),G=L.filter(v=>Math.abs(v-M)<8);return{ms:med(G),n:G.length,sp:G.length?Math.max(...G)-Math.min(...G):99}}
 let SES=null;const SPAU=10;
-function sesStart(L,no){audio();const rec=RS.want&&!no,u=MUTO(),mk=()=>{const a=new Audio();a.setAttribute("playsinline","");if(rec)return a;a.src=u;const p=a.play();if(p)p.catch(()=>{});return a};
+function sesStart(L,no){audio();const rec=RS.want&&!no,u=MUTO(),mk=()=>{if(rec)return noEl();const a=new Audio();a.setAttribute("playsinline","");a.src=u;const p=a.play();if(p)p.catch(()=>{});return a};
  const am=[mk(),mk()],br=mk();br.loop=true;const me=SES={L,i:-1,am,br,lg:[],min:0,iv:0,wait:rec};sesPause();if(!rec)return;/* i 10 secondi partono quando il microfono e' pronto */
  RS.open().then(()=>{if(SES===me)me.wait=false;else RS.close()},e=>{if(SES!==me)return;clearInterval(me.iv);const y=$("#sesp");if(y)y.remove();SES=null;popup(`<h3 style="margin:0 0 8px;font-size:20px">Non riesco a registrare</h3><p style="margin:0">${e&&e.name=="Silent"?"Il microfono è aperto ma non sente nulla. Chiudi del tutto l’app, riaprila e riprova.":e&&e.name=="NotAllowedError"?"Il microfono non è permesso. Consentilo quando l’iPad lo chiede, oppure nelle Impostazioni.":"Il microfono non risponde. Chiudi e riapri l’app, poi riprova."}</p><div class="opb"><button class="pb" id="rno">Inizia senza registrare</button></div>`);$("#rno").onclick=()=>{closePop(true);sesStart(L,1)}})}
 function sesEnd(){if(SES){clearInterval(SES.iv);SES.br.pause();SES.br.removeAttribute("src")}SES=null;RS.close();killT();const e=$("#sesp");if(e)e.remove();const y=scrollY;go("allen");scrollTo(0,y)}
 function sesPlay(){const me=SES,x=me.L[me.i],e=$("#sesp");clearInterval(me.iv);if(e)e.remove();
  if(RS.on)RS.begin(x.id,curBpm(x.id));playEx(x.id,iso(new Date()),curBpm(x.id),x.mn,{ses:1,am:me.am,onX:sesEnd,after:lg=>{me.lg.push(lg);me.min+=x.mn;if(RS.on)RS.end(lg);else{const p=me.br.play();if(p)p.catch(()=>{})}setTimeout(()=>{if(SES!==me)return;killT();sesPause(lg)},1500)}});
+ if(RS.on)setTimeout(()=>{if(SES===me&&RS.on)RS.note("esercizio "+(me.i+1))},2500);
  /* il file muto si ferma quando il metronomo sta gia' suonando */
  const w=setInterval(()=>{if(SES!==me||tmr&&tmr.pl&&tmr.pl.live){clearInterval(w);me.br.pause()}},200)}
 function sesPause(lg){const me=SES,x=me.L[me.i],nx=me.L[me.i+1],e=document.createElement("div");e.id="sesp";e.style.background=nx?"var(--"+exOf(nx.id).a+")":"var(--neo)";
@@ -836,7 +845,7 @@ function sesPause(lg){const me=SES,x=me.L[me.i],nx=me.L[me.i+1],e=document.creat
  const rec=()=>{const f=$("#sf"),a=me.lg.filter(l=>l.ok===1).length,b=me.lg.filter(l=>l.ok===0).length;if(f)f.textContent=[a?a+(a==1?" pulito":" puliti"):"",b?b+" da rifare":""].filter(Boolean).join(" · ")};rec();
  e.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{lg.ok=+b.dataset.a;save();e.querySelectorAll("[data-a]").forEach(y=>y.classList.toggle("on",y==b));rec()});
  $("#sx").onclick=sesEnd;if(!nx){me.br.pause();if(RS.on)RS.close().then(()=>{const p=$("#srp");if(!p)return;if(!RS.err&&RS.items.length&&RS.items.every(x=>x.lv<1e-4))RS.err="Il microfono non ha sentito nulla.";if(RS.err)p.innerHTML=`<p class="sp">${esc(RS.err)}</p>`;else{p.innerHTML=`<button class="rpl" aria-label="Riascolta">${RPLAY}</button>`;p.firstChild.onclick=()=>{sesEnd();recOpen()}}});return}
- let t0=Date.now();me.iv=setInterval(()=>{if(SES!==me)return clearInterval(me.iv);if(me.wait)t0=Date.now();const n=Math.max(0,SPAU-Math.floor((Date.now()-t0)/1000));$("#sv").textContent=n;$("#sr").setAttribute("stroke-dasharray",n/SPAU*100+" 100");if(!n){me.i++;sesPlay()}},250)}
+ let t0=Date.now();me.iv=setInterval(()=>{if(SES!==me)return clearInterval(me.iv);if(me.wait)t0=Date.now();if(RS.on&&!me.wait&&x&&!me.ck&&Date.now()-t0>2500){me.ck=1;RS.pend.then(async()=>{if(SES!==me||me.i+1>=me.L.length||!RS.g)return;if(!RS.lost()){RS.note("pausa");return}me.wait=true;RS.bz=1;try{await RS.route("pausa")}catch(e){}RS.bz=0;me.wait=false})}const n=Math.max(0,SPAU-Math.floor((Date.now()-t0)/1000));$("#sv").textContent=n;$("#sr").setAttribute("stroke-dasharray",n/SPAU*100+" 100");if(!n){me.ck=0;me.i++;sesPlay()}},250)}
 /* S.grv = {esercizio: groove di una battuta}: finche' la stellina e' accesa l'esercizio riparte sempre da li' */
 function grvGet(id){const x=(S.grv||{})[id];if(!x||!Array.isArray(x.e))return null;const g=[0,1,2,3].flatMap(b=>x.e.map(e=>({...e,bar:b})));g.st=x.st;g.cy=x.cy;g.m=x.m||4;g.su=x.su;return g}
 /* ---- log ---- */
@@ -1055,7 +1064,7 @@ let ac=null,tmr=null,noiseBuf=null;
 const METERS={"2/4":{n:2,acc:[]},"3/4":{n:3,acc:[]},"4/4":{n:4,acc:[]},"5/4":{n:5,acc:[]},"6/8":{n:6,acc:[3]},"7/8":{n:7,acc:[]},"9/8":{n:9,acc:[3,6]},"12/8":{n:12,acc:[3,6,9]}};
 const SUBN={1:"nessuna",2:"ottavi",3:"terzine",4:"sedicesimi"};
 const SOUNDS=["Click","Legno","Campanaccio","Bip","Hi-hat"];
-function audio(){try{if(navigator.audioSession)navigator.audioSession.type=RS.on?"play-and-record":"playback";ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}return ac}
+function audio(){try{const w=RS.on?"play-and-record":"playback";if(navigator.audioSession&&!(RS.on&&!RS.s)&&navigator.audioSession.type!=w)navigator.audioSession.type=w;ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(!RS.on||ac.state!="running")ac.resume()}catch(e){}return ac}
 function bell(f,d,at=0,v=.5){if(!ac)return;[[1,1],[2,.35],[2.76,.18]].forEach(([m,a])=>{const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*m;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(v*a,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+d/m);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)})}
 /* un colpo di metronomo: lvl 1 = primo battito, .85 = accento secondario, .7 = battito, .35 = suddivisione */
 function clickAt(out,t,lvl,kind){const acc=lvl>=.85,g=ac.createGain();g.connect(out);
@@ -1292,7 +1301,9 @@ function track(c,ck,bl){const M=METERS[c.meter||"4/4"]||METERS["4/4"],sub=c.sub|
 /* volume (0-1, in S.prof.vol). Su iPhone e iPad il volume di un <audio> non si puo' cambiare da una pagina: li' si riscrive il file gia' abbassato */
 const volG=()=>{const v=S.prof.vol??1;return v*v},VLIVE=(()=>{if(/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1))return false;try{const a=new Audio();a.volume=.5;return a.volume==.5}catch(e){return false}})();
 /* lettore: file audio; se il browser non lo accetta (per esempio in un'anteprima) ripiega su Web Audio */
-function player(k,ev,m=new Audio(),mu=false){const mkU=()=>{const g=VLIVE?1:volG();let W=k.W;if(g<1){W=W.slice();for(let i=22;i<W.length;i++)W[i]*=g}return URL.createObjectURL(new Blob([W],{type:"audio/wav"}))};let url=mkU(),w0=0,dead=false,wa=null,want=0,live=false;
+/* finto <audio>: mentre si registra suona solo Web Audio, e meno si tocca la sessione audio dell'iPad meno rischia di cambiare uscita */
+const noEl=()=>({muted:false,currentTime:0,play:()=>Promise.resolve(),pause(){},setAttribute(){},removeAttribute(){}});
+function player(k,ev,m,mu=false){m=RS.on?noEl():m||new Audio();const mkU=()=>{const g=VLIVE?1:volG();let W=k.W;if(g<1){W=W.slice();for(let i=22;i<W.length;i++)W[i]*=g}return URL.createObjectURL(new Blob([W],{type:"audio/wav"}))};let url=mkU(),w0=0,dead=false,wa=null,want=0,live=false;
  m.onloadedmetadata=null;m.playbackRate=1;m.muted=mu;if(VLIVE)m.volume=volG();m.preload="auto";m.loop=k.loop;m.setAttribute("playsinline","");if(!RS.on)m.src=url;
  const wrap=(ct,w)=>k.loop?ct+k.len*Math.max(0,Math.round((w-ct)/k.len)):ct,now=()=>performance.now()/1000;
  const on=()=>{if(dead||live)return;live=true;w0=now()-want;ev.play()},offp=()=>{if(dead||!live)return;want=P.t();live=false;ev.pause()};
@@ -1320,7 +1331,7 @@ function clvPrev(i){audio();if(ac)Promise.all([drums(),recs()]).then(()=>prev([0
 const mmss=s=>Math.floor(s/60)+":"+pad(s%60);
 const IPAUSE='<svg width="104" height="104" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>',IPLAY='<svg width="104" height="104" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>';
 function lockT(T){try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(l=>{if(tmr===T&&T.phase!="end")T.lock=l;else l.release()}).catch(()=>{})}catch(e){}}
-function mSess(T,o){const q=navigator.mediaSession;if(!q)return;try{if(!T){q.metadata=null;q.playbackState="none";for(const a of["play","pause"])q.setActionHandler(a,null);return}
+function mSess(T,o){const q=navigator.mediaSession;if(!q||RS.on)return;try{if(!T){q.metadata=null;q.playbackState="none";for(const a of["play","pause"])q.setActionHandler(a,null);return}
  q.metadata=new MediaMetadata({title:o.title,artist:f1(o.bpm)+" "+UNIT+" · "+(o.meter||"4/4"),album:"RythMax"});q.setActionHandler("play",()=>T.go());q.setActionHandler("pause",()=>T.stop())}catch(e){}}
 function killT(){if(!tmr)return;clearInterval(tmr.iv);cancelAnimationFrame(tmr.raf);(tmr.pls||[tmr.pl]).forEach(p=>p&&p.kill());mSess(null);try{tmr.lock&&tmr.lock.release()}catch(e){}const e=tmr.el;tmr=null;e.remove()}
 /* sfondo del timer: colore dell’area dell’esercizio; a caso (mai due volte di fila lo stesso) per il metronomo libero */
@@ -1340,7 +1351,7 @@ function timer(o){killT();if(!RS.on)try{if(navigator.audioSession)navigator.audi
   /* metronomo libero: con una durata, in grande il tempo e sotto i BPM; senza, si scambiano di posto */
   numB=()=>{const d='<button id="tdu"></button>',b=f1(nbpm??T.bpm??o.bpm);q("#tnum").innerHTML=free?`<span id="tbv">${b}</span>`:d;q("#tbpm").innerHTML=free?d:`<span id="tbv">${b}</span>`;q("#tdu").onclick=()=>T.flipU&&T.flipU()};
  const beat=b=>dots.forEach((d,i)=>d.classList.toggle("on",i==b));
- const btn=p=>{T.paused=p;if(o.ses&&RS.on)p?RS.hold():RS.again();q("#tplay").innerHTML=p?IPLAY:IPAUSE;q("#tplay").setAttribute("aria-label",p?"Riprendi":"Pausa");try{navigator.mediaSession.playbackState=p?"paused":"playing"}catch(e){}};
+ const btn=p=>{T.paused=p;if(o.ses&&RS.on)p?RS.hold():RS.again();q("#tplay").innerHTML=p?IPLAY:IPAUSE;q("#tplay").setAttribute("aria-label",p?"Riprendi":"Pausa");if(!RS.on)try{navigator.mediaSession.playbackState=p?"paused":"playing"}catch(e){}};
  const closeEnd=()=>{const was=T.phase=="end";killT();if(was&&o.onDone)o.onDone()};
  el.querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>{o.onOk(+b.dataset.ok);closeEnd()});
  /* trattino: un tocco chiude; trascinato in basso la schermata segue il dito e, oltre un certo punto o con un gesto veloce, si chiude, altrimenti torna su */
@@ -1397,7 +1408,7 @@ function timer(o){killT();if(!RS.on)try{if(navigator.audioSession)navigator.audi
     lo si allinea e poi si scambiano. I lettori di riserva si sbloccano con il tocco (serve su iPhone e iPad) */
  const want=()=>({...q1,ck:op.ck,sub:o.sub}),
   soon=()=>{if(!c)return;arm();if(pend){drop();T.pls=pls}clearTimeout(ckT);ckT=setTimeout(ckSwap,220)},
-  arm=()=>{while(spare.length<(alt?2:1)){const a=new Audio();a.setAttribute("playsinline","");a.src=MUTO();const p=a.play();if(p)p.catch(()=>{});spare.push(a)}};
+  arm=()=>{while(spare.length<(alt?2:1)){if(RS.on){spare.push(noEl());continue}const a=new Audio();a.setAttribute("playsinline","");a.src=MUTO();const p=a.play();if(p)p.catch(()=>{});spare.push(a)}};
  const ckSwap=()=>{if(tmr!==T||T.phase=="end"||!q1)return;if(nbpm!=null){tpSwap();return}
   const nq=want();if(nq.ck==q1.ck&&nq.sub==q1.sub)return;const nc=(alt?[0,1]:[0]).map(x=>track({...nq,goff:x},CLK[S.prof.snd||0].ok,BELL.ok)),tk={};
   const done=np=>{const old=pls;tok=tk;q1=nq;cs=nc;c=cs[gi];pls=T.pls=np;pl=T.pl=pls[gi];np.forEach((p,i)=>p.mute(i!=gi));old.forEach(p=>p.kill(true));spare=old.map(p=>p.el);am=np.map(p=>p.el)};
@@ -1485,7 +1496,7 @@ function opPop(k,op,meter,set){const O=S.mop=Object.assign({on:2,off:2,inc:5,ev:
  const g=k=="gap";popup(`<h3 style="margin:0 0 6px;font-size:20px">${g?"Gap":"Time training"}</h3><div class="pp"><div class="g2">${g?sel("o1","Battute on",rg(16),O.on)+sel("o2","Battute off",rg(16),O.off):sel("o1","Aumenta di (BPM)",rg(20),O.inc)+sel("o2","Ogni (battute)",rg(16).concat(20,24,32),O.ev)}</div></div><div class="opb">${op[k]?'<button id="ono">Disattiva</button>':""}<button class="pb" id="osi">Attiva</button></div>`);
  $("#osi").onclick=()=>{const a=+$("#o1").value,b=+$("#o2").value;if(g){O.on=a;O.off=b}else{O.inc=a;O.ev=b}save();set(k,g?{on:a,off:b}:{inc:a,ev:b})};
  if(op[k])$("#ono").onclick=()=>set(k,null)}
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&RS.on)ac.resume();if(!document.hidden&&tmr){if(tmr.phase!="end"&&!tmr.ready)lockT(tmr);tmr.tick&&tmr.tick()}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&RS.on){RS.z=-35;RS.note("rientro");if(ac.state!="running")ac.resume()}if(!document.hidden&&tmr){if(tmr.phase!="end"&&!tmr.ready)lockT(tmr);tmr.tick&&tmr.tick()}});
 /* ---- avvio ---- */
 applyTheme();go("home");
 bellS();SOUNDS.forEach((_,k)=>clicks(k));drums();recs();
