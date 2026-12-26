@@ -229,7 +229,7 @@ nav{gap:8px;margin-bottom:18px}nav button:not(.round){font-size:17px;padding:12p
 </head>
 <body>
 <main>
-<header><div><h1>RythMax<small class="tag">Il Massimo del Ritmo</small><small class="ver">V 1.25</small></h1></div><button id="who">Profilo</button></header>
+<header><div><h1>RythMax<small class="tag">Il Massimo del Ritmo</small><small class="ver">V 2.0</small></h1></div><button id="who">Profilo</button></header>
 <nav id="nav"></nav>
 <div id="view"></div>
 </main>
@@ -314,7 +314,7 @@ const SPART={stick:{rep:20,righe:[
 const EXOLD=[{id:"imp2",a:"imp",n:"Improvvisazione",m:"4/4",s:1}];
 const EX=EX0.map(([id,a,n,o={}])=>({...o,id,a,n,m:o.m||"4/4",s:o.s||1}));
 const CAT={};
-const UNIT="BPM",BSTEP=1,DEF_DUR=2,KEY="batteriatest-v1",APPV="1.25";
+const UNIT="BPM",BSTEP=1,DEF_DUR=2,KEY="batteriatest-v1",APPV="2.0";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const num=x=>{x=String(x??"").trim().replace(",",".");if(x==="")return null;const n=+x;return isFinite(n)?n:null};

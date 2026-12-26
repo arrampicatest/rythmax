@@ -1,4 +1,4 @@
-const C='btimer-v94',FILES=['./','index.html','manifest.webmanifest','icon-152.png','icon-167.png','icon-180.png','icon-maskable-512.png','icon-192.png','icon-512.png','fonts/outfit-400.woff2','fonts/outfit-500.woff2','fonts/outfit-600.woff2','fonts/outfit-800.woff2','suoni-2.js'],
+const C='btimer-v95',FILES=['./','index.html','manifest.webmanifest','icon-152.png','icon-167.png','icon-180.png','icon-maskable-512.png','icon-192.png','icon-512.png','fonts/outfit-400.woff2','fonts/outfit-500.woff2','fonts/outfit-600.woff2','fonts/outfit-800.woff2','suoni-2.js'],
  // suoni registrati (circa 5 MB): si scaricano una volta sola. Se li cambi, cambia anche il numero nel nome del file
  SUONI='suoni-1.js';
 // tutti i file o niente: se il download si interrompe resta in uso la versione di prima, completa
