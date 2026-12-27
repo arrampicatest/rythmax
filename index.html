@@ -19,7 +19,7 @@
 (function(){var K="batteriatest-v1",n=0;
 function bx(id,html){var o=document.getElementById(id);if(o)o.remove();var d=document.createElement("div");d.id=id;d.setAttribute("style","position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:#b3261e;color:#fff;border-radius:12px;padding:12px 14px;font:14px/1.5 -apple-system,Helvetica,Arial,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.4)");d.innerHTML=html;(document.body||document.documentElement).appendChild(d);return d}
 var B="margin:8px 8px 0 0;padding:8px 12px;border-radius:8px;border:1px solid #fff;background:#fff;color:#b3261e;font:600 14px sans-serif";
-window.__dlRaw=function(){var t="";try{t=localStorage.getItem(K)||localStorage.getItem(K+"-prev")||""}catch(e){}
+window.__dlRaw=function(){var t="";try{t=localStorage.getItem(K)||localStorage.getItem(K+"-undo")||localStorage.getItem(K+"-prev")||""}catch(e){}
  var m=document.getElementById("errmsg2");if(!t){if(m)m.textContent="Non c’è nessun dato salvato in questo browser.";return}
  var d=new Date(),p=function(x){return String(x).padStart(2,"0")},nm="batteriatest-dati-grezzi-"+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+".json";
  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"application/json"}));a.download=nm;document.body.appendChild(a);a.click();a.remove();if(m)m.textContent="File scaricato: conservalo."};
@@ -128,15 +128,15 @@ html[data-tema=poster] .ca.eq,html[data-tema=poster] .ca.lt{--neo:#fd3c25;--mk:#
 .popov .wbox{background:var(--neo);color:#000;border-radius:28px 28px 0 0;padding:22px 22px calc(40px + env(safe-area-inset-bottom));width:100%;max-width:680px;max-height:92vh;overflow:auto;font-size:15px;line-height:1.45;animation:pvs .17s cubic-bezier(.2,.8,.2,1)}
 .popov.out{animation:pvo .13s ease-in forwards;pointer-events:none}.popov.out .wbox{animation:pvso .13s ease-in forwards}
 @keyframes pvf{from{opacity:0}to{opacity:1}}@keyframes pvs{from{transform:translateY(100%)}to{transform:none}}@keyframes pvo{to{opacity:0}}@keyframes pvso{to{transform:translateY(100%)}}
-.wbox button{color:#000;border-color:rgba(0,0,0,.5)}.wbox button.pb{background:#000;color:#fff;border-color:#000;width:100%;margin-top:14px;height:46px}
+.wbox button{color:#000;border-color:rgba(0,0,0,.5)}.wbox button.pb{background:#000;color:#fff;border-color:#000;display:block;width:auto;min-width:150px;padding:0 28px;margin:14px auto 0;height:46px}
 .popov .wbox{position:relative}.pxx{position:absolute;top:16px;right:16px;line-height:0;border:0!important;background:none;padding:0!important}.wbox h3{padding-right:46px}
 .pp .ppf{display:flex;flex-direction:column;gap:4px;margin:10px 0 0;font-size:13px;color:#2c3300}
 .pp input,.pp select{width:100%;height:46px;border:1.5px solid #000;border-radius:999px;background:transparent;color:#000;font-weight:600;color-scheme:light;text-align:left;padding:0 12px;font-size:16px}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
-.pp .ppf{min-width:0}.pp input,.pp select{display:block;min-width:0;max-width:100%;margin:0;box-sizing:border-box;-webkit-appearance:none;appearance:none;line-height:1.2}
-.pp input::placeholder{color:#3c4610;opacity:1;font-weight:400}.pp input,.pp select{padding-left:18px}.pp .ppf>span{padding-left:18px}.pp input:focus-visible,.pp select:focus-visible{outline:2px solid #000;outline-offset:2px}
+.g2{display:flex;flex-wrap:wrap;gap:0 16px;align-items:end;justify-content:center}
+.pp .ppf{min-width:0;align-items:center}.pp .ckp{justify-content:center;margin-left:0}.pp~.msg{text-align:center}.pp input{width:300px}.pp input[inputmode]{width:92px}.pp input[type=date]{width:180px}.pp select{width:auto}.pp input,.pp select{display:block;min-width:0;max-width:100%;margin:0;box-sizing:border-box;-webkit-appearance:none;appearance:none;line-height:1.2}
+.pp input::placeholder{color:#3c4610;opacity:1;font-weight:400}.pp input,.pp select{padding-left:18px}.pp .ppf>span{text-align:center}.pp input:focus-visible,.pp select:focus-visible{outline:2px solid #000;outline-offset:2px}
 .pp select{padding-right:40px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5L7 7l5.5-5.5'/%3E%3C/svg%3E") no-repeat right 18px center}
-.g3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+
 .hq{margin:0;padding-left:18px}.hq li{margin:7px 0}
 .addrow{display:flex;justify-content:center;padding:16px 0 10px}.addrow button{width:68px;height:68px;padding:0;border-radius:50%;display:grid;place-items:center}
 .addli{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid rgba(0,0,0,.2)}.adn{flex:1;min-width:0;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500}.adc{flex:none;width:12px;height:12px;border-radius:50%}.adc.eq{box-shadow:0 0 0 1.5px #000}.adt{margin:16px 0 4px;font-weight:800}
@@ -178,7 +178,7 @@ html[data-tema=poster] .ca.eq,html[data-tema=poster] .ca.lt{--neo:#fd3c25;--mk:#
 @media(max-width:699px){#mk .cr{gap:6px}#mk .cr i{display:none}#mk .cr button{padding:0 12px;font-size:14.5px}}@media(min-width:700px){.gl{font-size:15px}#mk .gc{height:clamp(46px,5.6vh,66px);font-size:22px}.gb{gap:5px}#mks{max-width:600px}#mkh{font-size:15px}}
 #tsp>.spn{margin-top:12px}.gir{font-size:15px;font-weight:600;margin-top:10px;text-align:center}
 #tm #tgrv{position:absolute;left:calc(50% + 62px);height:40px;padding:0 15px;border:1.5px solid #000;border-radius:999px;background:none;font-size:15px;font-weight:600}#tm #tgrv.on{background:#000;color:var(--tc)}#tdots.imp{color:var(--dc)}#tdots.mute{color:var(--mc)}#tops{display:flex;justify-content:center;gap:8px;margin-top:12px}#tm #tops button{height:38px;padding:0 14px;border:1.5px solid #000;border-radius:999px;background:none;font-size:14px;font-weight:600;white-space:nowrap}#tm #tops button.on{background:#000;color:var(--tc)}
-.opb{display:flex;justify-content:center;gap:10px;margin-top:20px}.wbox .opb button{width:auto;min-width:130px;height:46px;margin:0;border:1.5px solid #000;border-radius:999px;font-size:15px;font-weight:600}.wbox .dgo.clv{padding:4px 0 8px}#tbpm small{font-size:.88em}
+.opb{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}.wbox .opb button{width:auto;min-width:130px;height:46px;margin:0;border:1.5px solid #000;border-radius:999px;font-size:15px;font-weight:600}.wbox .dgo.clv{padding:4px 0 8px}#tbpm small{font-size:.88em}
 .foot{margin-top:44px;text-align:center;font-size:13px;color:var(--mut)}
 @media (max-width:420px){main{padding:12px 12px 6px}.card,.strip{padding-left:14px;padding-right:14px;border-radius:22px}h1{font-size:26px}}
 @media(max-width:374px){header h1{font-size:26px!important}header .tag{font-size:11px;margin-left:6px}}
@@ -224,6 +224,16 @@ nav{gap:8px;margin-bottom:18px}nav button:not(.round){font-size:17px;padding:12p
 #tm[data-nt] #tops{flex-wrap:wrap}@media(max-width:699px){#tm[data-nt] #tops{gap:5px}#tm[data-nt] #tops button{padding:0 8.5px;font-size:13px}#tm[data-nt] #tops #tsb{padding:0}}@media(min-width:700px){#tex{right:auto;left:calc(50% + 160px);bottom:auto;gap:8px}#tm #trn{width:48px;height:48px}#trn svg{width:28px;height:28px}}
 .dgo.met{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.wbox .dgo.met button{padding:0}
 #tdu .inf{display:block;height:.8em;margin:.15em 0;width:auto}
+/* scritte sotto il cerchio */
+#tlb{margin-top:16px;line-height:1.15}#tlb b,#tlb span{display:block}#tlb b{font-size:27px;font-weight:800}#tlb span{font-size:20px;font-weight:600}#tlb .nw{animation:spfl 1.2s ease-out}#tm.end #tlb{visibility:hidden}#tm[data-lb] #tdots{margin-top:18px}#tm[data-lb]:not([data-nt]):not([data-sp]){--R:min(78vw,36vh,320px,max(150px,100vh - 458px))}
+@media(min-width:700px){#tlb{margin-top:20px}#tlb b{font-size:40px}#tlb span{font-size:27px}#tm[data-lb]:not([data-nt]):not([data-sp]){--R:min(62vw,40vh,500px,max(150px,100vh - 500px))}#tm[data-lb] #tdots{margin-top:22px}}
+@media(max-height:500px){#tlb{position:absolute;margin:0;top:30%;right:calc(50% + 100px);white-space:nowrap}#tlb b{font-size:27px}#tlb span{font-size:20px}}
+/* studio libri: pagina sopra, BPM sotto */
+.adk{display:inline-flex;flex-direction:column;gap:2px}.wbox .cnw{display:flex;flex-wrap:wrap;gap:8px}.gst{padding-bottom:10px}.tmc{position:relative}.tmc .thb{position:absolute;top:17px;right:12px;margin:0;z-index:3}.tmc>.thb+.frow{border-top:0;padding-right:58px;flex-wrap:wrap;justify-content:flex-start;gap:0 14px}.tmc>.thb+.frow>span:first-child{font-size:19px;font-weight:800;line-height:24px}.tmc>.thb+.frow small{flex-basis:100%}.foot a{color:var(--txt);text-underline-offset:3px}.foot p{margin:0 0 6px}
+/* backup online e avvisi */
+.ckc{font-size:20px;font-weight:800;letter-spacing:.05em;text-align:center;margin:16px 0!important;line-height:1.5;user-select:all;-webkit-user-select:all}.cke{margin:12px 0 0;text-align:center;font-weight:600;color:#8c0a14}.cke:empty{display:none}.wbox .opb.col{flex-direction:column;align-items:center}.wbox .opb button.pb{margin:0}.pp input#ckin{width:300px;padding:0 8px;text-align:center;font-size:16px}
+#syt{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--neo);color:#000;border-radius:22px;padding:11px 20px;font-size:15px;font-weight:600;z-index:80;box-shadow:0 4px 18px rgba(0,0,0,.45);text-align:center;width:max-content;max-width:calc(100vw - 32px)}
+#sfail{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--neo);color:#000;border-radius:22px;padding:14px 20px;font-size:15px;line-height:1.4;z-index:90;box-shadow:0 4px 18px rgba(0,0,0,.45);text-align:center;width:max-content;max-width:min(460px,calc(100vw - 24px))}#sfail button{display:block;margin:10px auto 0;height:42px;padding:0 20px;border:1.5px solid #000;border-radius:999px;background:#000;color:#fff;font-weight:600}
 /* chiudi: trattino in alto al centro */
 #tm{padding-top:calc(34px + env(safe-area-inset-top,0px))}#tm.drg{border-radius:28px 28px 0 0;overflow:hidden}#tm #tx{touch-action:none;-webkit-user-select:none;user-select:none;top:env(safe-area-inset-top,0px);left:50%;right:auto;width:200px;height:34px;margin-left:-100px;display:grid;place-items:center;z-index:2}#tx i{display:block;width:76px;height:7px;border-radius:4px;background:#000}
 #tm[data-ses] #tx{top:calc(14px + env(safe-area-inset-top,0px));left:auto;right:16px;width:44px;height:44px;margin:0}#tm[data-ses] #tset{padding:0 44px}
@@ -234,7 +244,7 @@ nav{gap:8px;margin-bottom:18px}nav button:not(.round){font-size:17px;padding:12p
 </head>
 <body>
 <main>
-<header><div><h1>RythMax<small class="tag">Il Massimo del Ritmo</small><small class="ver">V 2.8</small></h1></div><button id="who">Profilo</button></header>
+<header><div><h1>RythMax<small class="tag">Il Massimo del Ritmo</small><small class="ver">V 3.0</small></h1></div><button id="who">Profilo</button></header>
 <nav id="nav"></nav>
 <div id="view"></div>
 </main>
@@ -249,9 +259,9 @@ nav{gap:8px;margin-bottom:18px}nav button:not(.round){font-size:17px;padding:12p
             fl:1 = 3 battute di groove casuale e 1 con un fill da improvvisare
             mu:"0101" = movimenti con il click muto all'apertura (qui il 2 e il 4), poi si cambiano toccando i pallini
             f:30 = BPM fissi · x:5 = accento acuto ogni 5 suddivisioni · t:1 = 4 misure di batteria casuale, 4 di metronomo · b:1 = linea di basso casuale sotto il metronomo · r:"stick" = spartito sotto il cerchio (vedi SPART) · g = 4 misure di metronomo, 4 di groove casuale (una battuta, sempre la stessa per tutto l'esercizio); il numero e' quante battute dura il conto */
-const AREAS=[["tec","Tecnica di movimento"],["vel","Velocità"],["flu","Fluidità"],["tim","Timing"],["suo","Suono",5],["fra","Fraseggio",6],["ind","Indipendenza",7],["dis","Tempi dispari",8],["lat","Latin e clave",9],["imp","Improvvisazione",10]];
+const AREAS=[["tec","Tecnica di movimento"],["vel","Velocità"],["flu","Fluidità"],["tim","Timing"],["suo","Suono",5],["fra","Fraseggio",6],["ind","Indipendenza",7],["dis","Tempi dispari",8],["lat","Latin e clave",9],["imp","Improvvisazione",10],["lib","Studio libri",4]];
 const EX0=[
-["tec1","tec","Fulcri + impostazioni 4/doppi/PD",{p:1}],
+["tec1","tec","Fulcri + impostazioni 4/doppi/PD",{p:1,lb:{b:12,l:["Naturale","Power grip","Chris Dave"],b2:36,l2:["tedesca","americana","francese"]}}],
 ["tec2","tec","Freestroke DX-SX",{p:1}],
 ["tec3","tec","Tallone giù 4",{p:1}],
 ["tec4","tec","Dita riscaldamento",{p:1}],
@@ -271,7 +281,7 @@ const EX0=[
 ["vel2","vel","4/6/8 doppi mani",{p:1}],
 ["vel3","vel","4/6/8 PD mani",{p:1}],
 ["vel4","vel","Stick control pg. 5 mani",{p:1,r:"stick"}],
-["vel5","vel","Quiver piedi",{f:60,tm:1}],
+["vel5","vel","Quiver piedi",{f:60,tm:1,d:10}],
 ["vel6","vel","Swivel in 2 piedi"],
 ["vel7","vel","Tacco-punta piedi"],
 ["vel8","vel","Slide piedi"],
@@ -290,11 +300,11 @@ const EX0=[
 ["suo1","suo","3 suoni di rullante"],
 ["suo2","suo","2 suoni di cassa"],
 ["suo4","suo","3 suoni di charly"],
-["suo3","suo","Groove cambio volumi"],
+["suo3","suo","Groove cambio volumi",{lb:{l:["Piatto","Cassa","Rullante"]}}],
 ["fra1","fra","4/6/8 liberi su set"],
 ["fra2","fra","Accents and Rebounds",{p:1,ar:1}],
 ["gro4","fra","Simon Says",{si:1}],
-["ind1","ind","Groove variazione set"],
+["ind1","ind","Groove variazione set",{lb:{l:["Piatto","Cassa","Rullante","Ride"]}}],
 ["ind2","ind","Lettura su ostinato",{le:1}],
 ["ind3","ind","Comping",{co:1}],
 ["dis1","dis","5/4",{m:"5/4"}],
@@ -322,7 +332,7 @@ const SPART={stick:{rep:20,righe:[
 const EXOLD=[{id:"gro3",a:"tim",n:"Groove su 1, AND, E, A",m:"4/4",s:1},{id:"imp2",a:"imp",n:"Improvvisazione",m:"4/4",s:1}];
 const EX=EX0.map(([id,a,n,o={}])=>({...o,id,a,n,m:o.m||"4/4",s:o.s||1}));
 const CAT={};
-const UNIT="BPM",BSTEP=1,DEF_DUR=2,KEY="batteriatest-v1",APPV="2.8";
+const UNIT="BPM",BSTEP=1,KEY="batteriatest-v1",APPV="3.0",DATA_V=5;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const num=x=>{x=String(x??"").trim().replace(",",".");if(x==="")return null;const n=+x;return isFinite(n)?n:null};
@@ -336,11 +346,11 @@ const DAYN=["Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato","Do
 const MON=["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
 const dshort=s=>{const d=new Date(s+"T12:00:00");return d.getDate()+" "+MON[d.getMonth()]};
 /* esercizi personalizzati: S.cust = [{id,n,a,m,s,p}] ; quelli eliminati (del) restano solo per dare nome e area ai vecchi log */
-const cuEx=c=>({id:c.id,a:c.a,n:c.n,m:c.m||"4/4",s:c.s||1,p:c.p||0,c:1});
+const cuEx=c=>({id:c.id,a:c.a,n:c.n,m:c.m||"4/4",s:c.s||1,p:c.p||0,c:1,...(c.bk?{bk:1}:{})});
 function syncCust(){EX.length=EX0.length;for(const c of S.cust||[])if(!c.del)EX.push(cuEx(c))}
 const exOf=id=>EX.find(e=>e.id==id)||(S.cust||[]).filter(c=>c.id==id).map(cuEx)[0]||EXOLD.find(e=>e.id==id),areaN=k=>(AREAS.find(a=>a[0]==k)||[,k])[1];
 /* ---- stato ---- */
-const DEF=()=>({prof:{min:30,b:40,g:120,days:[0,1,2,3,4,5,6],gl:0,snd:0,csn:0,lag:0,lagOff:0,pad:0,rlat:null,radj:0,rmic:""},off:{},dur:{},base:{},goal:{},log:[],v:5,osr:[],grv:{},mio:[],mkd:null,nopri:{},oldLog:[],spos:{},plans:{},plansP:{},ptr:{},skip:{},cust:[],extra:{},rem:{},bpm:{},free:{bpm:100,meter:"4/4",sub:1,x:"",du:"m",sec:0,bars:0},lastBackup:""});
+const DEF=()=>({prof:{min:30,b:40,g:120,dm:3,days:[0,1,2,3,4,5,6],gl:0,snd:0,csn:0,lag:0,lagOff:0,pad:0,rlat:null,radj:0,rmic:""},off:{},dur:{},base:{},goal:{},log:[],v:5,osr:[],grv:{},mio:[],mkd:null,nopri:{},oldLog:[],spos:{},plans:{},plansP:{},ptr:{},skip:{},cust:[],extra:{},rem:{},bpm:{},free:{bpm:100,meter:"4/4",sub:1,x:"",du:"m",sec:0,bars:0},lastBackup:"",pg:{}});
 /* v2: gli esercizi segnaposto sono stati sostituiti da quelli veri. I log di prova restano in oldLog (anche nel backup) ma non si vedono */
 function norm(p){const n=Object.assign(DEF(),{v:0},p);n.prof=Object.assign(DEF().prof,p.prof||{});delete n.spart;
  if(!(p.v>=2)){const ph=/^[a-e][1-4]$/,mp={fd:"tec",en:"vel",fz:"flu",fx:"tim",bo:"gro"};
@@ -351,21 +361,106 @@ function norm(p){const n=Object.assign(DEF(),{v:0},p);n.prof=Object.assign(DEF()
  if(!(p.v>=3)){/* v3: i BPM scelti a mano prima dell'ultimo log non valgono piu' */for(const id in n.bpm)if(n.log.some(l=>l.ex==id))delete n.bpm[id];n.v=3}
  return n}
 let S=DEF();
-try{const r=localStorage.getItem(KEY);if(r)S=norm(JSON.parse(r))}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let S0=null;/* impronta dei dati come erano salvati, prima degli adattamenti di questa versione */
+try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);S0=JSON.parse(r);S=norm(p)}}catch(e){}
+/* se il dispositivo non riesce a salvare lo dice, finche' un salvataggio non riesce */
+function saveFail(e){let d=document.getElementById("sfail");if(!e){if(d)d.remove();return}if(d||!document.body)return;d=document.createElement("div");d.id="sfail";d.setAttribute("role","alert");
+ const q=e.name=="QuotaExceededError"||e.code==22;d.innerHTML="<b>Salvataggio non riuscito.</b> "+(q?"La memoria è piena. ":"")+"Gli ultimi dati si perdono se chiudi l’app: esporta subito un backup.<button>Esporta backup</button>";d.querySelector("button").onclick=()=>doExport();document.body.append(d)}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));saveFail()}catch(e){saveFail(e)}ckSoon()};
+/* ---- backup online: la copia parte gia' cifrata. Il codice resta solo su questo dispositivo (CKK), fuori dai dati (S) e dal file esportato.
+   CK: c = codice · t = ora (di Cloudflare) dell'ultima copia condivisa · s, u = impronte dei dati a quel momento · o = impronta dell'ultimo invio tentato ---- */
+const CKU="https://rythmax-backup.posanimg-6be.workers.dev",CKK=KEY+"-online",UNDO=KEY+"-undo",CKA="0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+var CK=null,ckTm=0,ckRun=false,ckErr="",ckKeys={},syRun=false,syTm=0,syAsk=false,sySkip="",syDn=false;
+try{CK=JSON.parse(localStorage.getItem(CKK))||null}catch(e){CK=null}
+const ckOn=()=>!!(CK&&CK.c),ckOk=()=>!!(window.crypto&&crypto.subtle),ckPut=()=>{try{CK?localStorage.setItem(CKK,JSON.stringify(CK)):localStorage.removeItem(CKK)}catch(e){}};
+const ckNorm=x=>String(x||"").toUpperCase().replace(/O/g,"0").replace(/[IL]/g,"1").replace(/[^0-9A-Z]/g,""),ckFmt=c=>c.match(/.{5}/g).join("-"),ckNew=()=>[...crypto.getRandomValues(new Uint8Array(20))].map(b=>CKA[b&31]).join("");
+/* DEVK: ritardo e calibrazione delle cuffie, volume: restano su ogni dispositivo.
+   SYX: cio' che l'app cambia da sola (piano, colore del metronomo libero…): viaggia con la copia ma non conta come modifica.
+   SYV: tema, Set/Pad, ultime impostazioni usate: si inviano, ma da sole non fanno nascere la domanda "Quale versione tenere?" */
+const DEVK=["lag","lagOff","rlat","radj","radj2","rmic","vol"],SYX=["plans","plansP","ptr","tc","osr","lastBackup","v","appV"],SYV=["xop","mop","spos","free","mkd"];
+const syVd=v=>v==null||typeof v=="object"&&!Object.keys(v).length,syC=v=>Array.isArray(v)?"["+v.map(syC).join()+"]":v&&typeof v=="object"?"{"+Object.keys(v).filter(k=>!syVd(v[k])).sort().map(k=>JSON.stringify(k)+":"+syC(v[k])).join()+"}":JSON.stringify(v??null);
+const ckSig=x=>{let a=5381,b=52711;for(let i=0;i<x.length;i++){const c=x.charCodeAt(i);a=(a*33^c)|0;b=(b*31+c)|0}return x.length+"."+a+"."+b},syH=(o,x,px)=>{const z={...o,prof:{...o.prof}};for(const k of x)delete z[k];for(const k of px)delete z.prof[k];return ckSig(syC(z))};
+const ckS=(o=S)=>syH(o,SYX,DEVK),ckU=(o=S)=>syH(o,SYX.concat(SYV),DEVK.concat("gl","pad"));
+const ckTxt=()=>{const p={...S.prof};for(const k of DEVK)delete p[k];return JSON.stringify({...S,prof:p,appV:APPV})};
+const syKeep=n=>{for(const k of DEVK)if(k in S.prof)n.prof[k]=S.prof[k];delete n.appV;return n};/* dati arrivati da online + impostazioni di questo dispositivo */
+const ckB64=u=>{let s="";for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)},ckBy=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),ckPipe=async(u,st)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(st)).arrayBuffer());
+async function ckKey(c){if(ckKeys[c])return ckKeys[c];const E=x=>new TextEncoder().encode(x),k=await crypto.subtle.importKey("raw",E(c),"HKDF",false,["deriveBits","deriveKey"]),p=i=>({name:"HKDF",hash:"SHA-256",salt:E("rythmax-backup-1"),info:E(i)}),id=[...new Uint8Array(await crypto.subtle.deriveBits(p("indirizzo"),k,128))].map(b=>b.toString(16).padStart(2,"0")).join("");
+ return ckKeys[c]={id,k:await crypto.subtle.deriveKey(p("dati"),k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}}
+async function ckEnc(c,txt){const K=await ckKey(c);let u=new TextEncoder().encode(txt),z=0;if(window.CompressionStream)try{u=await ckPipe(u,new CompressionStream("gzip"));z=1}catch(e){}
+ const iv=crypto.getRandomValues(new Uint8Array(12)),d=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},K.k,u)),o=new Uint8Array(13+d.length);o[0]=z;o.set(iv,1);o.set(d,13);return ckB64(o)}
+async function ckDec(c,b){const K=await ckKey(c),o=ckBy(b);let u=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:o.subarray(1,13)},K.k,o.subarray(13)));if(o[0]==1)u=await ckPipe(u,new DecompressionStream("gzip"));return new TextDecoder().decode(u)}
+async function ckNet(c,q,o){const K=await ckKey(c),a=new AbortController(),t=setTimeout(()=>a.abort(),20000);try{const r=await fetch(CKU+"/b/"+K.id+(q||""),{cache:"no-store",...o,signal:a.signal});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}finally{clearTimeout(t)}}
+async function ckSend(){clearTimeout(ckTm);if(!ckOk()||!ckOn()||ckRun||syAsk||ckErr=="v")return;const c=CK.c,sg=ckS(),us=ckU();if(sg===CK.s){if(ckErr!="d")ckErr="";ckDraw();return}
+ ckRun=true;let ok=false,old=false;try{const d=await ckEnc(c,ckTxt());if(!ckOn()||CK.c!==c)throw 0;CK.o=sg;ckPut();const r=await ckNet(c,CK.t?"?p="+encodeURIComponent(CK.t):"",{method:"PUT",body:d,headers:{"content-type":"text/plain"},keepalive:d.length<60000});if(ckOn()&&CK.c===c){CK.s=sg;CK.u=us;CK.t=r.t;CK.o="";ckPut()}ckErr="";ok=true}catch(e){if(/409/.test(e&&e.message))old=true;else ckErr="x"}
+ ckRun=false;ckDraw();if(old){if(await ckPull())ckSoon()}else if(ok&&ckOn()&&ckS()!==CK.s)ckSoon()}
+function ckSoon(){if(!ckOn())return;clearTimeout(ckTm);ckTm=setTimeout(ckSend,4000)}
+const ckBack=async()=>{if(ckOn()&&await ckPull())ckSoon()};
+addEventListener("online",ckBack);document.addEventListener("visibilitychange",()=>{if(ckOn()){if(document.hidden)ckSend();else{sySkip="";ckBack()}}});
+for(const [t,v] of[["pointerdown",true],["pointerup",false],["pointercancel",false]])addEventListener(t,()=>{syDn=v},true);
+/* non si aggiorna mentre si scrive o si tocca, con un popup aperto, durante metronomo, sessione, riascolto, registrazione o "Crea il tuo groove" */
+const syBusy=()=>syDn||RS.on||!!SES||!!tmr||!!lagT||!!document.querySelector("#pop,#tm,#sesp,#rpv,#mk")||document.activeElement&&document.activeElement.matches("select,textarea,input:not([type=checkbox]):not([type=file]):not([type=range])"),syWait=()=>{clearTimeout(syTm);syTm=setTimeout(ckBack,3000)};
+function syToast(t){const o=document.getElementById("syt");if(o)o.remove();const d=document.createElement("div");d.id="syt";d.setAttribute("role","status");d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),3500)}
+function syPut(p,t){const y=scrollY;S=syKeep(p);syncCust();CK.t=t;save();go(page);scrollTo(0,y);CK.s=ckS();CK.u=ckU();CK.o="";ckErr="";ckPut();clearTimeout(ckTm);ckDraw()}
+/* dati importati o arrivati da online: devono avere la forma giusta */
+const obj=x=>!!x&&typeof x=="object"&&!Array.isArray(x),chkBk=p=>obj(p)&&Array.isArray(p.log)&&p.log.every(l=>obj(l)&&typeof l.d=="string"&&!!l.ex)&&["prof","off","dur","base","goal","bpm","extra","rem","pg"].every(k=>p[k]===undefined||obj(p[k]))&&(p.cust===undefined||Array.isArray(p.cust));
+/* controlla se online c'e' una copia piu' recente; true = si puo' inviare */
+async function ckPull(){clearTimeout(syTm);if(!ckOk()||!ckOn()||syRun||syAsk)return false;syRun=true;const c=CK.c;let ok=false;try{
+ const n=(await ckNet(c,"")).copie[0];if(!ckOn()||CK.c!==c)return false;
+ if(!n||CK.t&&n.t<=CK.t){ok=true;if(ckErr=="x")ckErr=""}
+ else{const r=JSON.parse(await ckDec(c,(await ckNet(c,"?g="+encodeURIComponent(n.giorno))).d));if(!ckOn()||CK.c!==c)return false;
+  if((r.v||0)>DATA_V){ckErr="v";return false}
+  if(!chkBk(r)){ckErr="x";return false}
+  const p=norm(r),h=ckS(p);
+  /* sono gli stessi dati, o e' il nostro invio di cui si era persa la risposta */
+  if(h===ckS()||CK.o&&h===CK.o){CK.t=n.t;CK.s=h;CK.u=ckU(p);CK.o="";ckErr="";ckPut();ok=true}
+  else if(syBusy())syWait();
+  else if(CK.u&&CK.u===ckU()){const d=ckU(p)!==CK.u;syPut(p,n.t);if(d)syToast("Dati aggiornati da un altro dispositivo")}
+  else if(sySkip!==n.t)syChoice(p,n);
+  else ckErr="d"}
+ }catch(e){ckErr="x"}finally{syRun=false;ckDraw()}return ok}
+const mkUndo=(on,nw)=>{try{localStorage.setItem(UNDO,JSON.stringify({t:new Date().toISOString(),s:S,on,nw}))}catch(e){}},endUndo=()=>{try{const u=JSON.parse(localStorage.getItem(UNDO));u.all=ckU();localStorage.setItem(UNDO,JSON.stringify(u))}catch(e){}};
+/* "Annulla ultima importazione": c'e' finche' i dati non cambiano */
+function undoInfo(){try{const u=JSON.parse(localStorage.getItem(UNDO));if(!u||!u.s||!u.all)return null;if(u.all!==ckU()){localStorage.removeItem(UNDO);return null}return ckOk()&&ckOn()&&CK.c!==u.on?null:u}catch(e){return null}}
+const nLog=o=>{const n=(o.log||[]).length;return n+" log"},ckH=x=>`<h3 style="margin:0 0 10px;font-size:20px">${x}</h3>`,ckRef=()=>{if(page=="std"){const y=scrollY;go("std");scrollTo(0,y)}};
+function syChoice(p,n){syAsk=true;ckErr="d";
+ popup(ckH("Quale versione tenere?")+`<p>Su questo dispositivo ci sono modifiche non ancora salvate online, e nel frattempo i dati sono cambiati da un altro dispositivo.</p><p><b>Questo dispositivo:</b> ${nLog(S)}<br><b>Online:</b> ${nLog(p)}, copia del ${ckWhen(n.t)}</p><p>La versione non scelta viene sostituita.</p><div class="opb"><button id="syme">Questo dispositivo</button><button id="syon">Online</button></div>`);
+ const el=$("#pop"),iv=setInterval(()=>{if(!el.isConnected||el.classList.contains("out")){clearInterval(iv);if(syAsk){syAsk=false;sySkip=n.t;ckDraw()}}},200);
+ $("#syme").onclick=()=>{syAsk=false;CK.t=n.t;CK.s="";ckErr="";ckPut();closePop();ckSend()};
+ $("#syon").onclick=()=>{syAsk=false;mkUndo(CK.c,0);closePop(true);syPut(p,n.t);endUndo();go(page)}}
+const ckWhen=t=>{const d=new Date(t);return dfmt(iso(d))+", "+pad(d.getHours())+":"+pad(d.getMinutes())},ckSub=()=>(CK.t?"ultima copia: "+ckWhen(CK.t):"prima copia in corso")+({x:" · in attesa della rete",d:" · due versioni diverse",v:" · aggiorna l’app per sincronizzare"}[ckErr]||"");
+function ckDraw(){const e=document.getElementById("ckst");if(e&&ckOn())e.textContent=ckSub()}
+const ckRow=()=>!ckOk()?"":`<label class="frow"><span>Backup online</span><span class="sw"><input type="checkbox" data-ck="sw"${ckOn()?" checked":""} aria-label="Backup online"><i></i></span>${ckOn()?`<small id="ckst">${ckSub()}</small>`:""}</label>`;
+function ckCode(){popup(ckH("Codice backup")+`<p class="ckc" id="ckc">${ckFmt(CK.c).replace(/^(.{11})-/,"$1-<br>")}</p><p>Serve per ritrovare i dati su un altro dispositivo. Va conservato fuori da questo dispositivo: senza codice le copie online non si possono leggere né recuperare.</p><div class="opb"><button class="pb" id="ckcp">Copia codice</button></div>`);
+ $("#ckcp").onclick=async()=>{const b=$("#ckcp");try{await navigator.clipboard.writeText(ckFmt(CK.c));b.textContent="Copiato"}catch(e){const r=document.createRange();r.selectNodeContents($("#ckc"));const s=getSelection();s.removeAllRanges();s.addRange(r)}}}
+function ckAsk(){popup(ckH("Attiva backup online")+'<p>Salva in automatico una copia cifrata di tutti i dati dell’app a ogni modifica, in un database gratuito Cloudflare nell’Unione Europea. Così non devi mai fare nessun backup manualmente, e puoi anche spostarti su un altro dispositivo.</p><p>Può leggere i dati solo chi ha il tuo codice backup.</p><p>È cancellabile in qualsiasi momento spegnendo il backup online.</p><div class="opb"><button class="pb" id="ckok">Attiva</button><button data-ck="rec">Ho già un codice</button></div>');
+ $("#ckok").onclick=()=>{CK={c:ckNew()};ckErr="";ckPut();ckRef();ckCode();ckSend()}}
+function ckOff(){popup(ckH("Spegnere il backup online?")+`<p>I dati su questo dispositivo non cambiano. Per ritrovare le copie online servirà il codice <b style="white-space:nowrap">${ckFmt(CK.c)}</b>.</p><div class="opb"><button id="ckkeep">Tieni le copie</button><button id="ckdel">Cancella le copie</button></div><p class="cke" id="ckm" role="status"></p>`);
+ const off=()=>{CK=null;ckErr="";clearTimeout(ckTm);ckPut();closePop();ckRef()};$("#ckkeep").onclick=off;let arm=0;
+ $("#ckdel").onclick=async()=>{const b=$("#ckdel");if(!arm){arm=1;b.textContent="Conferma?";return}b.disabled=true;const c=CK.c;clearTimeout(ckTm);while(ckRun)await new Promise(r=>setTimeout(r,100));ckRun=true;try{await ckNet(c,"",{method:"DELETE"});ckRun=false;off()}catch(e){ckRun=false;b.disabled=false;const m=$("#ckm");if(m)m.textContent="Copie non cancellate: manca la connessione. Riprova più tardi."}}}
+async function ckList(c,msg){msg("Cerco le copie…");const el=$("#pop");let L;try{L=(await ckNet(c,"")).copie}catch(e){msg("Nessuna connessione con il backup online. Riprova più tardi.");return}
+ if(!el.isConnected||el.id!="pop")return;if(!L.length){msg("Nessuna copia trovata con questo codice.");return}
+ popup(ckH("Copie disponibili")+`<div class="opb col">${L.map(r=>`<button data-ckg="${esc(r.giorno)}">${ckWhen(r.t)}</button>`).join("")}</div><p class="cke" id="ckm" role="status"></p>`);
+ $$("[data-ckg]").forEach(b=>b.onclick=async()=>{let x;try{x=await ckDec(c,(await ckNet(c,"?g="+encodeURIComponent(b.dataset.ckg))).d)}catch(e){const m=$("#ckm");if(m)m.textContent="Copia non scaricata. Riprova più tardi.";return}
+  const cb=()=>{if(!ckOn()||CK.c!==c)CK={c};ckErr="";CK.t=L[0].t;CK.o="";if(b.dataset.ckg===L[0].giorno){CK.s=ckS();CK.u=ckU()}else CK.s="";ckPut();ckSoon()};cb.c=c;cb.w=ckWhen(L.find(r=>r.giorno==b.dataset.ckg).t);importPop(x,cb)})}
+function ckRec(){const msg=t=>{const m=$("#ckm");if(m)m.textContent=t};if(ckOn()){popup(ckH("Recupera backup")+'<p class="cke" id="ckm" role="status" style="color:inherit"></p>');ckList(CK.c,msg);return}
+ popup(ckH("Recupera backup")+'<div class="pp"><label class="ppf"><span>Inserisci il codice backup di 20 caratteri.</span><input id="ckin" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="XXXXX-XXXXX-XXXXX-XXXXX"></label></div><div class="opb"><button class="pb" id="ckgo">Cerca le copie</button></div><p class="cke" id="ckm" role="status"></p>');
+ $("#ckgo").onclick=()=>{const c=ckNorm($("#ckin").value);if(c.length!=20||[...c].some(x=>!CKA.includes(x))){msg("Il codice ha 20 caratteri: controlla di averlo copiato tutto.");return}ckList(c,msg)}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ck]");if(!b)return;e.stopPropagation();e.preventDefault();const k=b.dataset.ck;if(k=="sw")ckOn()?ckOff():ckAsk();else if(k=="code")ckCode();else ckRec()},true);
 const isOn=id=>!S.off[id];
 /* ritardo delle cuffie in ms: 0 se l'interruttore e' spento (il valore resta in S.prof.lag) */
 const lagMs=()=>S.prof.lagOff?0:S.prof.lag||0;
-const dDur=id=>(EX.find(e=>e.id==id)||{}).d||DEF_DUR;
-const dur=id=>{const n=Math.round(num(S.dur[id])||dDur(id));return n>=1?n:DEF_DUR};
+const dMin=()=>Math.round(num(S.prof.dm))||3,dDur=id=>(EX.find(e=>e.id==id)||{}).d||dMin();
+const dur=id=>{const n=Math.round(num(S.dur[id])||dDur(id));return n>=1?n:dMin()};
 /* tm: esercizi a tempo, senza BPM; bT = risultato di un log da mostrare */
-const isTm=id=>!!(exOf(id)||{}).tm,bT=l=>isTm(l.ex)?(l.m||dur(l.ex))+" min":f1(l.v)+" "+UNIT;
+const isTm=id=>!!(exOf(id)||{}).tm,bT=l=>isTm(l.ex)?(l.m||dur(l.ex))+" min":(l.pg?"pg. "+l.pg+" · ":"")+f1(l.v)+" "+UNIT;
 const fixB=id=>(exOf(id)||{}).f||0;
+/* studio libri (bk): titolo, pagina (S.pg) e BPM. Pagina e BPM si cambiano solo a mano, quindi niente "Pulito / Da rifare" */
+const isBk=id=>!!(exOf(id)||{}).bk,pgOf=id=>Math.max(1,Math.round(num((S.pg||{})[id])||1)),pgL=id=>isBk(id)?{pg:pgOf(id)}:{},noV=id=>fixB(id)||isBk(id);
 const base=id=>num(S.base[id])??S.prof.b,goal=id=>num(S.goal[id])??S.prof.g;
 const logs=id=>S.log.filter(l=>l.ex==id).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.ts-b.ts);
 const curBpm=id=>{if(fixB(id))return fixB(id);const n=num(S.bpm[id]);if(n!==null)return n;const L=logs(id).at(-1);return nextB(id)},
  /* BPM della volta dopo: pulito (ok = 1) = +1; nessuna risposta = uguale; da rifare (ok = 0) = uguale, ma ogni due di fila si scende del 5%. I BPM cambiati con - e + valgono fino al log successivo */
- nextB=id=>{const A=logs(id),L=A.at(-1);if(!L)return base(id);if(L.ok===1)return Math.min(300,L.v+1);let n=0;while(n<A.length&&A.at(-1-n).ok===0)n++;return n&&n%2==0?Math.min(L.v,Math.max(20,Math.round(L.v*.95))):L.v};
+ nextB=id=>{const A=logs(id),L=A.at(-1);if(!L)return base(id);if(isBk(id))return L.v;if(L.ok===1)return Math.min(300,L.v+1);let n=0;while(n<A.length&&A.at(-1-n).ok===0)n++;return n&&n%2==0?Math.min(L.v,Math.max(20,Math.round(L.v*.95))):L.v};
 const ratio=(id,v)=>{const b=base(id),g=goal(id);return g>b?Math.max(0,(v-b)/(g-b)):0};
 const pos=r=>Math.max(0,Math.min(r*78,100));
 /* ---- temi. cat: colore di ogni area (nell'ordine di AREAS) · sec: colore iniziale del cerchio (l'ultimo e' per lo sfondo "pri") ---- */
@@ -478,7 +573,7 @@ function popup(html){closePop(true);const d=document.createElement("div");d.clas
 const closePop=imm=>{const d=document.getElementById("pop");if(!d)return;if(imm===true){d.remove();return}d.removeAttribute("id");d.classList.add("out");setTimeout(()=>d.remove(),140)};
 /* ---- navigazione ---- */
 const PAGES={home:[home,bindHome],allen:[allen,bindAllen],diario:[diarioPage,bindDiario],std:[stdp,bindStd]};
-const NAV=[["home","Risultati"],["allen","Routine"],["diario","Diario"]];
+const NAV=[["home","Esercizi"],["allen","Routine"],["diario","Diario"]];
 $("#nav").innerHTML=NAV.map(([k,n])=>`<button data-p="${k}">${n}</button>`).join("")+'<button id="grvb" class="round" aria-label="Crea il tuo groove"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.6 17.4V6.2l8.6-2.3v5.2"/><ellipse cx="5.2" cy="17.6" rx="2.5" ry="2" fill="currentColor"/><path d="M17.6 13v7.4M13.9 16.7h7.4"/></svg></button><button id="cron" class="round" aria-label="Metronomo libero"><svg width="23" height="23" viewBox="14 17 72 70" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" overflow="visible"><path d="m64.52 36.77 6.25-11.84c0.51953-0.98047 0.14062-2.1914-0.82812-2.6992-0.98047-0.51172-2.1914-0.14062-2.6992 0.83984l-5.0781 9.6406-3.2812-5.6211c-1.8984-3.1602-5.2109-5.0508-8.8594-5.0508-3.6484 0-6.9492 1.8711-8.8203 5l-19.621 33.66c-1.0195 1.7617-1.5703 3.7617-1.5703 5.8008 0 6.3516 5.1602 11.512 11.512 11.512h36.98c6.3516 0 11.512-5.1602 11.512-11.512v-0.12109c0-2.0391-0.53906-4.0508-1.5703-5.8086l-13.91-23.789zm-2.1992 4.1719 9.9805 17.059h-18.98zm-17.711-11.852c1.1484-1.9102 3.1602-3.0508 5.3906-3.0508s4.2383 1.1406 5.3906 3.0508l4.5508 7.7812-11.148 21.129h-21.031l16.852-28.91zm31.391 37.398c0 4.1406-3.3711 7.5117-7.5117 7.5117h-36.977c-4.1406 0-7.5117-3.3711-7.5117-7.5117 0-1.1602 0.28906-2.3281 0.82031-3.3906l0.55078-1.0898h49.34l0.53906 1.1406c0.48828 1.0312 0.73828 2.1211 0.73828 3.2305v0.12109z"/></svg></button>';
 let page="home",selWk=null,selD=0,selK="";
 function go(p){lagStop();syncCust();applyTheme();const ch=page!==p;page=p;if(ch)FOLD={es:true,ob:false};$$("#nav button[data-p]").forEach(b=>b.classList.toggle("on",b.dataset.p==p));
@@ -524,30 +619,31 @@ function grvMut(g,bpm){const R=Math.random,Q=g.m||4,tri=["mezzoshuffle","jazz","
  grvL=old;return out||g}
 /* get(L): groove della battuta L (il primo parte dalla 4); ix(L): quante volte e' cambiato */
 function evoSet(g,bpm){const L=[g],ix=B=>Math.max(0,Math.floor((B-4)/16));return{ix,get(B){const i=ix(B);while(L.length<=i)L.push(grvMut(L.at(-1),bpm()));return L[i]}}}
-/* ---- risultati ---- */
+/* ---- pagina Esercizi: ultimo risultato di ognuno ---- */
+const ADDX='<div class="addrow"><button id="addx" aria-label="Aggiungi esercizio"><svg width="56" height="56" viewBox="0 0 56 56" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"><path d="M28 6v44M6 28h44"/></svg></button></div>';
 function lastTxt(L){return L?f1(L.v)+" "+UNIT:"Nessun log"}
 function home(){let h="";
- const man=new Set(Object.values(S.extra||{}).flat()),act=EX.filter(e=>isOn(e.id)||e.c||man.has(e.id));
+ const man=new Set(Object.values(S.extra||{}).flat()),m0=monday(iso(new Date())),act=EX.filter(e=>isOn(e.id)||(e.bk?Object.keys(S.extra||{}).some(d=>d>=m0&&S.extra[d].includes(e.id)):e.c||man.has(e.id)));/* libri: accesi nel Profilo o messi in un giorno da questa settimana in poi */
  if(!S.log.length)h+='<div class="strip start"><p style="margin:0 0 12px;font-weight:600;font-size:20px;line-height:1.3">Qui vedi sempre il risultato dell’ultimo log di ogni esercizio, con la sua barra di avanzamento.</p><b>Per iniziare:</b> nel Profilo scegli i minuti al giorno e gli esercizi che fai; in Routine trovi il piano della settimana e, scorrendo un esercizio a sinistra, registri il risultato.<br><button class="small" id="goprof">Vai al Profilo</button></div>';
- if(!act.length)return h+'<p class="sub">Nessun esercizio attivo: spuntali nel Profilo.</p>';
+ if(!act.length)return h+'<p class="sub">Nessun esercizio attivo: spuntali nel Profilo.</p>'+ADDX;
  h+='<p class="sub">Ultimo log di ogni esercizio · bianco: progresso · barra da base a obiettivo (modificabili nel Profilo)</p>';
  h+='<div class="cards">';
  for(const [k,n] of AREAS){const ex=act.filter(e=>e.a==k&&!e.tm);if(!ex.length)continue;
   h+=`<section class="card ${acls(k)}" style="--ac:var(--${k})"><h2>${esc(n)}</h2>`;
-  for(const e of ex){if(e.f){const s=logs(e.id),L=s.at(-1);h+=`<div class="row" data-x="${e.id}"><div class="name">${esc(e.n)}</div><div class="vals" style="margin:0"><span>${e.f} ${UNIT} fissi</span></div><div class="ok">${L?`fatto ${s.length} ${s.length==1?"volta":"volte"} · ultimo ${dfmt(L.d)}`:"Registra il primo log in Routine o nel Diario"}</div></div>`;continue}
+  for(const e of ex){if(e.bk){const L=logs(e.id).at(-1);h+=`<div class="row" data-x="${e.id}"><div class="name">${esc(e.n)}</div><div class="vals" style="margin:0"><span>pg. ${pgOf(e.id)}</span><span class="gold">${f1(curBpm(e.id))} ${UNIT}</span></div><div class="ok">${L?"ultimo log: "+bT(L)+" · "+dfmt(L.d):"Nessun log"}</div></div>`;continue}if(e.f){const s=logs(e.id),L=s.at(-1);h+=`<div class="row" data-x="${e.id}"><div class="name">${esc(e.n)}</div><div class="vals" style="margin:0"><span>${e.f} ${UNIT} fissi</span></div><div class="ok">${L?`fatto ${s.length} ${s.length==1?"volta":"volte"} · ultimo ${dfmt(L.d)}`:"Registra il primo log in Routine o nel Diario"}</div></div>`;continue}
    const s=logs(e.id),L=s.at(-1),P=s.at(-2),r=L?ratio(e.id,L.v):0,g=goal(e.id);let inf="";
    if(L){inf=r>=1?"Obiettivo raggiunto":"avanzamento "+Math.round(r*100)+"% verso l’obiettivo";
     if(P){const d=L.v-P.v;inf+=` · <span class="${d>0?"up":d<0?"dn":""}">${d>0?"+":d<0?"−":"= "}${f1(Math.abs(d))}</span> vs prec. (${dfmt(P.d)})`}}
    else inf="Registra il primo log in Routine o nel Diario";
    h+=`<div class="row" data-x="${e.id}"><div class="name">${esc(e.n)}</div><div class="vals"><span>${L?(r>=1?`<span class="done">${lastTxt(L)}</span><span class="star">★</span>`:lastTxt(L)):"Nessun log"}</span><span class="gold">${f1(g)} ${UNIT}</span></div><div class="bar"><div class="zone"></div><div class="fill" style="width:${pos(r)}%"></div>${P?`<div class="mark prev${L.v>P.v?" better":L.v<P.v?" worse":""}" style="left:${pos(ratio(e.id,P.v))}%"></div>`:""}<div class="mark"></div></div><div class="ok">${inf}</div></div>`}
   h+="</section>"}
- return h+"</div>"}
+ return h+"</div>"+ADDX}
 /* le barre partono quando entrano nella visuale */
 const barIO="IntersectionObserver" in window?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const f=e.target.querySelector(".fill");if(f)f.style.animationPlayState="running";barIO.unobserve(e.target)}},{threshold:.2}):null;
 function bindHome(){if(barIO){barIO.disconnect();$$("#view .bar").forEach(b=>{b.querySelector(".fill").style.animationPlayState="paused";barIO.observe(b)})}
  $$("#view .row[data-x]").forEach(r=>r.onclick=()=>{/* stessi BPM che si vedono in Routine */
   const id=r.dataset.x,td=iso(new Date()),wk=monday(td),i=Math.round((new Date(td+"T12:00")-new Date(wk+"T12:00"))/864e5);
-  playEx(id,td,Math.max(20,curBpm(id)),planDur(wk,i,id))});if($("#goprof"))$("#goprof").onclick=()=>go("std")}
+  playEx(id,td,Math.max(20,curBpm(id)),planDur(wk,i,id))});if($("#goprof"))$("#goprof").onclick=()=>go("std");$("#addx").onclick=()=>addPop(monday(iso(new Date())))}
 /* ---- spartiti ---- S.spos = {esercizio: numero della riga a cui si era arrivati}: la volta dopo si riparte da li' */
 const spOf=id=>SPART[(exOf(id)||{}).r]||null,spGo=id=>{const sp=spOf(id);return sp?Math.max(0,sp.righe.findIndex(r=>r[0]==(S.spos||{})[id]))*sp.rep:0},
  spSave=(id,k)=>{const sp=spOf(id),n=sp.righe[Math.floor(k/sp.rep)%sp.righe.length][0];if((S.spos=S.spos||{})[id]!==n){S.spos[id]=n;save()}};
@@ -787,12 +883,12 @@ function mkOpen(){if($("#mk"))return;const d=document.createElement("div");d.id=
   $$("#pop [data-o]").forEach(b=>b.onclick=()=>{const x=L[+b.dataset.o];put(x.e,x.st,x.cy,x.m);G.bpm=x.b;G.name=x.t;closePop();reb()});
   /* come se si accendesse la stellina di quell'esercizio con questo groove; si parte dai suoi BPM */
   $$("#pop [data-u]").forEach(b=>b.onclick=()=>{const x=L[+b.dataset.u],id=b.dataset.id,td=iso(new Date()),wk=monday(td),i=Math.round((new Date(td+"T12:00")-new Date(wk+"T12:00"))/864e5);stop();S.grv[id]={st:x.st,cy:x.cy,m:x.m||4,su:1,e:x.e};keep();closePop(true);playEx(id,td,Math.max(20,curBpm(id)),planDur(wk,i,id))});
-  $$("#pop [data-d]").forEach(b=>b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Conferma";return}const t=L[+b.dataset.d].t;L.splice(+b.dataset.d,1);if(G.name==t)G.name="";save();chips();q("#mkl").onclick()})};
+  $$("#pop [data-d]").forEach(b=>b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Conferma?";return}const t=L[+b.dataset.d].t;L.splice(+b.dataset.d,1);if(G.name==t)G.name="";save();chips();q("#mkl").onclick()})};
  mkOpen.t={G,P,evs,put}}
 /* metronomo di un esercizio: alla fine salva il log con questi BPM */
 function playEx(id,date,bpm,mn,X={}){let lg=null;const gx=(S.grv||{})[id],own=gx&&gx.m&&gx.m!=4&&(exOf(id).g||exOf(id).fl);/* own: groove salvato in 3/4 o 5/4 */
-  timer({...X,gid:id,onOk:v=>{if(lg){lg.ok=v;save()}},title:exOf(id).n,sec:mn*60,col:exOf(id).a,bpm,meter:own?gx.m+"/4":exOf(id).m,sub:exOf(id).s,x:exOf(id).x,tr:exOf(id).t||exOf(id).si,ck:own?null:exOf(id).tm?"1111":exOf(id).mu,tm:exOf(id).tm,pb:exOf(id).ar||exOf(id).le||exOf(id).co?2:0,fl:exOf(id).fl,gv:exOf(id).ar||exOf(id).fl||exOf(id).le||exOf(id).co?4:exOf(id).g,seq:exOf(id).ar?accSet(bpm):exOf(id).le?letSet(bpm):exOf(id).co?cmpSet(bpm,mn):null,ear:exOf(id).si?simSet(bpm):null,bs:exOf(id).b?bassLine(0,exOf(id).m||"4/4",bpm):null,sp:spOf(id),sp0:spGo(id),spK:k=>spSave(id,k),
-   onEnd:()=>{S.log.push(lg={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),ex:id,d:date,ts:Date.now(),v:bpm,m:mn,cl:"",te:"",cm:""});delete S.bpm[id];save();if(X.after)X.after(lg);return "Salvato nel diario"+(isTm(id)?"":": "+f1(bpm)+" "+UNIT)},
+  timer({...X,gid:id,lb:exOf(id).bk?{t:"pg. "+pgOf(id)}:exOf(id).lb,onOk:v=>{if(lg){lg.ok=v;save()}},title:exOf(id).n,sec:mn*60,col:exOf(id).a,bpm,meter:own?gx.m+"/4":exOf(id).m,sub:exOf(id).s,x:exOf(id).x,tr:exOf(id).t||exOf(id).si,ck:own?null:exOf(id).tm?"1111":exOf(id).mu,tm:exOf(id).tm,pb:exOf(id).ar||exOf(id).le||exOf(id).co?2:0,fl:exOf(id).fl,gv:exOf(id).ar||exOf(id).fl||exOf(id).le||exOf(id).co?4:exOf(id).g,seq:exOf(id).ar?accSet(bpm):exOf(id).le?letSet(bpm):exOf(id).co?cmpSet(bpm,mn):null,ear:exOf(id).si?simSet(bpm):null,bs:exOf(id).b?bassLine(0,exOf(id).m||"4/4",bpm):null,sp:spOf(id),sp0:spGo(id),spK:k=>spSave(id,k),
+   onEnd:()=>{S.log.push(lg={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),ex:id,d:date,ts:Date.now(),v:bpm,...pgL(id),m:mn,cl:"",te:"",cm:""});delete S.bpm[id];save();if(X.after)X.after(lg);return "Salvato nel diario"+(isTm(id)?"":": "+bT(lg))},
    onDone:()=>{if(page=="allen"||page=="home"){const y=scrollY;go(page);scrollTo(0,y)}}})}
 /* ---- sessione: gli esercizi di oggi uno dopo l'altro. I lettori audio si sbloccano con il tocco su "Inizia" e poi si riusano,
    cosi' iPhone e iPad li lasciano ripartire da soli. br = file muto che tiene sveglia l'app durante la pausa ---- */
@@ -888,17 +984,19 @@ function recOpen(){const M=RS.meta;if(!M)return;audio();clicks(S.prof.snd||0);co
  rg.oninput=()=>{if(!R)return;const t=Math.min(R.T-.05,rg.value/1000*R.T);if(run)play(t);else pos=t;dr()};const rs=()=>{if(!run)dr()};addEventListener("resize",rs);
  q("#rpx").onclick=()=>{tok++;stop();removeEventListener("resize",rs);el.remove();const y=scrollY;go("allen");scrollTo(0,y)};
  const cal=()=>{if(run){stop();lb();dr()}recCal(()=>{lb();dr()},det)};q("[data-k]").onclick=cal;load(0);if(HP()&&S.prof.rlat==null)cal()}
-/* ---- calibrazione: 8 click dalle cuffie al microfono. Il ritardo misurato resta salvato (S.prof.rlat, in ms) ---- */
-function recCal(done,det){popup(`<h3 style="margin:0 0 8px;font-size:20px">Calibra il click</h3><p style="margin:0" id="rcx">Appoggia un auricolare al microfono dell’iPad e alza un po’ il volume. Senti 8 click: tieni fermo fino alla fine. Si rifà solo se cambi cuffie.</p><div class="opb"><button class="pb" id="rcg">Avvia</button></div><button id="rcd">Copia dettagli</button>`);$("#rcd").onclick=e=>det(e.target);const X=$("#rcx"),b=$("#rcg");
- b.onclick=async()=>{audio();b.disabled=true;b.textContent="Ascolta…";let m="",ok=false;RS.cal=null;try{await RS.open();if(!RS.dg.hp)throw{name:"NoHp"};RS.begin("",100);const c=RS.cur,t0=ac.currentTime+.6,T=[];let t=0;const n=Math.round(.06*ac.sampleRate),w=ac.createBuffer(1,n,ac.sampleRate),d=w.getChannelData(0);for(let i=0;i<n;i++){const z=i/ac.sampleRate;d[i]=Math.min(1,z/.0004)*(.75*Math.sin(11938*z)*Math.exp(-z/.012)+.3*Math.sin(32233*z)*Math.exp(-z/.004))}
-   for(const a of[0,.62,.71,.58,.77,.65,.73,.6]){t+=a;const q=ac.createBufferSource();q.buffer=w;q.connect(ac.destination);q.start(t0+t);T.push([t0+t,0,0])}await new Promise(r=>setTimeout(r,(t+2)*1000));RS.cur=null;await RS.stopR(c);const R=await recRead({raw:1,ck:T,p:c.p,t0:c.t0,m:1},new Blob(c.parts,{type:c.r.mimeType||"audio/mp4"})),g=recLag(R.b.getChannelData(0),R.sr,R.ck.map(x=>x[0]));RS.cal={ms:Math.round(g.ms),n:g.n,sp:Math.round(g.sp),pk:+R.pk.toFixed(4),out:RS.dg.out,mics:RS.dg.mics,set:RS.dg.set};
-   if(g.n>=6&&g.sp<14){S.prof.rlat=Math.round(g.ms*10)/10;S.prof.radj=0;save();ok=true;m=`Fatto: ${Math.round(g.ms)} ms di ritardo. È salvato per le prossime volte.`}else m=(R.pk<.004?"Non sento quasi niente.":"Sento qualcosa, ma non bene i click.")+" Avvicina l’auricolare al microfono, alza il volume e riprova."}catch(e){RS.drop();RS.cal=RS.cal||{err:e&&(e.name||String(e)),mics:RS.dg.mics};m=e&&e.name=="NoHp"?"Non trovo cuffie Bluetooth. Con le casse non serve calibrare: se il click è spostato, usa − e + di Allinea.":e&&e.name=="NotAllowedError"?"Il microfono non è permesso. Consentilo e riprova.":"Non è riuscito. Chiudi e riapri l’app, poi riprova."}
+/* ---- calibrazione: 8 fischi (da 1 a 7 kHz in un decimo di secondo) dalle cuffie al microfono. Il ritardo misurato resta salvato (S.prof.rlat, in ms) ---- */
+function recCal(done,det){popup(`<h3 style="margin:0 0 8px;font-size:20px">Calibra il click</h3><p style="margin:0" id="rcx">Appoggia un auricolare al microfono dell’iPad, con il volume alto. Senti 8 fischi brevi: tieni fermo fino alla fine. Si rifà solo se cambi cuffie.</p><div class="opb"><button class="pb" id="rcg">Avvia</button></div><button id="rcd">Copia dettagli</button>`);$("#rcd").onclick=e=>det(e.target);const X=$("#rcx"),b=$("#rcg");
+ b.onclick=async()=>{audio();b.disabled=true;b.textContent="Ascolta…";let m="",ok=false;RS.cal=null;try{await RS.open();if(!RS.dg.hp)throw{name:"NoHp"};RS.begin("",100);const c=RS.cur,t0=ac.currentTime+.6,T=[];let t=0;const n=Math.round(.1*ac.sampleRate),w=ac.createBuffer(1,n,ac.sampleRate),d=w.getChannelData(0);for(let i=0;i<n;i++){const z=i/ac.sampleRate;d[i]=.95*Math.min(1,z/.004,(.1-z)/.004)*Math.sin(2*Math.PI*(1000*z+30000*z*z))}
+   for(const a of[0,.62,.71,.58,.77,.65,.73,.6]){t+=a;const q=ac.createBufferSource();q.buffer=w;q.connect(ac.destination);q.start(t0+t);T.push([t0+t,0,0])}await new Promise(r=>setTimeout(r,(t+2)*1000));RS.cur=null;await RS.stopR(c);const R=await recRead({raw:1,ck:T,p:c.p,t0:c.t0,m:1},new Blob(c.parts,{type:c.r.mimeType||"audio/mp4"})),g=recLag(R.b.getChannelData(0),R.sr,R.ck.map(x=>x[0]),d);RS.cal={ms:Math.round(g.ms),n:g.n,q:Math.round(g.q),pk:+R.pk.toFixed(4),out:RS.dg.out,mics:RS.dg.mics,set:RS.dg.set};
+   if(g.n>=4){S.prof.rlat=Math.round(g.ms*10)/10;S.prof.radj=0;save();ok=true;m=`Fatto: ${Math.round(g.ms)} ms di ritardo. È salvato per le prossime volte.`}
+   else{/* non riesce: resta il valore di prima o, se non c'e', il ritardo dichiarato dall'iPad */const was=S.prof.rlat,es=+String((RS.dg.out||[]).at(-1)).split(" ").pop()||0;if(was==null&&es){S.prof.rlat=es;save();done()}
+    m="Non sento i fischi. Se le cuffie tacciono quando le togli, spegni il loro rilevamento automatico nelle Impostazioni e riprova."+(was!=null?` Intanto resta il ritardo di prima, ${Math.round(was)} ms.`:es?` Intanto uso il ritardo dichiarato dall’iPad, ${es} ms: se il click è spostato, usa Allinea.`:"")}}catch(e){RS.drop();RS.cal=RS.cal||{err:e&&(e.name||String(e)),mics:RS.dg.mics};m=e&&e.name=="NoHp"?"Non trovo cuffie Bluetooth. Con le casse non serve calibrare: se il click è spostato, usa − e + di Allinea.":e&&e.name=="NotAllowedError"?"Il microfono non è permesso. Consentilo e riprova.":"Non è riuscito. Chiudi e riapri l’app, poi riprova."}
   await RS.close();if(!X.isConnected)return;X.textContent=m;b.disabled=false;b.textContent=ok?"Fatto":"Riprova";if(ok){b.onclick=()=>closePop();done()}}}
-/* ritardo tra click suonato e click sentito: prima quello comune a tutti, poi l'attacco di ognuno */
-function recLag(x,sr,ck){const H=Math.round(sr/1000),n=Math.floor(x.length/H),e=new Float32Array(n),med=a=>{const b=[...a].sort((p,q)=>p-q);return b.length?b[b.length>>1]:0};let p=0;for(let i=0;i<n;i++){let m=0;for(let j=i*H;j<(i+1)*H;j++){m=Math.max(m,Math.abs(x[j]-p));p=x[j]}e[i]=m}
- const nz=med(e)||1e-6;let best=0,bl=0;for(let l=5;l<700;l++){let s=0;for(const t of ck)s+=Math.log(1+(e[Math.round(t*sr/H)+l]||0)/nz);if(s>best){best=s;bl=l}}bl=bl*H/sr*1000;
- const L=[];for(const t of ck){const a=Math.max(0,Math.round((t+(bl-22)/1000)*sr)),z=Math.min(x.length,a+Math.round(.05*sr));let m=0;for(let j=a+1;j<z;j++)m=Math.max(m,Math.abs(x[j]-x[j-1]));if(m<nz*4)continue;for(let j=a+1;j<z;j++)if(Math.abs(x[j]-x[j-1])>m*.35){L.push((j/sr-t)*1000);break}}
- const M=med(L),G=L.filter(v=>Math.abs(v-M)<8);return{ms:med(G),n:G.length,sp:G.length?Math.max(...G)-Math.min(...G):99}}
+/* ritardo tra fischio suonato e fischio sentito, in ms. In ogni tratto si cerca il punto che somiglia di piu' al fischio (correlazione): funziona anche se e' piu' debole del rumore.
+   n = quanti degli 8 danno lo stesso ritardo (entro 2,5 ms); q = quanto spicca */
+function recLag(x,sr,ck,w){const D=Math.max(1,Math.floor(sr/16000)),f=sr/D,dn=a=>{const o=new Float32Array(Math.floor(a.length/D));for(let i=0;i<o.length;i++){let m=0;for(let j=0;j<D;j++)m+=a[i*D+j];o[i]=m/D}return o},med=a=>{const b=Array.from(a).sort((p,q)=>p-q);return b.length?b[b.length>>1]:0},X=dn(x),W=dn(w),N=Math.round(.56*f),S=new Float64Array(N),L=[];
+ for(const t of ck){const a=Math.round(t*f),c=new Float32Array(N);let b=0;for(let l=0;l<N;l++){let v=0;for(let j=0,k=a+l;j<W.length;j++)v+=(X[k+j]||0)*W[j];c[l]=Math.abs(v);if(c[l]>c[b])b=l}const z=med(c)||1e-9;for(let l=0;l<N;l++)S[l]+=(c[l]/z)**2;L.push(((a+b)/f-t)*1000)}
+ let b=0;for(let l=0;l<N;l++)if(S[l]>S[b])b=l;const M=b/f*1000,G=L.filter(v=>Math.abs(v-M)<2.5);return{ms:G.length?med(G):M,n:G.length,q:S[b]/(med(S)||1)}}
 let SES=null;const SPAU=10;
 function sesStart(L,no){audio();const rec=RS.want&&!no,u=MUTO(),mk=()=>{if(rec)return noEl();const a=new Audio();a.setAttribute("playsinline","");a.src=u;const p=a.play();if(p)p.catch(()=>{});return a};
  const am=[mk(),mk()],br=mk();br.loop=true;const me=SES={L,i:-1,am,br,lg:[],min:0,iv:0,wait:rec};sesPause();if(!rec)return;/* i 10 secondi partono quando il microfono e' pronto */
@@ -915,7 +1013,7 @@ function sesPlay(){const me=SES,x=me.L[me.i],e=$("#sesp");clearInterval(me.iv);i
  /* il file muto si ferma quando il metronomo sta gia' suonando */
  const w=setInterval(()=>{if(SES!==me||tmr&&tmr.pl&&tmr.pl.live){clearInterval(w);me.br.pause()}},200)}
 function sesPause(lg){const me=SES,x=me.L[me.i],nx=me.L[me.i+1],e=document.createElement("div");e.id="sesp";e.style.background=nx?"var(--"+exOf(nx.id).a+")":"var(--neo)";
- e.innerHTML='<button id="sx" aria-label="Chiudi"><svg width="40" height="40" viewBox="0 0 40 40" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4L36 36M36 4L4 36"/></svg></button>'+(!x||!lg||fixB(x.id)?"":`<p class="sq">Com’era <b>${esc(exOf(x.id).n)}</b>?</p><div class="sb"><button data-a="1"${lg.ok===1?' class="on"':""}>Pulito</button><button data-a="0"${lg.ok===0?' class="on"':""}>Da rifare</button></div>`)+(nx?`<div class="sn"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="8"/><circle id="sr" cx="60" cy="60" r="54" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 60 60)"/></svg><b id="sv">${SPAU}</b></div><p class="sp">${x?"Poi":"Si parte con"}</p><p class="st">${esc(exOf(nx.id).n)}</p><p class="sp">${isTm(nx.id)?"":f1(curBpm(nx.id))+" "+UNIT+" · "}${nx.mn} min · ${me.i+2} di ${me.L.length}</p>`:`<p class="st fi">${me.halt?"Sessione interrotta":"Finito!"}</p><p class="sp">${me.L.length?`${me.min} ${me.min==1?"minuto":"minuti"} · ${me.L.length} ${me.halt?"di "+me.n+" esercizi":me.L.length==1?"esercizio":"esercizi"}`:""}</p><p class="sp" id="sf"></p><div id="srp"></div>`);
+ e.innerHTML='<button id="sx" aria-label="Chiudi"><svg width="40" height="40" viewBox="0 0 40 40" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4L36 36M36 4L4 36"/></svg></button>'+(!x||!lg||noV(x.id)?"":`<p class="sq">Com’era <b>${esc(exOf(x.id).n)}</b>?</p><div class="sb"><button data-a="1"${lg.ok===1?' class="on"':""}>Pulito</button><button data-a="0"${lg.ok===0?' class="on"':""}>Da rifare</button></div>`)+(nx?`<div class="sn"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="8"/><circle id="sr" cx="60" cy="60" r="54" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 60 60)"/></svg><b id="sv">${SPAU}</b></div><p class="sp">${x?"Poi":"Si parte con"}</p><p class="st">${esc(exOf(nx.id).n)}</p><p class="sp">${isTm(nx.id)?"":(isBk(nx.id)?"pg. "+pgOf(nx.id)+" · ":"")+f1(curBpm(nx.id))+" "+UNIT+" · "}${nx.mn} min · ${me.i+2} di ${me.L.length}</p>`:`<p class="st fi">${me.halt?"Sessione interrotta":"Finito!"}</p><p class="sp">${me.L.length?`${me.min} ${me.min==1?"minuto":"minuti"} · ${me.L.length} ${me.halt?"di "+me.n+" esercizi":me.L.length==1?"esercizio":"esercizi"}`:""}</p><p class="sp" id="sf"></p><div id="srp"></div>`);
  document.body.append(e);
  const rec=()=>{const f=$("#sf"),a=me.lg.filter(l=>l.ok===1).length,b=me.lg.filter(l=>l.ok===0).length;if(f)f.textContent=[a?a+(a==1?" pulito":" puliti"):"",b?b+" da rifare":""].filter(Boolean).join(" · ")};rec();
  e.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{lg.ok=+b.dataset.a;save();e.querySelectorAll("[data-a]").forEach(y=>y.classList.toggle("on",y==b));rec()});
@@ -925,20 +1023,20 @@ function sesPause(lg){const me=SES,x=me.L[me.i],nx=me.L[me.i+1],e=document.creat
 function grvGet(id){const x=(S.grv||{})[id];if(!x||!Array.isArray(x.e))return null;const g=[0,1,2,3].flatMap(b=>x.e.map(e=>({...e,bar:b})));g.st=x.st;g.cy=x.cy;g.m=x.m||4;g.su=x.su;return g}
 /* ---- log ---- */
 function logPop(id,date){const e=exOf(id),L=logs(id).at(-1);
- popup(`<h3 style="margin:0 0 4px;font-size:20px">${esc(e.n)}</h3><p style="margin:0;color:#2c3300">${esc(areaN(e.a))} · ${dfmt(date)}${L?" · ultimo: "+(e.tm?dfmt(L.d):f1(L.v)+" "+UNIT+" ("+dfmt(L.d)+")"):""}</p>
- <div class="pp"${e.tm?" hidden":""}><label class="ppf"><span>${UNIT} raggiunti, suonati puliti</span><input id="lv" inputmode="decimal" value="${f1(fixB(id)||(L?L.v:base(id)))}"></label></div>
+ popup(`<h3 style="margin:0 0 4px;font-size:20px">${esc(e.n)}</h3><p style="margin:0;color:#2c3300">${esc(areaN(e.a))} · ${dfmt(date)}${L?" · ultimo: "+(e.tm?dfmt(L.d):bT(L)+" ("+dfmt(L.d)+")"):""}</p>
+ <div class="pp g2"${e.tm?" hidden":""}>${e.bk?`<label class="ppf"><span>Pagina</span><input id="lpg" inputmode="numeric" maxlength="3" value="${pgOf(id)}"></label>`:""}<label class="ppf"><span>${e.bk?UNIT:UNIT+" raggiunti, suonati puliti"}</span><input id="lv" inputmode="decimal" value="${f1(e.bk?curBpm(id):fixB(id)||(L?L.v:base(id)))}"></label></div>
  <p class="msg" id="lmsg"></p><button class="pb" id="lsv">Salva nel diario</button>`);
- $("#lsv").onclick=()=>{const v=num($("#lv").value),m=$("#lmsg");if(v===null||v<=0){m.className="msg bad";m.textContent="Inserisci un valore maggiore di zero.";return}
-  S.log.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),ex:id,d:date,ts:Date.now(),v,ok:1,m:dur(id),cl:"",te:"",cm:""});delete S.bpm[id];save();closePop(true);go(page)}}
+ $("#lsv").onclick=()=>{const v=num($("#lv").value),m=$("#lmsg");if(v===null||v<=0){m.className="msg bad";m.textContent="Inserisci un valore maggiore di zero.";return}const g=e.bk?num($("#lpg").value):1;if(g===null||g<1||g%1){m.className="msg bad";m.textContent="La pagina è un numero intero da 1 in su.";return}
+  S.log.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),ex:id,d:date,ts:Date.now(),v,...(e.bk?{pg:g}:{ok:1}),m:dur(id),cl:"",te:"",cm:""});delete S.bpm[id];save();closePop(true);go(page)}}
 function pastPop(){const td=iso(new Date());
  popup(`<h3 style="margin:0 0 6px;font-size:20px">Aggiungi log passato</h3><div class="pp"><label class="ppf"><span>Data</span><input type="date" id="pdt" max="${td}" value="${td}"></label>
- <label class="ppf"><span>Esercizio</span><select id="pex">${AREAS.map(([k,n])=>`<optgroup label="${esc(n)}">${EX.filter(e=>e.a==k).map(e=>`<option value="${e.id}">${esc(e.n)}</option>`).join("")}</optgroup>`).join("")}</select></label></div><button class="pb" id="pgo">Continua</button>`);
+ <label class="ppf"><span>Esercizio</span><select id="pex">${AREAS.filter(([k])=>EX.some(e=>e.a==k)).map(([k,n])=>`<optgroup label="${esc(n)}">${EX.filter(e=>e.a==k).map(e=>`<option value="${e.id}">${esc(e.n)}</option>`).join("")}</optgroup>`).join("")}</select></label></div><button class="pb" id="pgo">Continua</button>`);
  $("#pgo").onclick=()=>{const d=$("#pdt").value;if(!d||d>td)return;logPop($("#pex").value,d)}}
 /* ---- routine ---- */
 const PLAYI='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>';
 function allen(){const td=iso(new Date()),wk=selWk||monday(td),days=plan(wk),act=EX.filter(e=>isOn(e.id));
  let h=`<div class="wk"><button id="wp" aria-label="Settimana precedente"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5L6.5 10L12 15.5"/></svg></button><b>Settimana dal ${dshort(wk)}</b><button id="wn" aria-label="Settimana successiva"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.5L13.5 10L8 15.5"/></svg></button><button id="hq" aria-label="Come funziona il piano">?</button><button id="pm" class="${S.prof.pad?"on":""}" aria-label="Modalità: ${S.prof.pad?"Pad":"Set"}. Tocca per cambiare">${S.prof.pad?"Pad":"Set"}</button></div>`;
- if((!act.length||S.prof.min<1)&&!days.some(d=>d.length))return h+'<div class="strip start"><p style="margin:0 0 8px;font-weight:600;font-size:20px">Serve un po’ di impostazione.</p>Nel Profilo scegli i minuti al giorno e spunta gli esercizi che vuoi fare.<br><button class="small" id="goprof">Vai al Profilo</button></div><div class="addrow"><button id="addx" aria-label="Aggiungi esercizio"><svg width="56" height="56" viewBox="0 0 56 56" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"><path d="M28 6v44M6 28h44"/></svg></button></div>';
+ if((!act.length||S.prof.min<1)&&!days.some(d=>d.length))return h+'<div class="strip start"><p style="margin:0 0 8px;font-weight:600;font-size:20px">Serve un po’ di impostazione.</p>Nel Profilo scegli i minuti al giorno e spunta gli esercizi che vuoi fare.<br><button class="small" id="goprof">Vai al Profilo</button></div>'+ADDX;
  if(!days)return h+'<p class="mut" style="text-align:center;font-size:17px;margin:22px 0 8px">Nessun piano per questa settimana.</p>';
  /* oggi: minuti fatti sul totale, a spicchi con i colori delle aree */
  let tdy="";if(wk==monday(td)){const i=Math.round((new Date(td+"T12:00")-new Date(wk+"T12:00"))/864e5),ids=(days[i]||[]).filter(exOf);if(ids.length){const mn=id=>planDur(wk,i,id),dn=id=>S.log.some(l=>l.ex==id&&l.d==td),tot=ids.reduce((a,x)=>a+mn(x),0),fat=ids.filter(dn).reduce((a,x)=>a+mn(x),0),nd=ids.filter(dn).length;
@@ -957,36 +1055,44 @@ function allen(){const td=iso(new Date()),wk=selWk||monday(td),days=plan(wk),act
   const nx=ids.filter(exOf).length;h+=`<div class="xc" style="--r2:${Math.ceil(nx/2)};--r3:${Math.ceil(nx/3)}">`;
   ids.forEach((id,j)=>{const e=exOf(id);if(!e)return;const n=S.log.filter(l=>l.ex==id&&l.d==date).length,L=logs(id).at(-1);
    h+=`<div class="swr" data-d="${date}" data-ex="${id}" data-i="${i}" data-j="${j}"><div class="swbg bgl"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div><div class="swbg bgr"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></div>
-   <div class="row${n?" off":""}"><div class="blk"><div class="xl"><div class="name"><span class="cd" style="background:${CAT[e.a]}"></span><b>${esc(e.n)}</b></div><div class="load">${L?"ultimo: "+(e.tm?dshort(L.d):f1(L.v)+" "+UNIT):"nessun log"} · ${planDur(wk,i,id)} min</div></div><span class="adj">${e.tm?'<b class="fxb">a tempo</b>':e.f?`<b class="fxb">${e.f} ${UNIT}</b>`:`<button data-bd="-1" data-id="${id}" aria-label="Meno BPM">−</button><b data-b="${id}">${f1(curBpm(id))} ${UNIT}</b><button data-bd="1" data-id="${id}" aria-label="Più BPM">+</button>`}</span>${date<=td?`<button class="pl" data-play="${id}" aria-label="Avvia metronomo e timer">${PLAYI}</button>`:'<span class="pl"></span>'}</div></div></div>`});
+   <div class="row${n?" off":""}"><div class="blk"><div class="xl"><div class="name"><span class="cd" style="background:${CAT[e.a]}"></span><b>${esc(e.n)}</b></div><div class="load">${L?"ultimo: "+(e.tm?dshort(L.d):e.bk?"pg. "+(L.pg||1):f1(L.v)+" "+UNIT):"nessun log"} · ${planDur(wk,i,id)} min</div></div>${e.bk?`<span class="adk"><span class="adj"><button data-pd="-1" data-id="${id}" aria-label="Pagina precedente">−</button><b data-g="${id}">pg. ${pgOf(id)}</b><button data-pd="1" data-id="${id}" aria-label="Pagina successiva">+</button></span>`:""}<span class="adj">${e.tm?'<b class="fxb">a tempo</b>':e.f?`<b class="fxb">${e.f} ${UNIT}</b>`:`<button data-bd="-1" data-id="${id}" aria-label="Meno BPM">−</button><b data-b="${id}">${f1(curBpm(id))} ${UNIT}</b><button data-bd="1" data-id="${id}" aria-label="Più BPM">+</button>`}</span>${e.bk?"</span>":""}${date<=td?`<button class="pl" data-play="${id}" aria-label="Avvia metronomo e timer">${PLAYI}</button>`:'<span class="pl"></span>'}</div></div></div>`});
   h+="</div></section>"}
- h+='</div><div class="addrow"><button id="addx" aria-label="Aggiungi esercizio"><svg width="56" height="56" viewBox="0 0 56 56" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"><path d="M28 6v44M6 28h44"/></svg></button></div><p style="text-align:center;margin:6px 0 0"><button class="small" id="wr">Rigenera la settimana</button></p>';
+ h+='</div>'+ADDX+'<p style="text-align:center;margin:6px 0 0"><button class="small" id="wr">Rigenera la settimana</button></p>';
  return h}
+const regoP=()=>{const y=scrollY;go(page=="home"?"home":"allen");scrollTo(0,y)};/* il + sta sia in Routine sia in Esercizi: si resta dove si era */
 /* + in fondo alla Routine: scelta esercizio -> scelta giorni; oppure nuovo esercizio personalizzato */
 const PLW='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
-function addPop(wk){syncCust();const neo=getComputedStyle(document.documentElement).getPropertyValue("--neo").trim().toLowerCase(),li=e=>`<div class="addli"><span class="adn"><i class="adc${CAT[e.a].toLowerCase()==neo?" eq":""}" style="background:${CAT[e.a]}"></i><span>${esc(e.n)}${PADT(e)}</span></span>${e.c?`<button class="cdel" data-cdel="${e.id}" aria-label="Elimina ${esc(e.n)}">−</button>`:""}<button class="addb" data-addx="${e.id}" aria-label="Aggiungi ${esc(e.n)}">${PLW}</button></div>`,ttl=t=>`<p class="adt">${esc(t)}</p>`,cu=EX.filter(e=>e.c&&(!S.prof.pad||e.p));
- let h='<h3 style="margin:0 0 12px;font-size:20px">Aggiungi esercizio</h3><button class="cnew" id="cnew">Crea esercizio personalizzato</button>';
- if(cu.length)h+=ttl("Personalizzati")+cu.map(li).join("");
+function addPop(wk){syncCust();const neo=getComputedStyle(document.documentElement).getPropertyValue("--neo").trim().toLowerCase(),li=e=>`<div class="addli"><span class="adn"><i class="adc${CAT[e.a].toLowerCase()==neo?" eq":""}" style="background:${CAT[e.a]}"></i><span>${esc(e.n)}${PADT(e)}</span></span>${e.c?`<button class="cdel" data-cdel="${e.id}" aria-label="Elimina ${esc(e.n)}">−</button>`:""}<button class="addb" data-addx="${e.id}" aria-label="Aggiungi ${esc(e.n)}">${PLW}</button></div>`,ttl=t=>`<p class="adt">${esc(t)}</p>`,cu=EX.filter(e=>e.c&&!e.bk&&(!S.prof.pad||e.p)),bk=EX.filter(e=>e.bk&&(!S.prof.pad||e.p));
+ let h='<h3 style="margin:0 0 12px;font-size:20px">Aggiungi esercizio</h3><div class="cnw"><button class="cnew" id="cnew">Crea esercizio personalizzato</button><button class="cnew" id="cnlb">Crea studio libro</button></div>';
+ if(bk.length)h+=ttl(areaN("lib"))+bk.map(li).join("");if(cu.length)h+=ttl("Personalizzati")+cu.map(li).join("");
  for(const [k,n] of AREAS){const x=EX.filter(e=>e.a==k&&!e.c&&(!S.prof.pad||e.p));if(x.length)h+=ttl(n)+x.map(li).join("")}
- popup(h);$("#cnew").onclick=()=>custPop(wk);
+ popup(h);$("#cnew").onclick=()=>custPop(wk);$("#cnlb").onclick=()=>bookPop(wk);
  $$("#pop [data-addx]").forEach(b=>b.onclick=()=>daysPop(b.dataset.addx,wk));
- $$("#pop [data-cdel]").forEach(b=>b.onclick=()=>{if(!b._ok){b._ok=1;b.textContent="Sicuro?";b.classList.add("ask");return}
+ $$("#pop [data-cdel]").forEach(b=>b.onclick=()=>{if(!b._ok){b._ok=1;b.textContent="Conferma?";b.classList.add("ask");return}
   const id=b.dataset.cdel,c=S.cust.find(x=>x.id==id);if(c)c.del=1;for(const p of Object.values(S.plans).concat(Object.values(S.plansP||{})))p.days=p.days.map(d=>d.filter(x=>x!=id));
-  for(const d in S.extra){S.extra[d]=S.extra[d].filter(x=>x!=id);if(!S.extra[d].length)delete S.extra[d]}for(const d in S.rem){S.rem[d]=S.rem[d].filter(x=>x!=id);if(!S.rem[d].length)delete S.rem[d]}for(const k of["off","dur","base","goal","bpm","grv"])delete S[k][id];save();const y=scrollY;go("allen");scrollTo(0,y);addPop(wk)})}
+  for(const d in S.extra){S.extra[d]=S.extra[d].filter(x=>x!=id);if(!S.extra[d].length)delete S.extra[d]}for(const d in S.rem){S.rem[d]=S.rem[d].filter(x=>x!=id);if(!S.rem[d].length)delete S.rem[d]}for(const k of["off","dur","base","goal","bpm","grv","pg"])delete S[k][id];save();regoP();addPop(wk)})}
 function daysPop(id,wk){const e=exOf(id),td=iso(new Date()),has=i=>inDay(wk,i,id);
  popup(`<h3 style="margin:0 0 4px;font-size:20px">${esc(e.n)}</h3><p style="margin:0 0 14px;color:#2c3300">Settimana dal ${dshort(wk)} · tocca i giorni in cui metterlo${S.prof.pad&&!e.p?" (lo vedi in modalità Set)":""}</p><div class="dgo">${DAYN.map((n,i)=>`<button data-dd="${i}" class="${addD(wk,i)==td?"now":""}${has(i)?" on":""}" aria-pressed="${has(i)}">${addD(wk,i)==td?"oggi":n.toLowerCase()}</button>`).join("")}</div><button class="pb pbs pclose">OK</button>`);
- $$("#pop [data-dd]").forEach(b=>b.onclick=()=>{const i=+b.dataset.dd,on=!has(i);if(on)addDay(wk,i,id);else rmDay(wk,i,id);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);const y=scrollY;go("allen");scrollTo(0,y)})}
+ $$("#pop [data-dd]").forEach(b=>b.onclick=()=>{const i=+b.dataset.dd,on=!has(i);if(on)addDay(wk,i,id);else rmDay(wk,i,id);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);regoP()})}
 function custPop(wk){const f=(l,i,x)=>`<label class="ppf"><span>${l}</span><input id="${i}" inputmode="numeric" ${x}></label>`;
  popup(`<h3 style="margin:0 0 6px;font-size:20px">Nuovo esercizio</h3><div class="pp"><label class="ppf"><span>Nome</span><input id="cun" type="text" maxlength="40" autocomplete="off"></label>
- <label class="ppf"><span>Area</span><select id="cua"><option value="">Scegli l’area…</option>${AREAS.map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join("")}</select></label>
+ <label class="ppf"><span>Area</span><select id="cua"><option value="">Scegli l’area…</option>${AREAS.filter(a=>a[0]!="lib").map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join("")}</select></label>
  <div class="g2"><label class="ppf"><span>Tempo</span><select id="cum">${Object.keys(METERS).map(k=>`<option${k=="4/4"?" selected":""}>${k}</option>`).join("")}</select></label><label class="ppf"><span>Suddivisione</span><select id="cus">${[1,2,3,4].map(k=>`<option value="${k}">${SUBN[k]}</option>`).join("")}</select></label></div>
- <div class="g2 g3">${f("Minuti","cud",`placeholder="${DEF_DUR}"`)}${f("Partenza","cub",`placeholder="${f1(S.prof.b)}"`)}${f("Obiettivo","cug",`placeholder="${f1(S.prof.g)}"`)}</div><label class="ckp"><input type="checkbox" id="cup"${S.prof.pad?" checked":""}><i></i>Pad: si può fare anche su pad</label></div><p class="msg" id="cumsg"></p><button class="pb pbs" id="cusv">Crea e scegli i giorni</button>`);
+ <div class="g2 g3">${f("Minuti","cud",`placeholder="${dMin()}"`)}${f("Partenza","cub",`placeholder="${f1(S.prof.b)}"`)}${f("Obiettivo","cug",`placeholder="${f1(S.prof.g)}"`)}</div><label class="ckp"><input type="checkbox" id="cup"${S.prof.pad?" checked":""}><i></i>Pad: si può fare anche su pad</label></div><p class="msg" id="cumsg"></p><button class="pb pbs" id="cusv">Crea e scegli i giorni</button>`);
  $("#cusv").onclick=()=>{const g=i=>$(i).value.trim(),n=g("#cun"),a=g("#cua"),bad=t=>{const m=$("#cumsg");m.className="msg bad";m.textContent=t},nv=x=>x===""?"":num(x);
   if(!n)return bad("Scrivi il nome.");if(EX.some(e=>e.n.toLowerCase()==n.toLowerCase()))return bad("C’è già un esercizio con questo nome.");if(!a)return bad("Scegli l’area.");
   const d=nv(g("#cud")),b=nv(g("#cub")),o=nv(g("#cug"));
   if(d===null||(d!==""&&(d<1||d>60||d%1)))return bad("I minuti vanno da 1 a 60, senza decimali.");
   if([b,o].some(x=>x===null||(x!==""&&x<=0)))return bad("Partenza e obiettivo: servono numeri maggiori di zero.");
   if((o===""?S.prof.g:o)<=(b===""?S.prof.b:b))return bad("L’obiettivo deve essere più alto della partenza.");
-  const id="u"+Date.now().toString(36);(S.cust=S.cust||[]).push({id,n,a,m:$("#cum").value,s:+$("#cus").value,p:$("#cup").checked?1:0});S.off[id]=1;if(d!==""&&d!=DEF_DUR)S.dur[id]=d;if(b!=="")S.base[id]=b;if(o!=="")S.goal[id]=o;save();syncCust();daysPop(id,wk)}}
+  const id="u"+Date.now().toString(36);(S.cust=S.cust||[]).push({id,n,a,m:$("#cum").value,s:+$("#cus").value,p:$("#cup").checked?1:0});S.off[id]=1;if(d!==""&&d!=dMin())S.dur[id]=d;if(b!=="")S.base[id]=b;if(o!=="")S.goal[id]=o;save();regoP();daysPop(id,wk)}}
+/* studio di un libro: titolo, pagina a cui si e' arrivati, BPM, pad */
+function bookPop(wk){popup(`<h3 style="margin:0 0 6px;font-size:20px">Nuovo studio libro</h3><div class="pp"><label class="ppf"><span>Titolo</span><input id="lbn" type="text" maxlength="40" autocomplete="off"></label>
+ <div class="g2"><label class="ppf"><span>Pagina</span><input id="lbp" inputmode="numeric" maxlength="3" placeholder="1"></label><label class="ppf"><span>BPM</span><input id="lbb" inputmode="decimal" maxlength="5" placeholder="${f1(S.prof.b)}"></label></div><label class="ckp"><input type="checkbox" id="lbk"${S.prof.pad?" checked":""}><i></i>Pad: si può fare anche su pad</label></div><p class="msg" id="lbm"></p><button class="pb pbs" id="lbs">Crea e scegli i giorni</button>`);
+ $("#lbs").onclick=()=>{const g=i=>$(i).value.trim(),n=g("#lbn"),bad=t=>{const m=$("#lbm");m.className="msg bad";m.textContent=t},p=g("#lbp")===""?1:num(g("#lbp")),b=g("#lbb")===""?null:num(g("#lbb"));
+  if(!n)return bad("Scrivi il titolo.");if(EX.some(e=>e.n.toLowerCase()==n.toLowerCase()))return bad("C’è già un esercizio con questo nome.");
+  if(p===null||p<1||p>999||p%1)return bad("La pagina è un numero intero da 1 a 999.");if(g("#lbb")!==""&&(b===null||b<20||b>300))return bad("I BPM vanno da 20 a 300.");
+  const id="u"+Date.now().toString(36);S.cust.push({id,n,a:"lib",m:"4/4",s:1,p:$("#lbk").checked?1:0,bk:1});S.off[id]=1;S.pg[id]=p;if(b!==null)S.base[id]=b;save();regoP();daysPop(id,wk)}}
 function helpPop(){popup(`<h3 style="margin:0 0 8px;font-size:20px">Come funziona</h3><ul class="hq">
 <li>Divido i tuoi minuti in parti uguali tra le aree. Mai due volte lo stesso esercizio in un giorno.</li>
 <li><b>Aree con priorità:</b> ci sono tutti i giorni. Le altre fanno a turno: almeno una al giorno.</li>
@@ -999,7 +1105,7 @@ function helpPop(){popup(`<h3 style="margin:0 0 8px;font-size:20px">Come funzion
 <li><b>Pulito:</b> la volta dopo sali di 1 BPM. <b>Da rifare:</b> resti dove sei, ma due volte di fila scendi del 5%. Se non rispondi, i BPM non cambiano.</li>
 <li><b>Scorri a sinistra:</b> fatto. <b>A destra:</b> per quel giorno niente.</li>
 <li><b>− e +</b> cambiano i BPM. Tieni premuto e corrono.</li>
-<li><b>Il + grande in fondo:</b> aggiungi quello che vuoi, anche esercizi tuoi.</li>
+<li><b>Il + grande in fondo:</b> aggiungi quello che vuoi, anche esercizi tuoi o un libro da studiare: lì pagina e BPM li cambi solo tu.</li>
 <li><b>La nota con il +</b> in alto: componi un groove tuo e lo usi negli esercizi.</li>
 <li>Minuti, giorni, esercizi e priorità li cambi nel <b>Profilo</b>.</li></ul>`)}
 function bindAllen(){recB();if($("#ses"))$("#ses").onclick=()=>{const td=iso(new Date()),wk=monday(td),i=Math.round((new Date(td+"T12:00")-new Date(wk+"T12:00"))/864e5),L=plan(wk)[i].filter(id=>exOf(id)&&!S.log.some(l=>l.ex==id&&l.d==td)).map(id=>({id,mn:planDur(wk,i,id)}));if(L.length)sesStart(L)};if($("#hq"))$("#hq").onclick=helpPop;if($("#pm"))$("#pm").onclick=()=>{S.prof.pad=S.prof.pad?0:1;save();const y=scrollY;go("allen");scrollTo(0,y)};const td=iso(new Date()),wk=selWk||monday(td);
@@ -1007,19 +1113,19 @@ function bindAllen(){recB();if($("#ses"))$("#ses").onclick=()=>{const td=iso(new
  if($("#wp"))$("#wp").onclick=()=>{selWk=addD(wk,-7);go("allen")};if($("#wn"))$("#wn").onclick=()=>{selWk=addD(wk,7);go("allen")};
  $$("#view [data-sd]").forEach(b=>b.onclick=()=>{selD=+b.dataset.sd;const y=scrollY;go("allen");scrollTo(0,y)});
  if($("#addx"))$("#addx").onclick=()=>addPop(wk);
- if($("#wr"))$("#wr").onclick=()=>{regen(wk);go("allen")};
+ if($("#wr"))$("#wr").onclick=()=>{regen(wk);S.rgn=(S.rgn||0)+1;save();go("allen")};
  $$("#view .swr").forEach(w=>{const r=w.querySelector(".row"),id=w.dataset.ex,date=w.dataset.d;let x0=0,y0=0,dx=0,on=false,drag=false;
   r.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;x0=e.clientX;y0=e.clientY;dx=0;on=true;drag=false});
   r.addEventListener("pointermove",e=>{if(!on)return;dx=e.clientX-x0;const dy=e.clientY-y0;if(date>iso(new Date()))dx=Math.max(0,dx);
    if(!drag){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.5){drag=true;w.classList.add("drag");try{r.setPointerCapture(e.pointerId)}catch(_){}}else return}
    w.dataset.dir=dx<0?"l":"r";r.style.transform="translateX("+dx+"px)"});
   const fin=()=>{if(!on)return;on=false;const was=drag;drag=false;w.classList.remove("drag");r.style.transform="";
-   if(was){if(dx<-80){S.log.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),ex:id,d:date,ts:Date.now(),v:curBpm(id),m:planDur(wk,+w.dataset.i,id),cl:"",te:"",cm:""});delete S.bpm[id];save();go("allen")}
+   if(was){if(dx<-80){S.log.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),ex:id,d:date,ts:Date.now(),v:curBpm(id),...pgL(id),m:planDur(wk,+w.dataset.i,id),cl:"",te:"",cm:""});delete S.bpm[id];save();go("allen")}
     else if(dx>80){rmDay(wk,+w.dataset.i,id);go("allen")}}};
   r.addEventListener("pointerup",fin);r.addEventListener("pointercancel",()=>{on=false;drag=false;w.classList.remove("drag");r.style.transform=""})});
  /* − e +: un tocco = 1 BPM; tenendo premuto scorre, e dopo 30 passi accelera */
- $$("#view [data-bd]").forEach(b=>{const id=b.dataset.id,d=+b.dataset.bd*BSTEP;let tm=0,k=0;
-  const step=()=>{S.bpm[id]=Math.max(20,Math.min(300,curBpm(id)+d));$$('[data-b="'+id+'"]').forEach(x=>x.textContent=f1(S.bpm[id])+" "+UNIT)};
+ $$("#view [data-bd],#view [data-pd]").forEach(b=>{const id=b.dataset.id,gp=+b.dataset.pd||0,d=+b.dataset.bd*BSTEP;let tm=0,k=0;
+  const step=()=>{if(gp){S.pg[id]=Math.max(1,Math.min(999,pgOf(id)+gp));$$('[data-g="'+id+'"]').forEach(x=>x.textContent="pg. "+pgOf(id));return}S.bpm[id]=Math.max(20,Math.min(300,curBpm(id)+d));$$('[data-b="'+id+'"]').forEach(x=>x.textContent=f1(S.bpm[id])+" "+UNIT)};
   const rep=()=>{if(!b.isConnected){stop();return}step();k++;tm=setTimeout(rep,k<30?80:45)},stop=()=>{if(!tm)return;clearTimeout(tm);tm=0;if(k)save()};
   b.addEventListener("pointerdown",e=>{if(e.button)return;stop();k=0;tm=setTimeout(rep,400);try{b.setPointerCapture(e.pointerId)}catch(_){}});
   for(const t of["pointerup","pointercancel","lostpointercapture"])b.addEventListener(t,stop);
@@ -1049,10 +1155,11 @@ function statsHtml(){const it=S.log.map(l=>({d:l.d,m:mnOf(l),a:(exOf(l.ex)||{}).
  const m0=monday(iso(now)),wk=[];for(let i=11;i>=0;i--)wk.push(addD(m0,-7*i));
  const wv=wk.map(k=>new Set(it.filter(l=>monday(l.d)==k).map(l=>l.d)).size),f=wv.findIndex(v=>v>0),pr=f<0?[]:wv.slice(f,-1);
  return h+`<section class="stc"><p class="mut cap" style="text-align:left;margin:0 0 6px">Totali di tutto il diario</p><div class="tiles">${[[UM?"minuti":"ore",hh1(tot)],["giorni",new Set(it.map(l=>l.d)).size],["esercizi",it.length]].map(([l,v])=>`<div class="tile"><b>${v}</b><span>${l}</span></div>`).join("")}</div><p class="mut cap" style="text-align:left;margin-top:12px">Giorni di studio a settimana (ultime 12)</p>${barsW(wv,wk.map(k=>k.slice(8)+"/"+k.slice(5,7)),pr.length?pr.reduce((a,b)=>a+b,0)/pr.length:null)}</section>`}
-const BKB=`<div class="top" style="margin:0 0 14px"><button id="ex">Esporta backup</button><label class="btn">Importa backup<input type="file" id="im" accept=".json,.txt" hidden></label></div>`;
-function bindBk(){$("#ex").onclick=doExport;$("#im").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>importPop(r.result);r.readAsText(f);e.target.value=""}}
+/* in fondo al Profilo ci sono sempre; in cima al Diario solo con il backup online spento */
+const bkBt=()=>`<div class="top" style="margin:0 0 14px">${ckOk()&&ckOn()?'<button data-ck="code">Codice backup</button><button data-ck="rec">Recupera backup</button>':'<button id="ex">Esporta backup</button><label class="btn">Importa backup<input type="file" id="im" accept=".json,.txt" hidden></label>'}${undoInfo()?'<button id="undo">Annulla ultima importazione</button>':""}</div>`,BKB=()=>ckOk()&&ckOn()?"":bkBt();
+function bindBk(){if($("#undo"))$("#undo").onclick=undoImp;if(!$("#ex"))return;$("#ex").onclick=doExport;$("#im").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>importPop(r.result);r.readAsText(f);e.target.value=""}}
 function diarioPage(){const add='<div class="top" style="margin:14px 0 18px"><button id="past">Aggiungi log passato</button></div>';let h="";
- if(!S.log.length)return BKB+'<p class="sub">Nessun log ancora: registrali scorrendo un esercizio in Routine, oppure con il pulsante qui sotto.</p>'+add;
+ if(!S.log.length)return BKB()+'<p class="sub">Nessun log ancora: registrali scorrendo un esercizio in Routine, oppure con il pulsante qui sotto.</p>'+add;
  const sorted=S.log.slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:b.ts-a.ts),by={};sorted.forEach(l=>(by[l.d]=by[l.d]||[]).push(l));
  h+='<section class="card dl">';
  const ds=Object.keys(by).sort().reverse();
@@ -1061,7 +1168,7 @@ function diarioPage(){const add='<div class="top" style="margin:14px 0 18px"><bu
   for(const l of by[d]){const e=exOf(l.ex)||{n:l.ex,a:""};
    h+=`<div class="dr"><div class="dbar" style="background:${CAT[e.a]||"#777"}"></div><div class="dm"><b>${esc(e.n)}</b>${l.ok===0?'<small class="rf">da rifare</small>':""}</div><em>${bT(l)}</em><button class="xd" data-del="${l.id}" aria-label="Elimina">×</button></div>`}}
  if(ds.length>rec.length)h+=`<p style="text-align:center;margin:12px 0 8px"><button class="small" id="dall">${allD?"Mostra meno":"Mostra tutti"}</button></p>`;
- return BKB+'<div class="two"><div>'+h+"</section>"+add+"</div><div>"+statsHtml()+"</div></div>"}
+ return BKB()+'<div class="two"><div>'+h+"</section>"+add+"</div><div>"+statsHtml()+"</div></div>"}
 function bindDiario(){bindBk();if($("#dall"))$("#dall").onclick=()=>{allD=!allD;const y=scrollY;go("diario");scrollTo(0,allD?y:0)};
  if($("#past"))$("#past").onclick=pastPop;
  $$("#view [data-del]").forEach(b=>b.onclick=()=>{const l=S.log.find(x=>x.id==b.dataset.del);if(!l)return;const e=exOf(l.ex)||{n:l.ex};
@@ -1078,17 +1185,16 @@ const PADT=e=>e.p?'<i class="pdt">pad</i>':"";
 let FOLD={};/* card del Profilo aperte: ogni volta che si entra, gli esercizi si' e gli obiettivi no */
 const foldH=(k,t)=>`<button class="fold" data-fold="${k}" aria-expanded="${!!FOLD[k]}"><span>${t}</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="fbd" data-fb="${k}"${FOLD[k]?"":" hidden"}>`;
 function stdp(){const P=S.prof,H2='<h2 class="h2" style="font-size:19px!important;margin:10px 0 4px">';
- let h=`<div class="two"><div><section class="card">${H2}Tempo disponibile<button class="thb" id="thm" aria-label="Cambia tema dei colori"><svg width="32" height="31" viewBox="-14 -14 433 415" fill="currentColor" stroke="currentColor" stroke-width="26" stroke-linejoin="round"><path d="M314.78,18c1.53,0,2.89,1.5,2.33,3.21l-25.01,76.97c-10.37,31.9.99,66.85,28.13,86.57l65.48,47.57c1.92,1.39.93,4.42-1.44,4.42h-80.94c-33.54,0-63.27,21.6-73.64,53.5l-25.01,76.97c-.37,1.13-1.35,1.69-2.33,1.69s-1.96-.56-2.33-1.69l-25.01-76.97c-10.37-31.9-40.1-53.5-73.64-53.5H20.45c-2.37,0-3.35-3.03-1.44-4.42l65.48-47.57c27.14-19.72,38.49-54.67,28.13-86.57l-25.01-76.97c-.56-1.72.81-3.21,2.33-3.21.48,0,.97.15,1.43.48l65.48,47.57c13.57,9.86,29.54,14.79,45.51,14.79s31.94-4.93,45.51-14.79l65.48-47.57c.46-.33.95-.48,1.43-.48M314.78,0c-4.33,0-8.48,1.35-12.01,3.92l-65.48,47.57c-10.22,7.43-22.3,11.35-34.93,11.35s-24.71-3.92-34.93-11.35L101.96,3.92c-3.53-2.56-7.68-3.92-12.01-3.92-6.53,0-12.72,3.16-16.57,8.46-3.82,5.26-4.9,12.11-2.89,18.32l25.01,76.98c7.98,24.56-.7,51.26-21.59,66.44L8.44,217.77c-7.19,5.22-10.17,14.41-7.43,22.86,2.75,8.45,10.56,14.13,19.45,14.13h80.94c25.83,0,48.54,16.5,56.52,41.06l25.01,76.97c2.75,8.45,10.56,14.13,19.45,14.13s16.7-5.68,19.44-14.13l25.01-76.97c7.98-24.56,30.69-41.06,56.52-41.06h80.94c8.89,0,16.7-5.68,19.45-14.13,2.75-8.45-.24-17.64-7.43-22.86l-65.48-47.57c-20.89-15.18-29.57-41.88-21.59-66.44l25.01-76.97c2.02-6.21.94-13.06-2.89-18.32-3.85-5.3-10.04-8.46-16.57-8.46h0Z"/></svg></button></h2>
- <div class="frow"><span>Minuti al giorno<small>Multipli di 2. Il piano riempie ogni giorno di studio questi minuti.</small></span><span class="stp"><button id="mm" aria-label="Meno">−</button><b id="mv">${P.min}</b><button id="mp" aria-label="Più">+</button></span></div></section>
- <section class="card">${H2}Giorni di studio</h2><p class="sub" style="margin:0 0 10px">Gli esercizi vengono inseriti solo nei giorni selezionati; gli altri sono giorni di riposo.</p><div class="dpl">${["Lun","Mar","Mer","Gio","Ven","Sab","Dom"].map((n,i)=>`<button class="pill${P.days.includes(i)?" on":""}" data-day="${i}" aria-pressed="${P.days.includes(i)}">${n}</button>`).join("")}</div></section>
+ let h=`<div class="two"><div><section class="card tmc"><button class="thb" id="thm" aria-label="Cambia tema dei colori"><svg width="32" height="31" viewBox="-14 -14 433 415" fill="currentColor" stroke="currentColor" stroke-width="26" stroke-linejoin="round"><path d="M314.78,18c1.53,0,2.89,1.5,2.33,3.21l-25.01,76.97c-10.37,31.9.99,66.85,28.13,86.57l65.48,47.57c1.92,1.39.93,4.42-1.44,4.42h-80.94c-33.54,0-63.27,21.6-73.64,53.5l-25.01,76.97c-.37,1.13-1.35,1.69-2.33,1.69s-1.96-.56-2.33-1.69l-25.01-76.97c-10.37-31.9-40.1-53.5-73.64-53.5H20.45c-2.37,0-3.35-3.03-1.44-4.42l65.48-47.57c27.14-19.72,38.49-54.67,28.13-86.57l-25.01-76.97c-.56-1.72.81-3.21,2.33-3.21.48,0,.97.15,1.43.48l65.48,47.57c13.57,9.86,29.54,14.79,45.51,14.79s31.94-4.93,45.51-14.79l65.48-47.57c.46-.33.95-.48,1.43-.48M314.78,0c-4.33,0-8.48,1.35-12.01,3.92l-65.48,47.57c-10.22,7.43-22.3,11.35-34.93,11.35s-24.71-3.92-34.93-11.35L101.96,3.92c-3.53-2.56-7.68-3.92-12.01-3.92-6.53,0-12.72,3.16-16.57,8.46-3.82,5.26-4.9,12.11-2.89,18.32l25.01,76.98c7.98,24.56-.7,51.26-21.59,66.44L8.44,217.77c-7.19,5.22-10.17,14.41-7.43,22.86,2.75,8.45,10.56,14.13,19.45,14.13h80.94c25.83,0,48.54,16.5,56.52,41.06l25.01,76.97c2.75,8.45,10.56,14.13,19.45,14.13s16.7-5.68,19.44-14.13l25.01-76.97c7.98-24.56,30.69-41.06,56.52-41.06h80.94c8.89,0,16.7-5.68,19.45-14.13,2.75-8.45-.24-17.64-7.43-22.86l-65.48-47.57c-20.89-15.18-29.57-41.88-21.59-66.44l25.01-76.97c2.02-6.21.94-13.06-2.89-18.32-3.85-5.3-10.04-8.46-16.57-8.46h0Z"/></svg></button>${ckRow()}${H2}Tempo di studio</h2>
+ <div class="frow"><span>Minuti al giorno<small>Multipli di 5. Il piano riempie ogni giorno di studio questi minuti.</small></span><span class="stp"><button id="mm" aria-label="Meno">−</button><b id="mv">${P.min}</b><button id="mp" aria-label="Più">+</button></span></div><div class="frow gst"><span>Giorni di studio</span></div><div class="dpl">${["Lun","Mar","Mer","Gio","Ven","Sab","Dom"].map((n,i)=>`<button class="pill${P.days.includes(i)?" on":""}" data-day="${i}" aria-pressed="${P.days.includes(i)}">${n}</button>`).join("")}</div></section>
  <section class="card">${foldH("es","Esercizi che faccio")}<p class="sub" style="margin:0 0 6px">Spunta quelli da includere nel piano. Le aree con <b>priorità</b> ci sono in tutti i giorni di studio; le altre a turno, almeno una al giorno.</p>`;
  for(const [k,n] of AREAS){h+=`<div class="arh" style="color:${CAT[k]}"><span class="rtw"><b>${esc(n)}</b><small class="rot" data-rot="${k}"></small></span><label>priorità<span class="sw"><input type="checkbox" data-pri="${k}"${prio(k)?" checked":""} aria-label="Priorità ${esc(n)}"><i></i></span></label></div>`;
   for(const e of EX.filter(x=>x.a==k))h+=`<label class="frow exr"><span>${esc(e.n)}${PADT(e)}</span><span class="sw"><input type="checkbox" data-on="${e.id}"${isOn(e.id)?" checked":""}><i></i></span></label>`}
  h+=`</div></section></div><div><section class="card">${foldH("ob","Obiettivi, partenza e durata")}
  <p class="sub" style="margin:0 0 6px">Partenza: valore da cui parte la barra. Obiettivo: valore da raggiungere (in ${UNIT}). Avanzamento = (ultimo log − partenza) ÷ (obiettivo − partenza). Di default da <span data-d="b">${f1(P.b)}</span> a <span data-d="g">${f1(P.g)}</span>; il campo vuoto usa il valore predefinito. Durata in minuti.</p>
- <div class="frow"><span>Predefiniti per tutti</span><span style="display:flex;gap:8px"><input class="pin3" inputmode="decimal" id="db" value="${P.b}" aria-label="Partenza predefinita"><input class="pin3" inputmode="decimal" id="dg" value="${P.g}" aria-label="Obiettivo predefinito"><span style="width:62px"></span></span></div>
+ <div class="frow"><span>Predefiniti per tutti</span><span style="display:flex;gap:8px"><input class="pin3" inputmode="decimal" id="db" value="${P.b}" aria-label="Partenza predefinita"><input class="pin3" inputmode="decimal" id="dg" value="${P.g}" aria-label="Obiettivo predefinito"><input class="pin3" inputmode="numeric" id="dm" value="${dMin()}" aria-label="Durata predefinita in minuti"></span></div>
  <div class="hd3"><span>partenza</span><span>obiettivo</span><span>min</span></div>`;
- for(const [k,n] of AREAS){h+=`<div class="arh" data-ga="${k}" style="color:${CAT[k]}"><b>${esc(n)}</b></div>`;for(const e of EX.filter(x=>x.a==k))h+=`<div class="frow gor" data-gr="${e.id}"><span>${esc(e.n)}</span><span style="display:flex;gap:8px">${e.f?`<span class="fxn">${e.tm?"a tempo":e.f+" "+UNIT+" fissi"}</span>`:`<input class="pin3" inputmode="decimal" data-bs="${e.id}" placeholder="${f1(P.b)}" value="${S.base[e.id]??""}" aria-label="Partenza ${esc(e.n)}"><input class="pin3" inputmode="decimal" data-gl="${e.id}" placeholder="${f1(P.g)}" value="${S.goal[e.id]??""}" aria-label="Obiettivo ${esc(e.n)}">`}<input class="pin3" inputmode="numeric" data-du="${e.id}" value="${dur(e.id)}" aria-label="Durata ${esc(e.n)}"></span></div>`}
+ for(const [k,n] of AREAS){h+=`<div class="arh" data-ga="${k}" style="color:${CAT[k]}"><b>${esc(n)}</b></div>`;for(const e of EX.filter(x=>x.a==k))h+=`<div class="frow gor" data-gr="${e.id}"><span>${esc(e.n)}</span><span style="display:flex;gap:8px">${e.f||e.bk?`<span class="fxn">${e.bk?"a mano":e.tm?"a tempo":e.f+" "+UNIT+" fissi"}</span>`:`<input class="pin3" inputmode="decimal" data-bs="${e.id}" placeholder="${f1(P.b)}" value="${S.base[e.id]??""}" aria-label="Partenza ${esc(e.n)}"><input class="pin3" inputmode="decimal" data-gl="${e.id}" placeholder="${f1(P.g)}" value="${S.goal[e.id]??""}" aria-label="Obiettivo ${esc(e.n)}">`}<input class="pin3" inputmode="numeric" data-du="${e.id}" value="${dur(e.id)}" aria-label="Durata ${esc(e.n)}"></span></div>`}
  h+=`</div></section><section class="card">${H2}Suono del metronomo</h2><p class="sub" style="margin:0 0 4px">Tocca per sceglierlo; senti l’anteprima.</p>`;
  SOUNDS.forEach((n,i)=>{h+=`<div class="frow snd" data-snd="${i}"><span class="rd${(P.snd||0)==i?" on":""}"></span><span style="flex:1">${n}</span><button class="small" data-try aria-label="Ascolta ${n}">▶</button></div>`});
  h+=`</section><section class="card">${H2}Suono della clave</h2>`;
@@ -1097,8 +1203,7 @@ function stdp(){const P=S.prof,H2='<h2 class="h2" style="font-size:19px!importan
  <div class="frow" id="lgr"><button class="small" id="lgt">Prova</button><i id="lgd"></i><span class="stp"><button id="lgm" aria-label="Meno">−</button><b id="lgv"></b><button id="lgp" aria-label="Più">+</button></span></div>`;
  h+=`</section>
  <section class="card" style="background:var(--bg)">
- <div class="top" style="margin-top:8px"><button id="ex">Esporta backup</button><label class="btn">Importa backup<input type="file" id="im" accept=".json,.txt" hidden></label></div>
- <p class="note" style="margin-top:0">I dati sono salvati in questo browser: esporta un backup ogni tanto (file .json) per non perderli.${S.lastBackup?" Ultimo backup: "+dfmt(S.lastBackup)+".":""}</p></section></div></div>`;
+ <div style="margin-top:8px">${bkBt()}</div>${ckOk()&&ckOn()?"":`<p class="note" style="margin-top:0">I dati sono salvati in questo browser: esporta un backup ogni tanto (file .json) per non perderli.${S.lastBackup?" Ultimo backup: "+dfmt(S.lastBackup)+".":""}</p>`}</section></div></div><div class="foot"><p>Progettato per i compagni di pad da MG Posani – <a href="https://www.mgposani.it/" target="_blank" rel="noopener">mgposani.it</a></p><p>L’app è gratuita. Se ti è utile, puoi <a href="https://ko-fi.com/mgposani" target="_blank" rel="noopener">offrire un caffè</a>.</p></div>`;
  return h}
 /* prova del ritardo: stesso lettore del metronomo, cosi' il ritardo misurato e' quello vero */
 let lagT=null;
@@ -1110,8 +1215,8 @@ function bindStd(){
  const lg=d=>{S.prof.lag=Math.max(0,Math.min(600,(S.prof.lag||0)+d));save();$("#lgv").textContent=S.prof.lag+" ms"};lg(0);$("#lgm").onclick=()=>lg(-10);$("#lgp").onclick=()=>lg(10);$("#lgt").onclick=lagGo;
  const lo=()=>{$("#lgr").classList.toggle("no",!!S.prof.lagOff);$("#lgr").inert=!!S.prof.lagOff};lo();$("#lgo").onchange=e=>{S.prof.lagOff=e.target.checked?0:1;save();lagStop();lo()};
  rotUp();$("#thm").onclick=()=>{do S.prof.gl=((+S.prof.gl||0)+1)%TEMI.length;while(!TEMI[S.prof.gl]);save();applyTheme();const y=scrollY;go("std");scrollTo(0,y);try{const v=$("#thm svg");if(v&&v.animate)v.animate([{transform:"rotate(-72deg) scale(.9)"},{transform:"rotate(5deg) scale(1.05)",offset:.7},{transform:"rotate(0) scale(1)"}],{duration:450,easing:"ease-out"})}catch(e){}};
- const mv=d=>{S.prof.min=Math.max(2,Math.min(240,S.prof.min+d));$("#mv").textContent=S.prof.min;save()};
- $("#mm").onclick=()=>mv(-2);$("#mp").onclick=()=>mv(2);
+ const mv=d=>{const m=S.prof.min;S.prof.min=Math.max(5,Math.min(240,d>0?Math.floor(m/5)*5+5:Math.ceil(m/5)*5-5));$("#mv").textContent=S.prof.min;save()};
+ $("#mm").onclick=()=>mv(-1);$("#mp").onclick=()=>mv(1);
  $$("[data-day]").forEach(b=>b.onclick=()=>{const i=+b.dataset.day,D=S.prof.days;if(D.includes(i)){if(D.length<2)return;S.prof.days=D.filter(x=>x!=i)}else S.prof.days=D.concat(i).sort();b.classList.toggle("on",S.prof.days.includes(i));b.setAttribute("aria-pressed",S.prof.days.includes(i));save()});
  $$("[data-pri]").forEach(c=>c.onchange=()=>{S.nopri=S.nopri||{};if(c.checked)delete S.nopri[c.dataset.pri];else S.nopri[c.dataset.pri]=1;save()});
  /* obiettivi, partenza e durata: solo gli esercizi attivi, e le aree che ne hanno */
@@ -1119,10 +1224,11 @@ function bindStd(){
  $$("[data-on]").forEach(c=>c.onchange=()=>{if(c.checked)delete S.off[c.dataset.on];else{S.off[c.dataset.on]=1;dropOff(c.dataset.on)}save();vis()});
  /* i predefiniti compaiono subito nei campi vuoti degli esercizi, mentre si scrive */
  const dflt=(el,key)=>{el.oninput=()=>{const n=num(el.value);if(n===null||n<0)return;S.prof[key]=n;save();const t=f1(n);$$(key=="b"?"[data-bs]":"input[data-gl]").forEach(x=>x.placeholder=t);$$(`[data-d="${key}"]`).forEach(x=>x.textContent=t)};el.onchange=()=>{const n=num(el.value);if(n===null||n<0)el.value=S.prof[key]}};
+ {const el=$("#dm");el.oninput=()=>{const n=num(el.value);if(n===null||n<1||n>60||n%1)return;S.prof.dm=n;save();$$("[data-du]").forEach(x=>x.value=dur(x.dataset.du))};el.onchange=()=>el.value=dMin()}
  dflt($("#db"),"b");dflt($("#dg"),"g");
  const per=(sel,attr,store)=>$$(sel).forEach(el=>el.onchange=()=>{const id=el.dataset[attr],v=el.value.trim();if(v==="")delete S[store][id];else{const n=num(v);if(n===null||n<0){el.value=S[store][id]??"";return}S[store][id]=n}save()});
  per("[data-bs]","bs","base");per("input[data-gl]","gl","goal");
- $$("[data-du]").forEach(el=>el.onchange=()=>{const id=el.dataset.du,n=Math.round(num(el.value)||0);if(n<1||n>60){el.value=dur(id);return}if(n==dDur(id))delete S.dur[id];else S.dur[id]=n;el.value=n;save()});
+ $$("[data-du]").forEach(el=>el.onchange=()=>{const id=el.dataset.du,n=Math.round(num(el.value)||0);if(!el.value.trim()){delete S.dur[id];save()}if(n<1||n>60){el.value=dur(id);return}if(n==dDur(id))delete S.dur[id];else S.dur[id]=n;el.value=n;save()});
  $$("[data-snd]").forEach(r=>r.onclick=e=>{const i=+r.dataset.snd;if(e.target.closest("[data-try]")){sndPrev(i);return}S.prof.snd=i;save();$$("[data-snd] .rd").forEach((x,k)=>x.classList.toggle("on",k==i));sndPrev(i)});
  $$("[data-csnd]").forEach(r=>r.onclick=e=>{const i=+r.dataset.csnd;if(!e.target.closest("[data-try]")){S.prof.csn=i;save();$$("[data-csnd] .rd").forEach((x,k)=>x.classList.toggle("on",k==i))}clvPrev(i)});
  bindBk()}
@@ -1130,10 +1236,15 @@ async function share(txt,name,type){
  if(navigator.share&&navigator.canShare&&matchMedia("(pointer:coarse)").matches){const f=new File([txt],name,{type});if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return true}catch(e){if(e.name=="AbortError")return false}}}
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();return true}
 async function doExport(){const day=iso(new Date());if(await share(JSON.stringify(Object.assign({},S,{lastBackup:day,appV:APPV}),null,1),"rythmax-backup-"+day+".json","application/json")){S.lastBackup=day;save();go(page)}}
-function importPop(txt){let p;try{p=JSON.parse(txt)}catch(e){}
- if(!p||!Array.isArray(p.log)){popup('<h3 style="margin:0 0 10px;font-size:20px">Backup non importato</h3><p>Il file non sembra un backup di RythMax. I tuoi dati attuali non sono stati toccati.</p>');return}
- popup(`<h3 style="margin:0 0 10px;font-size:20px">Importare questo backup?</h3><p>Nel file: ${p.log.length} log${p.lastBackup?", salvato il "+dfmt(p.lastBackup):""}. Ora nell’app: ${S.log.length} log. Importando, i dati attuali vengono sostituiti; ne tengo una copia di sicurezza nel browser.</p><button class="pb" id="impok">Importa</button>`);
- $("#impok").onclick=()=>{try{localStorage.setItem(KEY+"-prev",JSON.stringify(S))}catch(e){}S=norm(p);S.plans={};S.plansP={};fix4();fix5();freeFix();save();closePop(true);go(page)}}
+/* cb: la copia arriva da online (cb.c = codice, cb.w = quando e' stata fatta) */
+function importPop(txt,cb){let p;try{p=JSON.parse(txt)}catch(e){}const no=t=>popup(ckH("Backup non importato")+`<p>${t} I tuoi dati attuali non sono stati toccati.</p>`);
+ if(obj(p)&&(p.v||0)>DATA_V)return no("Il backup viene da una versione più recente dell’app: aggiorna l’app prima di importarlo.");
+ if(!chkBk(p))return no("Il file non sembra un backup di RythMax.");
+ popup(ckH(cb?"Recuperare questa copia?":"Importare questo backup?")+`<p>${cb?"Nella copia":"Nel file"}: ${nLog(p)}${cb?", copia del "+cb.w:p.lastBackup?", salvato il "+dfmt(p.lastBackup):""}. Ora nell’app: ${nLog(S)}. ${cb?"Recuperandola":"Importando"}, i dati attuali vengono sostituiti; puoi annullare in fondo al Profilo.</p><button class="pb" id="impok">${cb?"Recupera":"Importa"}</button>`);
+ $("#impok").onclick=()=>{mkUndo(cb?cb.c:0,cb&&!ckOn()?1:0);const n=norm(p);if(cb)S=syKeep(n);else{S=n;delete S.appV;S.plans={};S.plansP={}}fix4();fix5();freeFix();save();closePop(true);if(cb)cb();endUndo();go(page)}}
+function undoImp(){const u=undoInfo();if(!u)return go(page);
+ popup(ckH("Annullare l’importazione?")+`<p>Ripristino i dati che avevi prima del ${ckWhen(u.t)} (${nLog(u.s)}). I dati attuali vengono sostituiti.${ckOn()?u.nw?" Il backup online si spegne, le copie online restano.":" Anche la copia online di oggi verrà aggiornata con questi dati.":""}</p><button class="pb" id="undook">Ripristina</button>`);
+ $("#undook").onclick=()=>{if(u.nw&&ckOn()&&CK.c===u.on){clearTimeout(ckTm);CK=null;ckErr="";ckPut()}S=norm(u.s);try{localStorage.removeItem(UNDO)}catch(e){}save();closePop(true);go(page)}}
 /* ---- timer ---- */
 let ac=null,tmr=null,noiseBuf=null;
 /* acc: accenti secondari. Nei tempi dispari (5/4, 7/8) nessuno: suono acuto solo sul primo clic */
@@ -1416,8 +1527,8 @@ function killT(){if(!tmr)return;clearInterval(tmr.iv);cancelAnimationFrame(tmr.r
 const TCOL=AREAS.map(a=>a[0]).concat("pri");
 function timer(o){killT();if(!RS.on)try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}const M=METERS[o.meter||"4/4"]||METERS["4/4"],prep=o.prep===0?0:M.n,PB=o.pb||o.gv||1;let free=!(o.sec>0||o.nb>0);const nbs=x=>o.nb?Math.max(1,o.nb-x):0;/* nbs: battute che mancano dopo x gia' fatte */
  const ds=M.n<=4?44:M.n<=6?36:M.n<=8?30:22;
- const el=document.createElement("div");el.id="tm";el.className=prep?"prep":"work";if(o.ses)el.dataset.ses=1;if(o.tm)el.dataset.tm=1;if(o.sp||o.gv||o.ear)el.dataset.sp=1;if(o.gv)el.dataset.gv=1;if(o.fl)el.dataset.fl=1;if(o.nt)el.dataset.nt=1;
- el.innerHTML=`<button id="tx" aria-label="${o.ses?"Interrompi la sessione":"Chiudi"}">${o.ses?`<svg width="40" height="40" viewBox="0 0 40 40" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4L36 36M36 4L4 36"/></svg>`:"<i></i>"}</button><div${o.nt?' class="nt"':""}>${o.nt?"":`<div id="tset">${esc(o.title)}</div>`}${o.sp||o.gv||o.ear?"":`<div id="tops">${["gap","clv","tt"].map(k=>`<button data-op="${k}"></button>`).join("")}${o.nt?`<button id="tmt" aria-label="Tempo: ${o.meter}">${o.meter}</button><button id="tsb"></button>`:""}</div>`}</div><div id="tmid"><div id="tring"><svg viewBox="0 0 320 320" fill="none" stroke-width="20" aria-hidden="true"><circle id="tdisc" cx="160" cy="160" r="155" style="fill:var(--bg)"/><circle cx="160" cy="160" r="145" stroke="#000" stroke-opacity=".18"/></svg><i id="tfill"></i><svg id="tcap" viewBox="0 0 320 320" aria-hidden="true"><circle r="10" style="opacity:0"/><circle r="10" style="opacity:0"/></svg>${o.nt?'<svg id="tkn" viewBox="0 0 320 320" aria-hidden="true"></svg>':""}<div><div id="tph">${prep?"Pronti":""}</div><div id="tnum">${o.nt?"":prep?prep*PB:free?"0:00":mmss(o.nb?Math.ceil(o.nb*M.n*60/o.bpm):o.sec)}</div><div id="tbpm">${o.bpm&&!o.nt?`<span id="tbv">${f1(o.bpm)}</span> · ${o.meter||"4/4"}<span id="tsu">${o.tr&&!o.ear?"<br><small>batteria ↔ metronomo</small>":(o.sub||1)>1?"<br><small>"+SUBN[o.sub]+(o.x?", accento ogni "+o.x:"")+"</small>":""}</span>`:""}</div></div></div>${o.gv&&!o.seq?`<div id="tsw"><div id="tsp"></div><button id="gst" aria-pressed="false" hidden><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2.8l2.85 5.95 6.5.85-4.78 4.5 1.2 6.45L12 17.4l-5.77 3.15 1.2-6.45L2.65 9.6l6.5-.85z"/></svg></button></div>`:o.sp||o.seq||o.ear?'<div id="tsp"></div>':""}${o.bpm?`<div id="tdots"${M.n==12?' style="max-width:210px"':""}>${Array.from({length:M.n},()=>`<i style="--d:${ds}px"></i>`).join("")}</div>`:""}<div id="tinfo"></div></div><div id="tbot"><label id="tvol"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><input type="range" min="0" max="100" value="${Math.round((S.prof.vol??1)*100)}" aria-label="Volume"></label>${o.nt?`<button class="tst" data-st="-1" aria-label="Meno BPM"><svg width="34" height="34" viewBox="0 0 26 26" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 13h18"/></svg></button>`:""}<button id="tplay" aria-label="Pausa">${IPAUSE}</button>${o.nt?`<button class="tst" data-st="1" aria-label="Più BPM"><svg width="34" height="34" viewBox="0 0 26 26" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 13h18M13 4v18"/></svg></button>`:""}${o.nt?`<div id="tex">${o.bs?`<button id="trn" aria-label="Nuova melodia a caso"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7L20 8.6"/><path d="M20 3.6v5h-5"/></svg></button>`:""}<button id="tgrv"${o.gv||o.bs?' class="on"':""}>${o.gv?FXT.gv[0]:o.bs?FXT.bs[0]:"Extra"}</button></div>`:o.gv||o.bs?`<button id="tgrv" class="on" aria-pressed="true">${o.seq?o.seq.lab||"Accenti":o.gv?"Groove":"Melodia"}</button>`:""}<div id="tcl" hidden><button data-ok="1">Pulito</button><button data-ok="0">Da rifare</button></div></div>`;
+ const el=document.createElement("div");el.id="tm";el.className=prep?"prep":"work";if(o.ses)el.dataset.ses=1;if(o.tm)el.dataset.tm=1;if(o.sp||o.gv||o.ear)el.dataset.sp=1;if(o.gv)el.dataset.gv=1;if(o.fl)el.dataset.fl=1;if(o.lb)el.dataset.lb=1;if(o.nt)el.dataset.nt=1;
+ el.innerHTML=`<button id="tx" aria-label="${o.ses?"Interrompi la sessione":"Chiudi"}">${o.ses?`<svg width="40" height="40" viewBox="0 0 40 40" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4L36 36M36 4L4 36"/></svg>`:"<i></i>"}</button><div${o.nt?' class="nt"':""}>${o.nt?"":`<div id="tset">${esc(o.title)}</div>`}${o.sp||o.gv||o.ear?"":`<div id="tops">${["gap","clv","tt"].map(k=>`<button data-op="${k}"></button>`).join("")}${o.nt?`<button id="tmt" aria-label="Tempo: ${o.meter}">${o.meter}</button><button id="tsb"></button>`:""}</div>`}</div><div id="tmid"><div id="tring"><svg viewBox="0 0 320 320" fill="none" stroke-width="20" aria-hidden="true"><circle id="tdisc" cx="160" cy="160" r="155" style="fill:var(--bg)"/><circle cx="160" cy="160" r="145" stroke="#000" stroke-opacity=".18"/></svg><i id="tfill"></i><svg id="tcap" viewBox="0 0 320 320" aria-hidden="true"><circle r="10" style="opacity:0"/><circle r="10" style="opacity:0"/></svg>${o.nt?'<svg id="tkn" viewBox="0 0 320 320" aria-hidden="true"></svg>':""}<div><div id="tph">${prep?"Pronti":""}</div><div id="tnum">${o.nt?"":prep?prep*PB:free?"0:00":mmss(o.nb?Math.ceil(o.nb*M.n*60/o.bpm):o.sec)}</div><div id="tbpm">${o.bpm&&!o.nt?`<span id="tbv">${f1(o.bpm)}</span> · ${o.meter||"4/4"}<span id="tsu">${o.tr&&!o.ear?"<br><small>batteria ↔ metronomo</small>":(o.sub||1)>1?"<br><small>"+SUBN[o.sub]+(o.x?", accento ogni "+o.x:"")+"</small>":""}</span>`:""}</div></div></div>${o.lb?'<div id="tlb"><b></b><span></span></div>':""}${o.gv&&!o.seq?`<div id="tsw"><div id="tsp"></div><button id="gst" aria-pressed="false" hidden><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2.8l2.85 5.95 6.5.85-4.78 4.5 1.2 6.45L12 17.4l-5.77 3.15 1.2-6.45L2.65 9.6l6.5-.85z"/></svg></button></div>`:o.sp||o.seq||o.ear?'<div id="tsp"></div>':""}${o.bpm?`<div id="tdots"${M.n==12?' style="max-width:210px"':""}>${Array.from({length:M.n},()=>`<i style="--d:${ds}px"></i>`).join("")}</div>`:""}<div id="tinfo"></div></div><div id="tbot"><label id="tvol"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><input type="range" min="0" max="100" value="${Math.round((S.prof.vol??1)*100)}" aria-label="Volume"></label>${o.nt?`<button class="tst" data-st="-1" aria-label="Meno BPM"><svg width="34" height="34" viewBox="0 0 26 26" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 13h18"/></svg></button>`:""}<button id="tplay" aria-label="Pausa">${IPAUSE}</button>${o.nt?`<button class="tst" data-st="1" aria-label="Più BPM"><svg width="34" height="34" viewBox="0 0 26 26" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 13h18M13 4v18"/></svg></button>`:""}${o.nt?`<div id="tex">${o.bs?`<button id="trn" aria-label="Nuova melodia a caso"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7L20 8.6"/><path d="M20 3.6v5h-5"/></svg></button>`:""}<button id="tgrv"${o.gv||o.bs?' class="on"':""}>${o.gv?FXT.gv[0]:o.bs?FXT.bs[0]:"Extra"}</button></div>`:o.gv||o.bs?`<button id="tgrv" class="on" aria-pressed="true">${o.seq?o.seq.lab||"Accenti":o.gv?"Groove":"Melodia"}</button>`:""}<div id="tcl" hidden><button data-ok="1">Pulito</button><button data-ok="0">Da rifare</button></div></div>`;
  document.body.appendChild(el);
  let col=o.col;if(!col){const c=TCOL.filter(x=>x!=S.tc&&!(S.prof.gl>1&&x=="pri"));col=c[Math.floor(Math.random()*c.length)];S.tc=col;save()}el.style.background="var(--"+col+")";if(o.bpm)el.style.setProperty("--hop",(60/o.bpm*.55).toFixed(3)+"s");el.style.setProperty("--tc","var(--"+col+")");el.style.setProperty("--dc",SEC[col]);el.style.setProperty("--mc",o.tr||o.gv?"rgba(0,0,0,.3)":SEC[col]);
  const T=tmr={el,lock:null,pl:null,k:-1,iv:0,raf:0,phase:prep?"prep":"work",paused:false,go(){},stop(){}};if(!o.ready)lockT(T);
@@ -1454,8 +1565,11 @@ function timer(o){killT();if(!RS.on)try{if(navigator.audioSession)navigator.audi
  const at=t=>{const cy=c.loop?Math.floor((t+1e-3)/c.len):0,x=Math.max(0,(t-cy*c.len+1e-3)*SR);let a=0,z=c.bars.length-1;while(a<z){const m=(a+z+1)>>1;if(c.bars[m].s<=x)a=m;else z=m-1}const b=c.bars[a];return{b,t0:cy*c.len+b.s/SR,k:Math.min(M.n-1,Math.floor((x-b.s)/b.l*M.n)),id:cy*c.bars.length+a}};
  /* spartito: battuta contata da quando e' partito l'esercizio (sg.sp = battuta da cui si riparte) */
  const spB=w=>sg.sp+sg.B+w.id-(pre?1:0),spT=(w,t)=>{if(o.sp){const k=spB(w);const f=Math.max(0,(t-w.t0)/(w.b.l/SR)),on=t-pre>-.002;spDraw(q("#tsp"),o.sp,Math.max(sg.sp,k),f,on);/* riga finita proprio alla fine: vale la prossima */if(on&&o.spK)o.spK(k+(f>.95?1:0))}};
+ /* scritte sotto il cerchio. t: fissa (la pagina di un libro) · b: cambia ogni b battute (l2 ogni b2) · senza b: parti uguali della durata, sempre a inizio battuta */
+ const lbD=w=>{const L=o.lb,h=q("#tlb"),B=Math.max(0,sg.n+w.id-(pre?PB:0)),n=(L.l||[]).length,a=L.t||(L.b?L.l[Math.floor(B/L.b)%n]:L.l[Math.min(n-1,Math.floor((sg.e0+Math.max(0,w.t0-pre)+w.b.l/SR/2)/o.sec*n))]),z=L.l2?L.l2[Math.floor(B/L.b2)%L.l2.length]:"";
+  for(const [e,x] of[[h.firstChild,a],[h.lastChild,z]])if(e.textContent!=x){const f=e.textContent;e.textContent=x;e.classList.remove("nw");if(f){void e.offsetWidth;e.classList.add("nw")}}};
  /* tutto si ricava dalla posizione dell'audio: resta esatto anche al ritorno dal background */
- const tick=f=>{if(tmr!==T||T.phase=="end"||!c||(!live&&f!==true))return;if(RS.on&&!o.tm)RS.beat(live&&pl.live,at(pl.t()),pl,M.n);const raw=pl.t(),t=raw-lag,w=at(Math.max(0,t)),e=pre?t-pre:Math.max(0,t),E=sg.e0+e,k=w.id*M.n+w.k;spT(w,t);if(o.seq)(o.seq.draw||accDraw)(q("#tsp"),o.seq,w.b);if(o.ear)simDraw(q("#tsp"),o.ear,w.b);if(fs)fillDraw(q("#tsp"),fs,w.b);if(evo){const i=evo.ix(w.b.B-sg.off);if(i!=evI)evDraw(evo.get(w.b.B-sg.off),i);evPre(w,t)}
+ const tick=f=>{if(tmr!==T||T.phase=="end"||!c||(!live&&f!==true))return;if(RS.on&&!o.tm)RS.beat(live&&pl.live,at(pl.t()),pl,M.n);const raw=pl.t(),t=raw-lag,w=at(Math.max(0,t)),e=pre?t-pre:Math.max(0,t),E=sg.e0+e,k=w.id*M.n+w.k;spT(w,t);if(o.lb)lbD(w);if(o.seq)(o.seq.draw||accDraw)(q("#tsp"),o.seq,w.b);if(o.ear)simDraw(q("#tsp"),o.ear,w.b);if(fs)fillDraw(q("#tsp"),fs,w.b);if(evo){const i=evo.ix(w.b.B-sg.off);if(i!=evI)evDraw(evo.get(w.b.B-sg.off),i);evPre(w,t)}
   if(k!=T.k){T.k=k;beat(w.k);const D=q("#tdots").classList;D.toggle("imp",w.b.imp);D.toggle("mute",w.b.mute);if(T.bpm!=w.b.bpm){T.bpm=w.b.bpm;q("#tbv").textContent=f1(T.bpm);el.style.setProperty("--hop",(60/T.bpm*.55).toFixed(3)+"s")}}
   if(e<-.002){if(T.phase!="prep"){T.phase="prep";el.className="prep";q("#tph").textContent="Pronti"}setR(0);setN((PB+1-w.b.prep)*prep-w.k);return}
   if(T.phase!="work"){T.phase="work";el.className="work";q("#tph").textContent=""}
@@ -1551,7 +1665,7 @@ function timer(o){killT();if(!RS.on)try{if(navigator.audioSession)navigator.audi
    b.addEventListener("pointerdown",e=>{if(e.button)return;stop();k=0;tm=setTimeout(rep,400);try{b.setPointerCapture(e.pointerId)}catch(_){}});for(const t of["pointerup","pointercancel","lostpointercapture"])b.addEventListener(t,stop);b.addEventListener("contextmenu",e=>e.preventDefault());b.onclick=()=>{if(k){k=0;return}st()}})}
  /* con i BPM che cambiano: finito un pezzo da 10 minuti si passa al successivo */
  const next=()=>{sg.e0+=c.LN;sg.n+=c.bars.length-(pre?PB:0);sg.B=c.B;load(0,true)};
- const fine=()=>{if(o.nt){const lp=c.loop;if(lp){audio();const g=volG()+1e-3;bell(523,3,0,.6*g);bell(784,3,.05,.4*g)}T.toReady(!lp);try{T.lock&&T.lock.release()}catch(e){}return}drop();T.phase="end";clearInterval(T.iv);cancelAnimationFrame(T.raf);pls.forEach(p=>p!==pl&&p.kill(true));if(c.loop){pl.pause();audio();const g=volG()+1e-3;bell(523,3,0,.6*g);bell(784,3,.05,.4*g)}beat(-1);q("#tdots").classList.remove("imp","mute");if(q("#tops"))q("#tops").style.visibility="hidden";if(T.pop&&T.pop.isConnected)closePop(true);setR(1);el.className="end";requestAnimationFrame(()=>{if(el.scrollHeight>el.clientHeight)el.scrollTop=el.scrollHeight});q("#tph").textContent="Finito";setN("0:00");if(o.ses||(o.onOk&&!fixB(o.gid))){q("#tplay").hidden=q("#tvol").hidden=true;if(alt)q("#tgrv").hidden=true;q("#tcl").hidden=!!o.ses}else q("#tbot").style.visibility="hidden";try{T.lock&&T.lock.release()}catch(e){}
+ const fine=()=>{if(o.nt){const lp=c.loop;if(lp){audio();const g=volG()+1e-3;bell(523,3,0,.6*g);bell(784,3,.05,.4*g)}T.toReady(!lp);try{T.lock&&T.lock.release()}catch(e){}return}drop();T.phase="end";clearInterval(T.iv);cancelAnimationFrame(T.raf);pls.forEach(p=>p!==pl&&p.kill(true));if(c.loop){pl.pause();audio();const g=volG()+1e-3;bell(523,3,0,.6*g);bell(784,3,.05,.4*g)}beat(-1);q("#tdots").classList.remove("imp","mute");if(q("#tops"))q("#tops").style.visibility="hidden";if(T.pop&&T.pop.isConnected)closePop(true);setR(1);el.className="end";requestAnimationFrame(()=>{if(el.scrollHeight>el.clientHeight)el.scrollTop=el.scrollHeight});q("#tph").textContent="Finito";setN("0:00");if(o.ses||(o.onOk&&!noV(o.gid))){q("#tplay").hidden=q("#tvol").hidden=true;if(alt)q("#tgrv").hidden=true;q("#tcl").hidden=!!o.ses}else q("#tbot").style.visibility="hidden";try{T.lock&&T.lock.release()}catch(e){}
   if(o.onEnd){const m=o.onEnd();if(m)q("#tinfo").textContent=m}};
  const setOp=(k,v)=>{closePop();if(tmr!==T||T.phase=="end")return;op[k]=v;if(!o.nt&&k!="clv"){(S.xop=S.xop||{})[k]=v;save()}lab();if(!c)return;const w=at(pl.t());if(!w.b.prep||w.t0>0)sg.e0+=Math.max(0,w.t0-pre);sg.n+=Math.max(0,w.id-(pre?PB:0));sg.bpm=nbpm??w.b.bpm;sg.B=0;
   const go=()=>load(prep?1:0,!T.paused);if(op.clv&&!(DRMP&&DRMP.ok))drums().then(go);else go()};
@@ -1577,6 +1691,8 @@ function opPop(k,op,meter,set){const O=S.mop=Object.assign({on:2,off:2,inc:5,ev:
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&RS.on){RS.z=-35;RS.note("rientro");if(ac.state!="running")ac.resume()}if(!document.hidden&&tmr){if(tmr.phase!="end"&&!tmr.ready)lockT(tmr);tmr.tick&&tmr.tick()}});
 /* ---- avvio ---- */
 applyTheme();go(S.log.length?"allen":"home");
+if(CK&&S0&&S0.prof&&CK.u===ckU(S0)&&CK.u!==ckU()){CK.u=ckU();ckPut()}S0=null;/* gli adattamenti di una versione nuova non sono modifiche */
+ckBack();
 bellS();SOUNDS.forEach((_,k)=>clicks(k));drums();recs();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}/* chiede al browser di non cancellare dati e copia offline */
 try{if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
