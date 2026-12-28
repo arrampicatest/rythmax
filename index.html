@@ -251,7 +251,7 @@ nav{gap:8px;margin-bottom:18px}nav button:not(.round){font-size:17px;padding:12p
 </head>
 <body>
 <main>
-<header><div><h1>RythMax<small class="tag">Il Massimo del Ritmo</small><small class="ver">V 3.10</small></h1></div><button id="who">Profilo</button></header>
+<header><div><h1>RythMax<small class="tag">Il Massimo del Ritmo</small><small class="ver">V 3.11</small></h1></div><button id="who">Profilo</button></header>
 <nav id="nav"></nav>
 <div id="view"></div>
 </main>
@@ -341,7 +341,7 @@ const SPART={stick:{rep:20,righe:[
 const EXOLD=[{id:"gro3",a:"tim",n:"Groove su 1, AND, E, A",m:"4/4",s:1},{id:"imp2",a:"imp",n:"Improvvisazione",m:"4/4",s:1}];
 const EX=EX0.map(([id,a,n,o={}])=>({...o,id,a,n,m:o.m||"4/4",s:o.s||1}));
 const CAT={};
-const UNIT="BPM",BSTEP=1,KEY="batteriatest-v1",APPV="3.10",DATA_V=6;
+const UNIT="BPM",BSTEP=1,KEY="batteriatest-v1",APPV="3.11",DATA_V=6;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const num=x=>{x=String(x??"").trim().replace(",",".");if(x==="")return null;const n=+x;return isFinite(n)?n:null};
@@ -843,21 +843,20 @@ function simSet(bpm){const R=Math.random,P=p=>R()<p,pk=a=>a[Math.floor(R()*a.len
   dif=(a,b)=>a.filter(x=>!b.includes(x)).length+b.filter(x=>!a.includes(x)).length;
  /* comping: colpi sparsi tra rullante e cassa. fo = colpi fuori dagli ottavi: al centro della terzina o in sedicesimi */
  const cBar=k=>{const n=pk(k>1?[3,3,4,4]:[4,4,5,5]),of=sw?[1,4,7,10]:[1,3,5,7,9,11,13,15],lv=sw?[2,5,8,11]:[2,6,10,14],on=sw?[0,3,6,9]:[0,4,8,12],
-    m=sw?bpm>160?0:pk([0,1,1,2]):pk([1,2,2,3]),a=Math.min(4,n-m,pk([1,2,2])),A=[...shuf(of).slice(0,m),...shuf(lv).slice(0,a),...shuf(on).slice(0,n-m-a)],nk=Math.max(1,Math.round(A.length*(.35+R()*.25))),K=shuf(A).slice(0,nk);return{K,sn:A.filter(i=>!K.includes(i)),gh:[]}};
- /* groove: rullante quasi sempre su 2 e 4, a volte spostato, con qualche ghost note; cassa sincopata */
- const gBr=(k,A)=>{const x=bpm<=130?P(.85):P(.4),sn=A&&P(.65)?A.sn:pk(x?[[4,12],[4,12],[4,12],[4,11],[4,13],[4,10],[3,12],[4,12,15],[4,7,12],[4,9,12]]:[[4,12],[4,12],[4,10],[4,14],[6,12],[4,12,14]]),K=[],gh=[];
-   if(P(A?.6:.85))K.push(0);let n=pk(k>1?[2,3,3]:[3,3,4]),g=x&&bpm<=120&&P(.6)?pk(k>1?[1,1,2]:[1,2,2]):0;
+    m=sw?bpm>160?0:pk([0,1,1,2]):pk([1,2,2,3]),a=Math.min(4,n-m,pk([1,2,2])),A=[...shuf(of).slice(0,m),...shuf(lv).slice(0,a),...shuf(on).slice(0,n-m-a)],nk=Math.max(1,Math.round(A.length*(.35+R()*.25))),K=shuf(A).slice(0,nk);return{K,sn:A.filter(i=>!K.includes(i))}};
+ /* groove: rullante quasi sempre su 2 e 4, a volte spostato; cassa sincopata */
+ const gBr=(k,A)=>{const x=bpm<=130?P(.85):P(.4),sn=A&&P(.65)?A.sn:pk(x?[[4,12],[4,12],[4,12],[4,11],[4,13],[4,10],[3,12],[4,12,15],[4,7,12],[4,9,12]]:[[4,12],[4,12],[4,10],[4,14],[6,12],[4,12,14]]),K=[];
+   if(P(A?.6:.85))K.push(0);const n=pk(k>1?[2,3,3]:[3,3,4]);
    for(const i of shuf(x?[2,3,6,7,8,9,10,11,14,15,1,5,13]:[2,6,8,10,14]))if(K.length<n&&!sn.includes(i))K.push(i);
-   for(const i of shuf([1,3,5,7,9,11,13,15]))if(g&&!sn.includes(i)&&!K.includes(i)){gh.push(i);g--}
-   return{sn,K,gh}};
- const ok=(b,k)=>{const N=T*k,f=c=>b.flatMap((x,i)=>x[c].map(z=>z+i*T)),K=f("K"),S=f("sn"),G=f("gh"),M=S.concat(G),h=(A,i)=>A.includes((i+N)%N),
+   return{sn,K}};
+ const ok=(b,k)=>{const N=T*k,f=c=>b.flatMap((x,i)=>x[c].map(z=>z+i*T)),K=f("K"),M=f("sn"),h=(A,i)=>A.includes((i+N)%N),
     due=!cmp&&bpm<=KB;/* due casse attaccate solo nei groove e non troppo veloci */
-   if(!K.length||!S.length||K.some(i=>h(K,i+1)&&(!due||h(K,i+2)))||M.some(i=>h(M,i+1)&&(h(M,i+2)||!cmp&&bpm>90)))return false;
+   if(!K.length||!M.length||K.some(i=>h(K,i+1)&&(!due||h(K,i+2)))||M.some(i=>h(M,i+1)&&(h(M,i+2)||!cmp&&bpm>90)))return false;
    if(!sw&&bpm<=130&&!cmp&&K.concat(M).filter(i=>i%2).length<k&&P(.8))return false;/* quasi sempre almeno un sedicesimo in levare per battuta */
-   return k<2||dif(b[0].K,b[1].K)+dif(b[0].sn,b[1].sn)+dif(b[0].gh,b[1].gh)>=3};
+   return k<2||dif(b[0].K,b[1].K)+dif(b[0].sn,b[1].sn)>=3};
  const mk=old=>{const l=two.slice(-2),k=l.length==2&&l[0]==l[1]?3-l[0]:pk([1,2]);two.push(k);let b,key,n=0;
-  do{b=[cmp?cBar(k):gBr(k)];if(k>1)b.push(cmp?cBar(k):gBr(k,b[0]));key=b.flatMap((x,i)=>[...x.sn.map(z=>"s"+(z+i*T)),...x.gh.map(z=>"g"+(z+i*T)),...x.K.map(z=>"k"+(z+i*T))])}while(n++<9000&&(!ok(b,k)||old&&dif(key,old)<4));
-  const g=[],h=()=>.96+R()*.08;for(let bar=0;bar<4;bar++){const x=b[bar%k];for(const [i,n,v] of O)g.push({n,bar,q:i/q,v:v*h()});for(const i of x.sn)g.push({n:"sn",bar,q:i/q,v:(cmp?.48:.66)*h()});for(const i of x.gh)g.push({n:"sn",bar,q:i/q,v:.25*h()});for(const i of x.K)g.push({n:"kick",bar,q:i/q,v:(cmp?.58:i?.64:.9)*h()})}
+  do{b=[cmp?cBar(k):gBr(k)];if(k>1)b.push(cmp?cBar(k):gBr(k,b[0]));key=b.flatMap((x,i)=>[...x.sn.map(z=>"s"+(z+i*T)),...x.K.map(z=>"k"+(z+i*T))])}while(n++<9000&&(!ok(b,k)||old&&dif(key,old)<4));
+  const g=[],h=()=>.96+R()*.08;for(let bar=0;bar<4;bar++){const x=b[bar%k];for(const [i,n,v] of O)g.push({n,bar,q:i/q,v:v*h()});for(const i of x.sn)g.push({n:"sn",bar,q:i/q,v:(cmp?.48:.66)*h()});for(const i of x.K)g.push({n:"kick",bar,q:i/q,v:(cmp?.58:i?.64:.9)*h()})}
   g.st=sw?"jazz":"rock";g.cy=cmp?"rd":"hh";g.key=key;g.k=k;return g};
  return{ost,seen:-1,get(n){const i=Math.floor(n/3);while(L.length<=i)L.push(mk(L.length?L.at(-1).key:null));return L[i]}}}
 const SIMQ='<svg viewBox="0 -20 362 106" style="overflow:visible" fill="currentColor" role="img" aria-label="Groove nascosto: tocca per vederlo">'+[0,1,2,3,4].map(i=>`<path d="M0 ${24+i*8}H362" stroke="currentColor" stroke-width=".9" stroke-opacity=".35"/>`).join("")+'<circle cx="181" cy="40" r="25" fill="var(--tc)"/><text x="181" y="57" text-anchor="middle" font-size="48" font-weight="800">?</text><text x="181" y="82" text-anchor="middle" font-size="12.5" font-weight="600">Tocca per vedere il groove</text></svg>';
@@ -1038,11 +1037,11 @@ const RS={bt:false,want:false,on:false,meta:null,err:"",cur:null,pend:Promise.re
  /* suono di fondo piu' basso del minimo udibile (-100 dB), solo con le cuffie Bluetooth, dall'inizio alla fine: l'iPad sceglie l'uscita (cuffie o casse) quando il suono comincia; se non smette mai, non la ricambia a ogni esercizio */
  hum(on){if(RS.kp){try{RS.kp.stop();RS.kp.disconnect()}catch(e){}RS.kp=null}if(!on)return;const n=ac.sampleRate,b=ac.createBuffer(1,n,n),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()<.5?-1:1)*1e-5;const q=RS.kp=ac.createBufferSource();q.buffer=b;q.loop=true;q.connect(ac.destination);q.start()},
  /* ritardo dell'uscita dichiarato dal dispositivo: alto con le cuffie Bluetooth, quasi zero con le casse */
- lat:()=>+ac.outputLatency||0,
- /* ci sono cuffie Bluetooth? Una pagina web non puo' chiederlo: lo si capisce dal ritardo dell'uscita, che si legge solo con l'audio acceso. Se e' spento lo si accende per un attimo, muto e senza
-    interrompere la musica di altre app (ambient), poi lo si spegne, a meno che nel frattempo non serva (AUN). Con ritardo 0 non si sa: il pulsante resta */
- async see(){if(RS.on||RS.sn)return;RS.sn=1;let off=false;const n=AUN;try{if(!ac||ac.state!="running"){if(tmr||SES||$("#mk")||$("#rpv"))return;off=true;try{if(navigator.audioSession)navigator.audioSession.type="ambient"}catch(e){}ac=ac||new (window.AudioContext||window.webkitAudioContext)();await Promise.race([ac.resume(),RS.nap(600)])}
-   let v=0;for(let i=0;i<8&&!RS.on&&ac.state=="running";i++){v=Math.max(v,RS.lat());if(v>=CBT)break;await RS.nap(100)}if(v>0&&!RS.on)RS.set(v>=CBT)}catch(e){}finally{RS.sn=0;if(off&&ac&&n==AUN&&!RS.on&&!tmr&&!SES)ac.suspend().catch(()=>{})}},
+ lat:()=>ac&&+ac.outputLatency||0,
+ /* ci sono cuffie Bluetooth? Una pagina web non puo' chiederlo: lo si capisce dal ritardo dell'uscita, che si legge solo con l'audio acceso. Se quello dell'app e' spento se ne accende per un attimo
+    un altro (RS.sx), muto e senza interrompere la musica di altre app (ambient). Con ritardo 0, o se il browser non lo dice, non si sa: il pulsante resta */
+ async see(){const C=window.AudioContext||window.webkitAudioContext;if(RS.on||RS.sn||!C||!("outputLatency" in C.prototype))return;RS.sn=1;let c=null;try{if(ac&&ac.state=="running")c=ac;else{if(tmr||SES||$("#mk")||$("#rpv"))return;try{if(navigator.audioSession)navigator.audioSession.type="ambient"}catch(e){}c=RS.sx=RS.sx||new C();await Promise.race([c.resume(),RS.nap(600)])}
+   let v=0;for(let i=0;i<8&&!RS.on&&c.state=="running";i++){v=Math.max(v,+c.outputLatency||0);if(v>=CBT)break;await RS.nap(100)}if(v>0&&!RS.on)RS.set(v>=CBT)}catch(e){}finally{RS.sn=0;if(c&&c===RS.sx){c.suspend().catch(()=>{});try{if(navigator.audioSession&&navigator.audioSession.type=="ambient")navigator.audioSession.type="playback"}catch(e){}}}},
  set(v){if(v)RS.want=false;if(v!=RS.bt){RS.bt=v;recB()}},
  note(e){const L=RS.dg.out=RS.dg.out||[];if(L.length<40)L.push(e+" "+Math.round(RS.lat()*1000))},
  lost:()=>{const v=RS.lat();return RS.l0>.07&&v<RS.l0*.55||!!RS.dg.hp&&v>0&&v<CSPK},
@@ -1070,7 +1069,7 @@ const RS={bt:false,want:false,on:false,meta:null,err:"",cur:null,pend:Promise.re
  /* lg: log dell'esercizio; null = interrotto a meta' */
  end(lg){const c=RS.cur,T=RS.len();document.documentElement.classList.remove("hold");RS.cur=null;if(!c)return;RS.half=!lg;RS.pend=RS.pend.then(async()=>{await new Promise(r=>setTimeout(r,700));await RS.stopR(c);const L=c.old.concat(c).filter(z=>z.parts.length),sg=L.map(z=>({ck:z.ck.filter(b=>b[0]<ac.currentTime),p:z.p,t0:z.t0}));if(!L.length)throw 0;const i=RS.items.length,x={ex:c.ex,bpm:c.bpm,...(lg?{lg:lg.id,m:lg.m}:{pt:1,m:Math.max(1,Math.ceil(T/60))}),...sg[0],...(sg.length>1?{sg}:{}),lv:Math.max(...L.map(z=>z.lv||0))},M={sid:RS.sid,d:Date.now(),dg:RS.dg,items:RS.items.concat(x)};/* si salvano i byte, non un Blob: su iPad i Blob nell'archivio danno problemi */const by=[];for(const z of L)by.push(await new Blob(z.parts).arrayBuffer());x.kb=Math.round(by.reduce((a,b)=>a+b.byteLength,0)/1024);
    await rput([["b"+i,by.length>1?by:by[0]],["m",M]],!i);RS.items.push(x);RS.meta=M}).catch(e=>{RS.err=e&&e.name=="QuotaExceededError"?"Registrazione non salvata: non c’è abbastanza spazio.":"Registrazione non riuscita."})},
- async close(){if(!RS.on)return;const g=RS.g;if(!g){RS.on=false;RS.hum(0);audio();return}RS.drop();await RS.pend;if(!RS.on||RS.g!==g)return;RS.on=false;document.documentElement.classList.remove("rec");clearInterval(RS.iv);RS.unlink();RS.hum(0);try{RS.g.m.disconnect();RS.g.z.disconnect()}catch(e){}RS.g=null;audio();if(page=="allen"&&!SES)recB()}};
+ async close(){if(!RS.on)return;const g=RS.g;if(!g){RS.on=false;RS.hum(0);audio();return}RS.drop();await RS.pend;if(!RS.on||RS.g!==g)return;RS.on=false;document.documentElement.classList.remove("rec");clearInterval(RS.iv);RS.unlink();RS.hum(0);try{RS.g.m.disconnect();RS.g.z.disconnect()}catch(e){}RS.g=null;/* su iPhone e iPad l'audio usato con il microfono puo' restare muto o fermo: si butta, e al prossimo tocco audio() ne crea uno nuovo */const o=ac;ac=null;MKP.out=null;pvG=null;try{o.close()}catch(e){}try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}if(page=="allen"&&!SES)recB()}};
 rget("m").then(m=>{if(m&&m.items&&m.items.length){RS.meta=m;if(page=="allen")recB()}}).catch(()=>{});
 /* pulsanti nella scheda Oggi: rec accanto a Inizia, play se c'e' una registrazione */
 const recB=()=>{const a=$("#rcb"),b=$("#rcp");if(a){a.hidden=RS.bt;const p=()=>{a.classList.toggle("on",RS.want);a.setAttribute("aria-pressed",RS.want)};p();a.onclick=()=>{RS.want=!RS.want;p();if(RS.want)RS.see()}}if(b){b.hidden=!RS.meta;b.onclick=recOpen}};
@@ -1081,30 +1080,37 @@ async function recRead(x,blob){if(!Array.isArray(blob))return recOne(x,blob);
  const R=L[0].R,N=L.reduce((z,l)=>z+l.n,0),b=ac.createBuffer(1,Math.max(1,N*R.H),R.sr),X=b.getChannelData(0),P=new Float32Array(N),ck=[],F=Math.round(R.sr*.006);let o=0;
  for(const l of L){const y=l.R.b.getChannelData(0).subarray(l.a*R.H,(l.a+l.n)*R.H),z=o*R.H;X.set(y,z);for(let i=0;i<F&&i<y.length;i++){X[z+i]*=i/F;X[z+y.length-1-i]*=i/F}P.set(l.R.P.subarray(l.a),o);for(const [t,m,k] of l.R.ck)ck.push([t+(o-l.a)*R.H/R.sr,m,k]);o+=l.n;l.R.b=null}
  return{b,sr:R.sr,H:R.H,P,pk:Math.max(...L.map(l=>l.R.pk)),ck,T:X.length/R.sr,of:L.flatMap(l=>l.R.of)}}
-async function recOne(x,blob){const ab=blob.arrayBuffer?await blob.arrayBuffer():blob,dec=(c,z)=>new Promise((ok,no)=>{const p=c.decodeAudioData(z,ok,no);if(p&&p.then)p.then(ok,no)}),O=window.OfflineAudioContext||window.webkitOfflineAudioContext;let b;try{b=await dec(new O(2,1,(x.m||3)>5?24000:44100),ab.slice(0))}catch(e){b=await dec(ac,ab)}
+async function recOne(x,blob){const ab=blob.arrayBuffer?await blob.arrayBuffer():blob,dec=(c,z)=>new Promise((ok,no)=>{const p=c.decodeAudioData(z,ok,no);if(p&&p.then)p.then(ok,no)}),O=window.OfflineAudioContext||window.webkitOfflineAudioContext;let b;try{b=await dec(new O(2,1,(x.m||3)>5?24000:44100),ab.slice(0))}catch(e){b=await dec(audio(),ab)}
  const sr=b.sampleRate,X=b.getChannelData(0),of=[];if(b.numberOfChannels>1){const Y=b.getChannelData(1);let m=0;for(let i=0;i<Y.length;i++){const v=Math.abs(Y[i]);if(v>m)m=v}if(m>.02){const on=(a,z)=>{for(let i=Math.max(0,Math.round(a*sr));i<Math.min(Y.length,z*sr);i++)if(Math.abs(Y[i])>m*.3)return i/sr;return null},f=on(0,8);if(f!=null)for(const p of x.p){const e=f+p-x.p[0],h=on(e-.12,e+.12);if(h!=null)of.push([p,h-p])}}}
  if(!of.length)of.push([x.t0,-x.t0]);const ck=x.ck.map(([t,m,k])=>{let o=of[0][1];for(const q of of)if(q[0]<=t)o=q[1];return[t+o,m,k]}),H=Math.max(1,Math.round(sr/400)),P=new Float32Array(Math.ceil(X.length/H));let pk=0;for(let i=0;i<P.length;i++){let m=0;for(let j=i*H,z=Math.min(X.length,j+H);j<z;j++){const v=Math.abs(X[j]);if(v>m)m=v}P[i]=m;if(m>pk)pk=m}
  return{b,sr,H,P,pk,ck,T:X.length/sr,of}}
-/* ---- riascolto ---- */
-function recOpen(){const M=RS.meta;if(!M)return;audio();clicks(S.prof.snd||0);const el=document.createElement("div"),q=x=>el.querySelector(x);el.id="rpv";let I=0,R=null,run=false,pos=0,t0=0,src=null,g2=null,iv=0,raf=0,ci=0,ckOn=true,sc=[],tok=0;
+/* ---- riascolto ---- batteria e click finiscono in un solo file audio, suonato come il metronomo: cosi' si sente anche sull'iPhone in modalita' silenziosa e non dipende dall'audio usato con il microfono.
+   R = registrazione letta; ck = [istante, forte]; il file si rifa' quando cambiano Click o Allinea */
+function recMix(R,ck,W0){const X=R.b.getChannelData(0),N=X.length,W=new Int16Array(22+N),g=Math.min(12,.9/Math.max(.02,R.pk)),v=new DataView(W.buffer),t=(o,x)=>[...x].forEach((h,i)=>v.setUint8(o+i,h.charCodeAt(0))),u=(o,x)=>v.setUint32(o,x,true),h=(o,x)=>v.setUint16(o,x,true),
+  q=x=>{const a=Math.abs(x);if(a>.7)x=Math.sign(x)*(.7+.3*Math.tanh((a-.7)/.3));return x*32767};
+ for(let i=0;i<N;i++)W[22+i]=q(X[i]*g);
+ for(const [s,b] of ck){const w=W0[b?0:2],a=Math.round(s*R.sr),z=SR/R.sr;for(let i=0;;i++){const p=i*z,j=Math.floor(p);if(j>=w.length||a+i>=N)break;if(a+i<0)continue;const y=w[j]+((w[j+1]||0)-w[j])*(p-j);W[22+a+i]=q(X[a+i]*g+y*.7)}}
+ t(0,"RIFF");u(4,36+N*2);t(8,"WAVEfmt ");u(16,16);h(20,1);h(22,1);u(24,R.sr);u(28,R.sr*2);h(32,2);h(34,16);t(36,"data");u(40,N*2);return{W,D:W.subarray(22),N,sr:R.sr,len:N/R.sr,loop:false}}
+function recOpen(){const M=RS.meta;if(!M)return;try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}const el=document.createElement("div"),q=x=>el.querySelector(x);el.id="rpv";let I=0,R=null,run=false,pos=0,P=null,old=true,am=new Audio(),raf=0,ckOn=true,tok=0;/* P = lettore; old: il file e' da rifare; am si sblocca con il primo tocco e poi si riusa */
  const nm=x=>(exOf(x.ex)||{n:x.ex}).n,ok=x=>{if(x.pt)return" · interrotto";const l=S.log.find(l=>l.id==x.lg);return l?l.ok===1?" · pulito":l.ok===0?" · da rifare":"":""};
  el.innerHTML=`<button id="rpx" aria-label="Chiudi"><svg width="40" height="40" viewBox="0 0 40 40" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4L36 36M36 4L4 36"/></svg></button><h3></h3><div id="rpn" hidden><span>Qui il microfono non ha sentito nulla.</span><button>Copia dettagli</button></div><canvas></canvas><input type="range" min="0" max="1000" value="0" aria-label="Posizione"><div class="rpr r3"><button data-c>Click</button><button data-p></button></div><div class="rpr al"><span>Allinea</span><button data-m="-5" aria-label="Click prima">−</button><b></b><button data-m="5" aria-label="Click dopo">+</button></div><div class="rpl2">${M.items.map((x,i)=>`<button data-i="${i}"><b>${esc(nm(x))}</b><small></small></button>`).join("")}</div>`;document.body.append(el);
- const cv=q("canvas"),cx=cv.getContext("2d"),rg=q("input"),HP=()=>!M.dg||!M.dg.nb&&M.dg.hp!==0,/* registrazione vecchia, fatta con le cuffie Bluetooth: vale il ritardo misurato allora */ak=()=>HP()?"radj":"radj2",sh=()=>((HP()?S.prof.rlat||0:20)+(S.prof[ak()]||0))/1000,now=()=>run?Math.max(0,Math.min(R.T,ac.currentTime-t0)):pos,first=()=>Math.max(0,(R.ck[0]?R.ck[0][0]:0)-.3),col=()=>(exOf(M.items[I].ex)||{a:"tec"}).a;
- const hush=()=>{sc.forEach(x=>{try{x.stop()}catch(e){}});sc=[]},off=()=>{clearInterval(iv);cancelAnimationFrame(raf);if(src){src.onended=null;try{src.stop()}catch(e){}src=null}hush()},stop=()=>{pos=R?now():0;run=false;off()},
-  step=()=>{const W=CLK[S.prof.snd||0].ok;if(!W)return;const t=now();while(ci<R.ck.length&&R.ck[ci][0]+sh()<t+.3){const [u,,k]=R.ck[ci++],a=t0+u+sh();if(a<ac.currentTime-.01)continue;const w=W[k?2:0],b=ac.createBuffer(1,w.length,SR),x=ac.createBufferSource();b.copyToChannel(w,0);x.buffer=b;x.connect(g2);x.start(a);sc.push(x)}},
-  play=t=>{off();audio();const g=ac.createGain(),sp=ac.createChannelSplitter(2),v=volG();g.gain.value=v*Math.min(12,.9/Math.max(.02,R.pk));g2=ac.createGain();g2.gain.value=ckOn?v*.7:0;g2.connect(ac.destination);src=ac.createBufferSource();src.buffer=R.b;src.connect(sp);sp.connect(g,0);g.connect(ac.destination);const w=ac.currentTime+.06;src.start(w,t);t0=w-t;run=true;ci=R.ck.findIndex(x=>x[0]+sh()>=t-.005);if(ci<0)ci=R.ck.length;clicks(S.prof.snd||0).then(step);iv=setInterval(step,60);
-   src.onended=()=>{stop();if(I<M.items.length-1)load(I+1,true);else{pos=first();lb();dr()}}},
+ const cv=q("canvas"),cx=cv.getContext("2d"),rg=q("input"),HP=()=>!M.dg||!M.dg.nb&&M.dg.hp!==0,/* registrazione vecchia, fatta con le cuffie Bluetooth: vale il ritardo misurato allora */ak=()=>HP()?"radj":"radj2",sh=()=>((HP()?S.prof.rlat||0:20)+(S.prof[ak()]||0))/1000,now=()=>run&&P?Math.max(0,Math.min(R.T,P.t())):pos,first=()=>Math.max(0,(R.ck[0]?R.ck[0][0]:0)-.3),col=()=>(exOf(M.items[I].ex)||{a:"tec"}).a;
+ const stop=()=>{pos=R?now():0;run=false;cancelAnimationFrame(raf);if(P&&P.live)P.pause()},
+  fin=()=>{if(!run)return;run=false;cancelAnimationFrame(raf);if(P&&P.mode=="wa")P.pause();if(I<M.items.length-1)load(I+1,true);else{pos=first();lb();dr()}},
+  /* prepara il file */
+  mk=()=>{if(P)P.kill(true);const W=CLK[S.prof.snd||0].ok,z=player(recMix(R,ckOn&&W?R.ck.map(c=>[c[0]+sh(),!c[2]]):[],W),{play(){},pause(){if(P===z&&run&&now()<R.T-.05){stop();lb();dr()}},ended(){if(P===z)fin()}},am);P=z;old=false},
+  play=t=>{if(old||!P)mk();pos=t;run=true;P.play(t)},
   lb=()=>{q("[data-p]").innerHTML=(run?IPAUSE:IPLAY).replace(/width="104" height="104"/,'width="84" height="84"');q("[data-p]").setAttribute("aria-label",run?"Pausa":"Play");q("[data-c]").classList.toggle("on",ckOn);q("[data-c]").setAttribute("aria-pressed",ckOn);const a=S.prof[ak()]||0;q(".al b").textContent=(a>0?"+":a<0?"−":"")+Math.abs(a)+" ms";el.querySelectorAll("[data-i]").forEach((b,i)=>{b.classList.toggle("on",i==I);b.querySelector("small").textContent=(isTm(M.items[i].ex)?"a tempo":f1(M.items[i].bpm))+ok(M.items[i])})},
   /* onda della batteria, click come righe verticali (tratteggiate dove il Gap li toglieva) */
   dr=()=>{if(!el.isConnected||!R)return;const t=Math.max(0,now()-(run?lagMs()/1000:0)),W=cv.clientWidth,h=cv.clientHeight,d=devicePixelRatio||1;if(cv.width!=Math.round(W*d)||cv.height!=Math.round(h*d)){cv.width=Math.round(W*d);cv.height=Math.round(h*d)}cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,W,h);
    const pps=W/(240/M.items[I].bpm),x0=W*.35,m=h/2+9,a=(h-22)/2-3,k=a/Math.max(.02,R.pk);cx.fillStyle="#000";for(let i=0;i<W;i++){const u=(i-x0)/pps+t,z=u+1/pps;let v=0;for(let j=Math.max(0,Math.floor(u*R.sr/R.H));j<=z*R.sr/R.H;j++)v=Math.max(v,R.P[j]||0);v=Math.max(1,v*k);cx.globalAlpha=i<x0?.38:.78;cx.fillRect(i,m-v,1,v*2)}cx.globalAlpha=1;
    if(ckOn){const c=lumC(CAT[col()])>.5?SEC[col()]:"#fff";for(const [u,mu,b] of R.ck){const p=x0+(u+sh()-t)*pps;if(p<-4||p>W+4)continue;cx.strokeStyle=c;cx.lineWidth=b?2:4;cx.setLineDash(mu?[6,6]:[]);cx.beginPath();cx.moveTo(p,22);cx.lineTo(p,h);cx.stroke();cx.setLineDash([]);cx.fillStyle="#000";cx.font="600 13px Outfit,sans-serif";cx.textAlign="center";cx.fillText(b+1,p,14)}}
-   cx.fillStyle="#000";cx.fillRect(x0-1.5,16,3,h-16);const p=t/R.T;rg.value=p*1000;rg.style.setProperty("--v",p*100+"%");if(run)raf=requestAnimationFrame(dr)},
-  load=async(i,go)=>{const k=++tok;stop();R=null;I=i;const x=M.items[i];el.style.background="var(--"+col()+")";q("h3").textContent=nm(x);cx.clearRect(0,0,9999,9999);lb();try{const b=await rget("b"+i),z=await recRead(x,b);if(k!=tok||!el.isConnected)return;R=z;el._R=z;pos=first();q("#rpn").hidden=z.pk>.002;if(go)play(pos);lb();dr()}catch(e){if(k==tok)q("h3").textContent="Questa registrazione non si apre"}};
- const det=async b=>{const x=M.items[I],t="RythMax registrazione · "+JSON.stringify({...M.dg,n:M.items.length,es:x.ex,lv:x.lv,kb:x.kb,pz:x.sg?x.sg.length:1,pk:R&&R.pk,imp:R&&R.of.length,can:R&&R.b.numberOfChannels,T:R&&Math.round(R.T),ck:(x.sg||[x]).reduce((a,z)=>a+z.ck.length,0),...(RS.crash?{crash:RS.crash}:{}),rl:[S.prof.rlat,S.prof.radj,S.prof.radj2]})+" · "+navigator.userAgent;try{await navigator.clipboard.writeText(t);b.textContent="Copiato"}catch(e){b.textContent="Non riuscito"}};q("#rpn button").onclick=e=>det(e.target);q("[data-p]").onclick=()=>{if(!R)return;if(run)stop();else play(pos>R.T-.2?first():pos);lb();dr()};q("[data-c]").onclick=()=>{ckOn=!ckOn;if(g2)g2.gain.value=ckOn?volG()*.7:0;lb();if(!run)dr()};
- el.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{S.prof[ak()]=(S.prof[ak()]||0)+ +b.dataset.m;save();if(run)play(now());lb();dr()});el.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>load(+b.dataset.i,run));
+   cx.fillStyle="#000";cx.fillRect(x0-1.5,16,3,h-16);const p=t/R.T;rg.value=p*1000;rg.style.setProperty("--v",p*100+"%");if(run){if(now()>=R.T-.001)return fin();raf=requestAnimationFrame(dr)}},
+  load=async(i,go)=>{const k=++tok;stop();if(P)P.kill(true);P=null;R=null;I=i;const x=M.items[i];el.style.background="var(--"+col()+")";q("h3").textContent=nm(x);cx.clearRect(0,0,9999,9999);lb();try{const b=await rget("b"+i),z=await recRead(x,b);await clicks(S.prof.snd||0);if(k!=tok||!el.isConnected)return;R=z;el._R=z;pos=first();mk();el._P=()=>P;q("#rpn").hidden=z.pk>.002;if(go)play(pos);lb();dr()}catch(e){if(k==tok)q("h3").textContent="Questa registrazione non si apre"}};
+ const det=async b=>{const x=M.items[I],t="RythMax registrazione · "+JSON.stringify({...M.dg,n:M.items.length,es:x.ex,lv:x.lv,kb:x.kb,pz:x.sg?x.sg.length:1,pk:R&&R.pk,imp:R&&R.of.length,can:R&&R.b.numberOfChannels,T:R&&Math.round(R.T),ck:(x.sg||[x]).reduce((a,z)=>a+z.ck.length,0),...(RS.crash?{crash:RS.crash}:{}),rl:[S.prof.rlat,S.prof.radj,S.prof.radj2]})+" · "+navigator.userAgent;try{await navigator.clipboard.writeText(t);b.textContent="Copiato"}catch(e){b.textContent="Non riuscito"}};q("#rpn button").onclick=e=>det(e.target);q("[data-p]").onclick=()=>{if(!R)return;if(run)stop();else play(pos>R.T-.2?first():pos);lb();dr()};q("[data-c]").onclick=()=>{ckOn=!ckOn;old=true;if(run)play(now());lb();if(!run)dr()};
+ el.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{S.prof[ak()]=(S.prof[ak()]||0)+ +b.dataset.m;save();old=true;if(run)play(now());lb();dr()});el.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>load(+b.dataset.i,run));
  rg.oninput=()=>{if(!R)return;const t=Math.min(R.T-.05,rg.value/1000*R.T);if(run)play(t);else pos=t;dr()};const rs=()=>{if(!run)dr()};addEventListener("resize",rs);
- q("#rpx").onclick=()=>{tok++;stop();removeEventListener("resize",rs);el.remove();const y=scrollY;go("allen");scrollTo(0,y)};
+ q("#rpx").onclick=()=>{tok++;stop();if(P)P.kill();P=null;removeEventListener("resize",rs);el.remove();const y=scrollY;go("allen");scrollTo(0,y)};
  load(0)}
 /* traccia della sessione, ogni 5 secondi: se all'avvio c'e' ancora, l'app si era chiusa di colpo */
 const TRK=KEY+"-traccia";try{const t=localStorage.getItem(TRK);if(t){RS.crash=JSON.parse(t);localStorage.removeItem(TRK)}}catch(e){}
@@ -1382,8 +1388,7 @@ let ac=null,tmr=null,noiseBuf=null;
 const METERS={"2/4":{n:2,acc:[]},"3/4":{n:3,acc:[]},"4/4":{n:4,acc:[]},"5/4":{n:5,acc:[]},"6/8":{n:6,acc:[3]},"7/8":{n:7,acc:[]},"9/8":{n:9,acc:[3,6]},"12/8":{n:12,acc:[3,6,9]}};
 const SUBN={1:"nessuna",2:"ottavi",3:"terzine",4:"sedicesimi"};
 const SOUNDS=["Click","Legno","Campanaccio","Bip","Hi-hat"];
-let AUN=0;/* quante volte e' servito l'audio */
-function audio(){AUN++;try{const w=RS.on?"play-and-record":"playback";if(navigator.audioSession&&!(RS.on&&!RS.s)&&navigator.audioSession.type!=w)navigator.audioSession.type=w;ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(!RS.on||ac.state!="running")ac.resume()}catch(e){}return ac}
+function audio(){try{const w=RS.on?"play-and-record":"playback";if(navigator.audioSession&&!(RS.on&&!RS.s)&&navigator.audioSession.type!=w)navigator.audioSession.type=w;ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(!RS.on||ac.state!="running")ac.resume()}catch(e){}return ac}
 function bell(f,d,at=0,v=.5){if(!ac)return;[[1,1],[2,.35],[2.76,.18]].forEach(([m,a])=>{const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*m;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(v*a,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+d/m);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)})}
 /* un colpo di metronomo: lvl 1 = primo battito, .85 = accento secondario, .7 = battito, .35 = suddivisione */
 function clickAt(out,t,lvl,kind){const acc=lvl>=.85,g=ac.createGain();g.connect(out);
@@ -1632,7 +1637,7 @@ function player(k,ev,m,mu=false){m=RS.on?noEl():m||new Audio();const mkU=()=>{co
  m.onplaying=on;m.onpause=()=>{if(!m.ended&&!wa)offp()};m.onended=()=>{if(!dead&&ev.ended)ev.ended()};
  m.onerror=()=>{if(!dead&&!wa)fall()};
  const waGo=at=>{const s=ac.createBufferSource();s.buffer=wa.buf;s.loop=k.loop;if(!wa.g){wa.g=ac.createGain();wa.g.gain.value=mu?0:volG();wa.g.connect(ac.destination)}s.connect(wa.g);const w=RS.on?ac.currentTime+.01:0;s.start(w,at%k.len);wa.s=s;wa.t0=(w||ac.currentTime)-at;want=at;on()};
- const mkW=()=>{const b=ac.createBuffer(1,k.N,SR),f=b.getChannelData(0);for(let i=0;i<k.N;i++)f[i]=k.D[i]/32768;wa={buf:b}},free=()=>{if(!wa)return;for(const n of[wa.s,wa.g])try{n.disconnect()}catch(e){}try{wa.s.buffer=null}catch(e){}wa.buf=null},fall=()=>{if(!audio())return;mkW();waGo(want)};if(RS.on)mkW();/* mentre si registra: stesso orologio del microfono */
+ const mkW=()=>{const b=ac.createBuffer(1,k.N,k.sr||SR),f=b.getChannelData(0);for(let i=0;i<k.N;i++)f[i]=k.D[i]/32768;wa={buf:b}},free=()=>{if(!wa)return;for(const n of[wa.s,wa.g])try{n.disconnect()}catch(e){}try{wa.s.buffer=null}catch(e){}wa.buf=null},fall=()=>{if(!audio())return;mkW();waGo(want)};if(RS.on)mkW();/* mentre si registra: stesso orologio del microfono */
  const P={el:m,get live(){return live},
   /* muto senza fermarsi: su iPhone e iPad "muted" funziona, il volume no */
   mute(b){mu=b;m.muted=b;if(wa&&wa.g)wa.g.gain.value=b?0:volG();if(!b)m.playbackRate=1},set(t){want=t},
