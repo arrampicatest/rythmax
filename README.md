@@ -1,6 +1,6 @@
 # RythMax
 
-**Il Massimo del Ritmo** · V 3.11 – web app per lo studio della batteria: routine settimanale, metronomo e diario.
+**Il Massimo del Ritmo** · V 3.14 – web app per lo studio della batteria: routine settimanale, metronomo e diario.
 Funziona nel browser, si aggiunge alla schermata Home di iPad e telefono e, dopo la prima apertura, si usa anche senza connessione.
 
 ## Metterla online con GitHub Pages
@@ -26,7 +26,7 @@ Carica i file nuovi al posto dei vecchi (stesso procedimento del punto 2). I dat
 
 Log e impostazioni restano solo nel browser del dispositivo: non finiscono su GitHub. Ogni indirizzo ha i suoi: per portarli qui da un'altra copia dell'app, o per conservarli, usa il backup nel Profilo (esporta e importa). Se accendi **Backup online**, una copia cifrata va anche in un database Cloudflare nell'Unione Europea: la legge solo chi ha il codice.
 
-Anche la registrazione dell'ultima sessione resta solo sul dispositivo; non fa parte del backup.
+Anche la registrazione dell'ultima sessione resta solo sul dispositivo; non fa parte del backup. Quello che il microfono sente durante l'**Esame** viene analizzato sul momento e non viene salvato.
 
 ## File
 
@@ -45,3 +45,4 @@ Anche la registrazione dell'ultima sessione resta solo sul dispositivo; non fa p
 - Icona del metronomo: *Metronome* di Gregor Cresnar, da Noun Project.
 - Carattere: Outfit, SIL Open Font License 1.1.
 - Suoni registrati, tutti con licenza CC0 1.0 (pubblico dominio): batteria, crash e crosstick da [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums), clave da [VCSL](https://github.com/sgossner/VCSL), contrabbasso da [Meatbass](https://github.com/sfzinstruments/karoryfer.meatbass), basso elettrico da [Growlybass](https://github.com/sfzinstruments/karoryfer.growlybass).
+- Il riconoscimento di cassa, rullante e charly nell'Esame è stato addestrato, oltre che su una registrazione propria, su Virtuosity Drums, [Big Rusty Drums](https://github.com/sfzinstruments/karoryfer.big-rusty-drums), [Unruly Drums](https://github.com/sfzinstruments/karoryfer.unruly-drums) (CC0 1.0), [MuldjordKit](https://github.com/freepats/muldjordkit) (CC BY 4.0) e [The Open Source Drumkit](https://github.com/crabacus/the-open-source-drumkit). I loro suoni non sono nell'app.
