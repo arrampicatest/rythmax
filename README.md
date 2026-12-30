@@ -1,6 +1,6 @@
 # RythMax
 
-**Il Massimo del Ritmo** · V 4.8
+**Il Massimo del Ritmo** · V 5.0
 
 Un'app per studiare batteria senza perdere tempo a decidere cosa studiare. Le dici quanti minuti hai, lei ti prepara la settimana, ti fa da metronomo e si segna tutto.
 
@@ -35,6 +35,18 @@ Gratis. Niente account, niente pubblicità. Funziona anche senza internet.
 
 - Aggiungi il libro che stai studiando: l'app si ricorda la pagina.
 - Se hai il PDF, caricalo: con l'iPad in orizzontale hai il libro a destra e il metronomo a sinistra. Si sfoglia con un dito e si ingrandisce con due.
+- Con la **penna** in alto a destra scrivi sulla pagina. Mentre è accesa la pagina non scorre.
+
+### Brani
+- Carichi un mp3 e ci suoni sopra. Meglio se è una versione senza batteria.
+- Se hai anche la traccia della batteria la aggiungi: la spegni, la ascolti da sola, ne regoli il volume.
+- Rallenti o acceleri senza cambiare tonalità.
+- Trascini sul brano e quel pezzo va in **loop**. Lo puoi salvare.
+- L'app trova da sola BPM e "uno" e ci mette il **click**. Ogni tanto sbaglia, soprattutto senza batteria: si corregge a mano, o battendo il tempo.
+- **Countdown**: una battuta di conto prima di partire, e a ogni giro di loop.
+- **Playlist**: ci dividi i brani. Uno stesso brano può stare in più di una.
+- **Casuale**: ti pesca i brani a caso, da tutti o da una playlist.
+- **Spartito**: aggiungi il PDF e, con l'iPad in orizzontale, lo leggi a destra mentre il brano suona. Si apre e si chiude con un tasto, e ci puoi scrivere sopra.
 
 ### Metronomo
 - Tempi da 2/4 a 12/8, suddivisioni, cinque suoni. Tocchi un pallino e quel colpo diventa muto.
@@ -99,7 +111,7 @@ Si aggiorna da sola quando la apri con internet. I tuoi dati restano.
 
 - Restano sul tuo dispositivo.
 - Il backup online è cifrato prima di partire e sta in un database Cloudflare nell'Unione Europea. Lo legge solo chi ha il codice.
-- I PDF e la registrazione dell'ultima sessione non entrano nel backup. Titolo e pagina del libro sì.
+- I PDF di libri e spartiti, quello che ci scrivi sopra, i file dei brani e la registrazione dell'ultima sessione non entrano nel backup. Titolo e pagina del libro sì. Dei brani si salvano titolo, BPM, click, loop e playlist: su un altro dispositivo ricarichi il file e ritrovi il resto.
 - L'audio dell'Esame e le foto degli spartiti si usano sul momento e non vengono salvati.
 - Se cancelli l'app senza backup, perdi tutto.
 
@@ -121,7 +133,7 @@ Il codice vero e proprio è **vibecoded**: l'ha scritto un'intelligenza artifici
 **Metterla online con GitHub Pages**
 
 1. Crea un repository **Public**.
-2. **Add file → Upload files**: carica il contenuto di questa cartella (comprese `fonts` e `pdf`), con `index.html` al primo livello.
+2. **Add file → Upload files**: carica il contenuto di questa cartella (comprese `fonts`, `pdf` e `brani`), con `index.html` al primo livello.
 3. **Settings → Pages**: Source `Deploy from a branch`, Branch `main`, cartella `/ (root)`, **Save**.
 
 **File**
@@ -134,6 +146,7 @@ Il codice vero e proprio è **vibecoded**: l'ha scritto un'intelligenza artifici
 | `manifest.webmanifest`, `icon-*.png` | nome, colori e icone dell'app installata |
 | `fonts/` | carattere Outfit, con la sua licenza |
 | `pdf/` | lettore di PDF, con le sue licenze |
+| `brani/` | stima del tempo e cambio di velocità dei brani, con le loro licenze |
 | `schermate/` | le immagini di questa pagina |
 
 </details>
@@ -141,11 +154,12 @@ Il codice vero e proprio è **vibecoded**: l'ha scritto un'intelligenza artifici
 <details>
 <summary><b>Crediti</b></summary>
 
-- Icona del metronomo: *Metronome* di Gregor Cresnar, da Noun Project.
+- Icone del metronomo (*Metronome*) e della penna (*pen tip*): [Gregor Cresnar](https://thenounproject.com/creator/grega.cresnar/), da Noun Project.
 - Carattere: Outfit, SIL Open Font License 1.1.
 - Suoni registrati, tutti con licenza CC0 1.0 (pubblico dominio): batteria, crash e crosstick da [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums), clave da [VCSL](https://github.com/sgossner/VCSL), contrabbasso da [Meatbass](https://github.com/sfzinstruments/karoryfer.meatbass), basso elettrico da [Growlybass](https://github.com/sfzinstruments/karoryfer.growlybass).
 - Il riconoscimento di cassa, rullante, ghost e charly nell'Esame è stato addestrato, oltre che su registrazioni proprie, su una parte dell'[Expanded Groove MIDI Dataset](https://magenta.tensorflow.org/datasets/e-gmd) di Google (Lee Callender, Curtis Hawthorne, Jesse Engel, *Improving Perceptual Quality of Drum Transcription with the Expanded Groove MIDI Dataset*, 2020, CC BY 4.0), su Virtuosity Drums, [Big Rusty Drums](https://github.com/sfzinstruments/karoryfer.big-rusty-drums), [Unruly Drums](https://github.com/sfzinstruments/karoryfer.unruly-drums) (CC0 1.0), [MuldjordKit](https://github.com/freepats/muldjordkit) (CC BY 4.0) e [The Open Source Drumkit](https://github.com/crabacus/the-open-source-drumkit). I loro suoni non sono nell'app.
 - I PDF dei libri si aprono con [PDF.js](https://mozilla.github.io/pdf.js/) di Mozilla (licenza Apache 2.0). Le licenze dei componenti che usa sono nella cartella `pdf`.
+- Nei Brani, BPM e battiti li trova [Beat This!](https://github.com/CPJKU/beat_this) (Francesco Foscarin, Jan Schlüter, Gerhard Widmer, *Beat This! Accurate Beat Tracking Without DBN Postprocessing*, 2024), che gira con [ONNX Runtime](https://github.com/microsoft/onnxruntime). La velocità la cambia [Signalsmith Stretch](https://github.com/Signalsmith-Audio/signalsmith-stretch). Tutti con licenza MIT, nella cartella `brani`.
 - Parte dei groove dell'Esame a Prima vista viene dal [Groove MIDI Dataset](https://magenta.tensorflow.org/datasets/groove) di Google (Jon Gillick, Adam Roberts, Jesse Engel, Douglas Eck, David Bamman, *Learning to Groove with Inverse Sequence Transformations*, 2019), licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Sono linee di cassa e rullante portate sulla griglia, con il charly del livello. Le ghost e i charly aperti li aggiunge l'app.
 
 </details>
