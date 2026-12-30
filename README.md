@@ -11,6 +11,9 @@ Gratis. Niente account, niente pubblicità. Funziona anche senza internet.
 ## Cosa fa
 
 ### Routine
+
+<img src="schermate/routine.png" alt="La Routine: la settimana di studio e gli esercizi di oggi" width="720">
+
 - Scegli minuti al giorno e giorni di studio: la settimana si riempie da sola, con gli esercizi a rotazione.
 - Le aree con **priorità** ci sono tutti i giorni, le altre girano.
 - **Set** o **Pad**: niente batteria? Ti lascia solo roba da pad.
@@ -18,12 +21,18 @@ Gratis. Niente account, niente pubblicità. Funziona anche senza internet.
 - Con il **+** aggiungi un esercizio a un giorno. Trascini a sinistra: fatto. Trascini a destra: per oggi niente.
 
 ### Esercizi
+
+<img src="schermate/esercizi.png" alt="La pagina Esercizi: BPM, obiettivi e barre di avanzamento" width="720">
+
 - Più di 50, divisi in 10 aree: tecnica, velocità, fluidità, timing, suono, fraseggio, indipendenza, tempi dispari, latin, improvvisazione.
 - Ognuno ha BPM di partenza, obiettivo e una barra che dice a che punto sei.
 - Alcuni si inventano la roba da suonare: **Simon Says** (ascolta e ripeti), **Comping**, **Lettura su ostinato**, accenti, fill, scambi di 4, melodie di basso.
 - Puoi crearne di tuoi.
 
 ### Studio libri
+
+<img src="schermate/libri.png" alt="Studio libri: il PDF a destra e il metronomo a sinistra" width="720">
+
 - Aggiungi il libro che stai studiando: l'app si ricorda la pagina.
 - Se hai il PDF, caricalo: con l'iPad in orizzontale hai il libro a destra e il metronomo a sinistra. Si sfoglia con un dito e si ingrandisce con due.
 
@@ -35,12 +44,18 @@ Gratis. Niente account, niente pubblicità. Funziona anche senza internet.
 - Sotto ci puoi mettere una linea di basso o un groove a caso.
 
 ### Studio groove e Studio clavi
+
+<img src="schermate/groove.png" alt="Studio groove: le caselle da toccare e lo spartito" width="720">
+
 - Scrivi un groove toccando le caselle: vedi lo spartito e lo senti suonare. Poi lo salvi e lo usi negli esercizi.
 - **Casuale** te ne inventa uno.
 - Con la **macchina fotografica** gli dai la foto di uno spartito e lui lo trascrive. Controlla sempre: ogni tanto sbaglia.
 - Nello Studio clavi incastri una figura tua sopra una clave e ne fai un esercizio.
 
 ### Esame a Prima vista
+
+<img src="schermate/esame.png" alt="Esame a Prima vista: lo spartito con gli errori segnati e il voto" width="720">
+
 - Due battute per leggere, due per suonare. L'app ti ascolta dal microfono e ti dà un voto.
 - 30 livelli. Riconosce cassa, rullante, charly, ghost e charly aperto, e ti segna cosa hai sbagliato.
 - Se passi, sale. Se non passi, rallenta. All'ultimo livello c'è la coccarda.
@@ -119,6 +134,7 @@ Il codice vero e proprio è **vibecoded**: l'ha scritto un'intelligenza artifici
 | `manifest.webmanifest`, `icon-*.png` | nome, colori e icone dell'app installata |
 | `fonts/` | carattere Outfit, con la sua licenza |
 | `pdf/` | lettore di PDF, con le sue licenze |
+| `schermate/` | le immagini di questa pagina |
 
 </details>
 
