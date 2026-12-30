@@ -1,6 +1,6 @@
 # RythMax
 
-**Il Massimo del Ritmo** · V 4.1 – web app per lo studio della batteria: routine settimanale, metronomo e diario.
+**Il Massimo del Ritmo** · V 4.2 – web app per lo studio della batteria: routine settimanale, metronomo e diario.
 Funziona nel browser, si aggiunge alla schermata Home di iPad e telefono e, dopo la prima apertura, si usa anche senza connessione.
 
 ## Metterla online con GitHub Pages
@@ -46,3 +46,7 @@ Anche la registrazione dell'ultima sessione resta solo sul dispositivo; non fa p
 - Carattere: Outfit, SIL Open Font License 1.1.
 - Suoni registrati, tutti con licenza CC0 1.0 (pubblico dominio): batteria, crash e crosstick da [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums), clave da [VCSL](https://github.com/sgossner/VCSL), contrabbasso da [Meatbass](https://github.com/sfzinstruments/karoryfer.meatbass), basso elettrico da [Growlybass](https://github.com/sfzinstruments/karoryfer.growlybass).
 - Il riconoscimento di cassa, rullante e charly nell'Esame è stato addestrato, oltre che su una registrazione propria, su Virtuosity Drums, [Big Rusty Drums](https://github.com/sfzinstruments/karoryfer.big-rusty-drums), [Unruly Drums](https://github.com/sfzinstruments/karoryfer.unruly-drums) (CC0 1.0), [MuldjordKit](https://github.com/freepats/muldjordkit) (CC BY 4.0) e [The Open Source Drumkit](https://github.com/crabacus/the-open-source-drumkit). I loro suoni non sono nell'app.
+
+## Crediti
+
+Parte dei groove dell'Esame a Prima vista viene dal [Groove MIDI Dataset](https://magenta.tensorflow.org/datasets/groove) di Google (Jon Gillick, Adam Roberts, Jesse Engel, Douglas Eck, David Bamman, *Learning to Groove with Inverse Sequence Transformations*, 2019), licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Sono linee di cassa e rullante portate sulla griglia, con il charly del livello.
