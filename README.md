@@ -69,7 +69,7 @@ Gratis. Niente account, niente pubblicità. Funziona anche senza internet.
 <img src="schermate/esame.png" alt="Esame a Prima vista: lo spartito con gli errori segnati e il voto" width="720">
 
 - Due battute per leggere, due per suonare. L'app ti ascolta dal microfono e ti dà un voto.
-- **Alla cieca**: con il tasto accanto al titolo il groove non lo leggi, lo ascolti. Una battuta di conto, due di ascolto, due per suonare. Lo vedi solo insieme al voto.
+- **Alla cieca**: con il tasto in basso a sinistra il groove non lo leggi, lo ascolti. Una battuta di conto, due di ascolto, due per suonare. Lo vedi solo insieme al voto.
 - 30 livelli. Riconosce cassa, rullante, charly, ghost e charly aperto, e ti segna cosa hai sbagliato.
 - Se passi, sale. Se non passi, rallenta. All'ultimo livello c'è la coccarda.
 - Non è infallibile, soprattutto con le ghost pianissimo.
