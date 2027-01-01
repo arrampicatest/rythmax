@@ -2563,7 +2563,7 @@ if(CK&&S0&&S0.prof&&CK.u===ckU(S0)&&CK.u!==ckU()){CK.u=ckU();ckPut()}S0=null;/* 
 ckBack();
 bellS();SOUNDS.forEach((_,k)=>clicks(k));drums();recs();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}/* chiede al browser di non cancellare dati e copia offline */
-try{if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+try{if("serviceWorker" in navigator)0}catch(e){}
 instHint();
 </script>
 </body>
