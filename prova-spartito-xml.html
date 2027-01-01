@@ -2556,7 +2556,7 @@ function instMsg(){const ua=navigator.userAgent||"",mac=/Macintosh/.test(ua),ph=
   else if(br=="Chrome"||br=="Edge"||br=="Brave"){st="Clicca l’icona <b>Installa</b> in fondo alla barra degli indirizzi.";x=br=="Chrome"?"Se non la vedi: menu (⋮), Trasmetti, salva e condividi, Installa.":"Se non la vedi, cerca Installa nel menu del browser."}
   else st=`Questo browser non può installarla: apri questa pagina in <b>${alt}</b>.`}
  const pc=!ios&&!and,p=t=>`<p>${t}</p>`;return`<h3 style="margin:0 0 10px;font-size:20px">${pc?"Installa l’app sul computer":"Metti l’app sulla Home"}</h3><div class="ins">${br?p(`Stai usando ${br}.`):""}${p(st)}${x?p(x):""}${p(pc?"Poi usa l’icona dell’app. Se preferisci, puoi anche restare qui nel browser.":"Poi chiudi questa pagina per sempre: da ora usa l’icona sulla Home.")}</div>`}
-const instHint=()=>{try{if(!/^https?:$/.test(location.protocol)||navigator.standalone||["standalone","fullscreen","minimal-ui","window-controls-overlay"].some(m=>matchMedia(`(display-mode: ${m})`).matches))return;popup(instMsg())}catch(e){}};
+const instHint=()=>{return;try{if(!/^https?:$/.test(location.protocol)||navigator.standalone||["standalone","fullscreen","minimal-ui","window-controls-overlay"].some(m=>matchMedia(`(display-mode: ${m})`).matches))return;popup(instMsg())}catch(e){}};
 /* ---- avvio ---- */
 applyTheme();go(S.log.length?"allen":"home");
 if(CK&&S0&&S0.prof&&CK.u===ckU(S0)&&CK.u!==ckU()){CK.u=ckU();ckPut()}S0=null;/* gli adattamenti di una versione nuova non sono modifiche */
