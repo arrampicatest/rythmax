@@ -149,7 +149,7 @@ Il codice vero e proprio è **vibecoded**: l'ha scritto un'intelligenza artifici
 | `manifest.webmanifest`, `icon-*.png` | nome, colori e icone dell'app installata |
 | `fonts/` | carattere Outfit, con la sua licenza |
 | `pdf/` | lettore di PDF, con le sue licenze |
-| `brani/` | stima del tempo e cambio di velocità dei brani, con le loro licenze |
+| `brani/` | stima del tempo, cambio di velocità e separazione della batteria dei brani, con le loro licenze |
 | `schermate/` | le immagini di questa pagina |
 
 </details>
@@ -163,6 +163,7 @@ Il codice vero e proprio è **vibecoded**: l'ha scritto un'intelligenza artifici
 - Il riconoscimento di cassa, rullante, ghost e charly nell'Esame è stato addestrato, oltre che su registrazioni proprie, su una parte dell'[Expanded Groove MIDI Dataset](https://magenta.tensorflow.org/datasets/e-gmd) di Google (Lee Callender, Curtis Hawthorne, Jesse Engel, *Improving Perceptual Quality of Drum Transcription with the Expanded Groove MIDI Dataset*, 2020, CC BY 4.0), su Virtuosity Drums, [Big Rusty Drums](https://github.com/sfzinstruments/karoryfer.big-rusty-drums), [Unruly Drums](https://github.com/sfzinstruments/karoryfer.unruly-drums) (CC0 1.0), [MuldjordKit](https://github.com/freepats/muldjordkit) (CC BY 4.0) e [The Open Source Drumkit](https://github.com/crabacus/the-open-source-drumkit). I loro suoni non sono nell'app.
 - I PDF dei libri si aprono con [PDF.js](https://mozilla.github.io/pdf.js/) di Mozilla (licenza Apache 2.0). Le licenze dei componenti che usa sono nella cartella `pdf`.
 - Nei Brani, BPM e battiti li trova [Beat This!](https://github.com/CPJKU/beat_this) (Francesco Foscarin, Jan Schlüter, Gerhard Widmer, *Beat This! Accurate Beat Tracking Without DBN Postprocessing*, 2024), che gira con [ONNX Runtime](https://github.com/microsoft/onnxruntime). La velocità la cambia [Signalsmith Stretch](https://github.com/Signalsmith-Audio/signalsmith-stretch). Tutti con licenza MIT, nella cartella `brani`.
+- La batteria la separa [SCNet](https://github.com/starrytong/SCNet) (licenza MIT), con i pesi distribuiti da [Music-Source-Separation-Training](https://github.com/ZFTurbo/Music-Source-Separation-Training). Gli mp3 li crea [LAME](https://lame.sourceforge.io) (licenza LGPL), tramite [wasm-media-encoders](https://github.com/arseneyr/wasm-media-encoders) (licenza MIT).
 - Parte dei groove dell'Esame a Prima vista viene dal [Groove MIDI Dataset](https://magenta.tensorflow.org/datasets/groove) di Google (Jon Gillick, Adam Roberts, Jesse Engel, Douglas Eck, David Bamman, *Learning to Groove with Inverse Sequence Transformations*, 2019), licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Sono linee di cassa e rullante portate sulla griglia, con il charly del livello. Le ghost e i charly aperti li aggiunge l'app.
 
 </details>
