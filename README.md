@@ -1,6 +1,6 @@
 # RythMax
 
-**Il Massimo del Ritmo** · V 5.7
+**Il Massimo del Ritmo** · V 5.8
 
 Un'app per studiare batteria senza perdere tempo a decidere cosa studiare. Le dici quanti minuti hai, lei ti prepara la settimana, ti fa da metronomo e si segna tutto.
 
