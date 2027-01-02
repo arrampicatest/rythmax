@@ -1,6 +1,6 @@
 # RythMax
 
-**Il Massimo del Ritmo** · V 5.2
+**Il Massimo del Ritmo** · V 5.7
 
 Un'app per studiare batteria senza perdere tempo a decidere cosa studiare. Le dici quanti minuti hai, lei ti prepara la settimana, ti fa da metronomo e si segna tutto.
 
@@ -33,20 +33,22 @@ Gratis. Niente account, niente pubblicità. Funziona anche senza internet.
 
 <img src="schermate/libri.png" alt="Studio libri: il PDF a destra e il metronomo a sinistra" width="720">
 
-- Aggiungi il libro che stai studiando: l'app si ricorda la pagina.
+- Aggiungi il libro che stai studiando: lo ritrovi sullo scaffale con la sua copertina, e l'app si ricorda la pagina.
 - Se hai il PDF, caricalo: con l'iPad in orizzontale hai il libro a destra e il metronomo a sinistra. Si sfoglia con un dito e si ingrandisce con due.
 - Con la **penna** in alto a destra scrivi sulla pagina. Mentre è accesa la pagina non scorre.
 
 ### Brani
-- Carichi un mp3 e ci suoni sopra. Meglio se è una versione senza batteria.
-- Se hai anche la traccia della batteria la aggiungi: la spegni, la ascolti da sola, ne regoli il volume.
+- Carichi un mp3 e ci suoni sopra.
+- **Separa la batteria**: l'app la toglie dal brano e te la mette in una traccia a parte. Su iPad ci mette qualche minuto e va tenuta aperta. Poi le due tracce le puoi scaricare in mp3.
+- Se hai già la traccia della batteria la aggiungi: la spegni, la ascolti da sola, ne regoli il volume.
 - Rallenti o acceleri senza cambiare tonalità.
 - Trascini sul brano e quel pezzo va in **loop**. Lo puoi salvare.
 - L'app trova da sola BPM e "uno" e ci mette il **click**. Ogni tanto sbaglia, soprattutto senza batteria: si corregge a mano, o battendo il tempo.
 - **Countdown**: una battuta di conto prima di partire, e a ogni giro di loop.
 - **Playlist**: ci dividi i brani. Uno stesso brano può stare in più di una.
 - **Casuale**: ti pesca i brani a caso, da tutti o da una playlist.
-- **Spartito**: aggiungi il PDF e, con l'iPad in orizzontale, lo leggi a destra mentre il brano suona. Si apre e si chiude con un tasto, e ci puoi scrivere sopra.
+- **Spartito**: aggiungi il PDF o il MusicXML e, con l'iPad in orizzontale, lo leggi a destra mentre il brano suona. Si apre e si chiude con un tasto, e sul PDF ci puoi scrivere sopra. Il MusicXML scorre da solo a tempo.
+- **Studio**: accendilo e il brano compare anche tra gli Esercizi, con i BPM da raggiungere.
 
 ### Metronomo
 - Tempi da 2/4 a 12/8, suddivisioni, cinque suoni. Tocchi un pallino e quel colpo diventa muto.
